@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pre-Certification Audit Report – Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: AIS_BUILDER_V1_2025-11-18 -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-green-hover: #a2e689;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .saved-plans {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .saved-plans label {
+      white-space: nowrap;
+    }
+
+    .saved-plans select {
+      font-size: 12px;
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fffaf3;
+      max-width: 220px;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.primary {
+      background: #f8bcbc;
+      border-color: #f19292;
+      color: #7e3535;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – header list --------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) 50px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      background: var(--category-green);
+      border-color: #93d67d;
+    }
+
+    .header-row.export-selected {
+      border-color: #5fa851;
+      box-shadow: 0 0 0 1px rgba(95, 168, 81, 0.35);
+    }
+
+    .header-row input[type="checkbox"] {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .header-status.done {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .left-footer {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #e2d6c2;
+      text-align: center;
+    }
+
+    .btn-guide {
+      border-radius: 4px;
+      border: 1px solid #9ec3f7;
+      background: #e3f1ff;
+      padding: 5px 8px;
+      font-size: 11px;
+      color: #24587a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .btn-guide:hover {
+      background: #d3e7ff;
+    }
+
+    /* MIDDLE – accordion --------------------------------------------- */
+
+    .accordion {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .acc-item {
+      border-radius: 4px;
+      border: 1px solid #ead8c3;
+      margin-bottom: 6px;
+      background: #fffdf7;
+    }
+
+    .acc-header {
+      padding: 6px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: #f9eddc;
+    }
+
+    .acc-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .acc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .acc-toggle {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    .acc-help {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #d4a4a4;
+      background: #ffe1e1;
+      font-size: 11px;
+      line-height: 16px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      color: #7f3232;
+    }
+
+    .acc-help:hover {
+      background: #ffd2d2;
+    }
+
+    .acc-body {
+      padding: 6px 8px 8px;
+      border-top: 1px solid #ead8c3;
+      display: none;
+    }
+
+    .acc-body.open {
+      display: block;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 6px;
+    }
+
+    .user-input-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .user-input {
+      width: 100%;
+      min-height: 80px;
+      resize: vertical;
+      font-size: 12px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffaf1;
+      padding: 5px;
+      font-family: inherit;
+    }
+
+    .user-input:focus {
+      outline: 1px solid #f3b693;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.selected {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-saved-title {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dash-saved-list {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+      padding-left: 16px;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+
+    /* Guidance modal -------------------------------------------------- */
+
+    .guidance-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .guidance-modal.open {
+      display: flex;
+    }
+
+    .guidance-modal-content {
+      background: #fffaf3;
+      border-radius: 6px;
+      border: 1px solid #e2d6c2;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      max-width: 720px;
+      width: 94%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guidance-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2d6c2;
+      background: #f7ebda;
+    }
+
+    .guidance-modal-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .guidance-close {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      color: #8a7a67;
+      padding: 0 4px;
+    }
+
+    .guidance-modal-body {
+      padding: 8px 10px 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      overflow-y: auto;
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .panel-left,
+      .panel-right,
+      .top-buttons,
+      .saved-plans,
+      .footer,
+      .guidance-modal {
+        display: none !important;
+      }
+      .panel-middle {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .accordion {
+        overflow: visible;
+      }
+      .guidance-block {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP HEADER -->
+    <div class="top-header">
+      <div class="plan-title">
+        <div class="plan-title-main">Pre-Certification Audit Report – Builder</div>
+        <div class="plan-title-sub">
+          Purpose of the Pre-Certification Audit Report
+To document the findings, observations, and readiness of the organisation’s Asset Management System (AMS) prior to undergoing the formal ISO 55001 certification audit.</div>
+        <input
+          type="text"
+          id="planName"
+          class="plan-name-input"
+          placeholder="Plan name (e.g. Asset Information Strategy – 2026–2030)"
+          oninput="handlePlanNameChange(this.value)"
+        />
+      </div>
+
+      <div class="overall-wrapper">
+        <div class="overall-label-row">
+          <span>Clause completion</span>
+          <span id="overallPercentLabel">0%</span>
+        </div>
+        <div class="overall-bar">
+          <div class="overall-bar-fill" id="overallBarFill"></div>
+        </div>
+        <div class="overall-subtitle" id="overallSubtitle">
+          0 of 0 clauses have user content.
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="saved-plans">
+          <label for="savedPlansSelect">Saved AIS drafts:</label>
+          <select id="savedPlansSelect">
+            <option value="">(none yet)</option>
+          </select>
+        </div>
+        <div class="top-buttons">
+          <button class="btn-top primary" onclick="savePlan()">Save AIS</button>
+          <button class="btn-top" onclick="loadPlan()">Load AIS</button>
+          <button class="btn-top" onclick="newPlan()">New AIS</button>
+          <button class="btn-top" onclick="printSelected()">Print selected clauses</button>
+          <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+      <!-- LEFT -->
+      <div class="panel panel-left">
+        <div class="panel-inner">
+          <div class="panel-title">AIS learning clauses</div>
+          <div class="panel-subtitle">
+            Tick to include clause + text in export/print. Click a row (or ?) to edit and view guidance.
+          </div>
+          <div class="header-list" id="headerList"></div>
+          <div class="left-footer">
+            <button class="btn-guide" onclick="openAISGuide()">
+              Download AIS Guide (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE -->
+      <div class="panel panel-middle">
+        <div class="panel-inner">
+          <div class="panel-title">Guidance and AIS text</div>
+          <div class="accordion" id="accordion"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="panel panel-right">
+        <div class="panel-inner">
+          <div class="panel-title">Completion dashboard</div>
+          <div class="dash-stat" id="dashStatMain"></div>
+          <div class="panel-subtitle">
+            A clause is considered <strong>complete</strong> once some user text has been entered.
+          </div>
+          <ul class="dash-list" id="dashList"></ul>
+          <div class="dash-saved-title" id="dashSavedTitle" style="display:none;">
+            Saved AIS in this browser:
+          </div>
+          <ul class="dash-saved-list" id="dashSavedList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guidance modal -->
+  <div class="guidance-modal" id="guidanceModal">
+    <div class="guidance-modal-content">
+      <div class="guidance-modal-header">
+        <div class="guidance-modal-title" id="guidanceModalTitle"></div>
+        <button class="guidance-close" onclick="closeGuidance()">×</button>
+      </div>
+      <div class="guidance-modal-body" id="guidanceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Asset Academy – Asset Information Strategy (AIS) Learning Template Builder. All rights reserved.
+  </div>
+
+  <script>
+    /***********************
+     * DATA MODEL – from AIS learning template
+     ***********************/
+    const planHeaders = [
+  {
+    id: "8_1_s1",
+    title: "1. Introduction",
+    guidance: `<p>Purpose of the Pre-Certification Audit Report
+To document the findings, observations, and readiness of the organisation’s Asset Management System (AMS) prior to undergoing the formal ISO 55001 certification audit.</p><p>Objective
+Identify any remaining non-conformities, assess compliance with ISO 55001 clauses, and ensure all corrective actions are addressed before the final audit.</p><p>Alignment with Standards
+Aligned with ISO 55001 Clause 9.2 (Internal Audit) and ISO 19011 (Guidelines for Auditing Management Systems), as well as GFMAM Asset Management System principles.</p>`
+  },
+  {
+    id: "8_1_s2",
+    title: "2. Pre-Certification Audit Summary",
+    guidance: ``
+  },
+  {
+    id: "8_1_s3",
+    title: "3. Detailed Audit Findings Table",
+    guidance: `<p>(Add rows for each clause or process reviewed)</p>`
+  },
+  {
+    id: "8_1_s4",
+    title: "4. Audit Observations",
+    guidance: `<p>Positive Practices</p><p>Strong leadership engagement in AMS reviews</p><p>Asset register accuracy improved significantly since last review</p><p>Documented roles and responsibilities well aligned with ISO 55001 Clause 5.3</p><p>Areas for Improvement</p><p>Inconsistent stakeholder engagement documentation</p><p>Limited integration between financial planning and asset lifecycle costing</p><p>Varying levels of user training and awareness of AMS roles</p>`
+  },
+  {
+    id: "8_1_s5",
+    title: "5. Corrective and Preventive Action Summary",
+    guidance: `<p>All non-conformities documented in the Corrective Action Log</p><p>High-priority issues assigned with due dates and follow-up audits</p><p>Preventive actions proposed for systemic risks or improvement opportunities</p>`
+  },
+  {
+    id: "8_1_s6",
+    title: "6. Follow-Up Plan",
+    guidance: `<p>Next internal review to verify corrective actions: [Insert Date]</p><p>Audit report and action log submitted to AMS Steering Committee</p><p>Closure of findings required before certification audit scheduling</p>`
+  },
+  {
+    id: "8_1_s7",
+    title: "7. Appendices",
+    guidance: `<p>Full Checklist Against ISO 55001 Clauses</p><p>Corrective Action Log Extract</p><p>Risk Register Summary</p><p>Training Attendance Records (if applicable)</p><p>Pre-Certification Readiness Checklist</p><p>Audit Evidence File Index</p>`
+  }
+];
+
+    const STORAGE_KEY = "8_1_builder_last";
+    const PLANS_KEY   = "8_1_builder_plans";
+
+    // State: { [id]: { text: string, include: boolean } }
+    let headerState = {};
+    let planName = "";
+
+    /***********************
+     * INIT
+     ***********************/
+    document.addEventListener("DOMContentLoaded", () => {
+      planHeaders.forEach(h => {
+        headerState[h.id] = { text: "", include: false };
+      });
+      // default: cover page included
+      if (headerState["ai0"]) {
+        headerState["ai0"].include = true;
+      }
+
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const payload = JSON.parse(raw);
+          if (payload && payload.headerState) {
+            headerState = payload.headerState;
+            planName = payload.planName || "";
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      renderAll();
+      refreshSavedPlansList();
+    });
+
+    /***********************
+     * RENDER
+     ***********************/
+    function renderAll() {
+      renderHeaderList();
+      renderAccordion();
+      renderDashboard();
+      updateOverallProgress();
+      document.getElementById("planName").value = planName || "";
+    }
+
+    function renderHeaderList() {
+      const list = document.getElementById("headerList");
+      list.innerHTML = "";
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        const row = document.createElement("div");
+        row.className = "header-row";
+        row.dataset.id = h.id;
+
+        if (st.include) row.classList.add("export-selected");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!st.include;
+        cb.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setInclude(h.id, cb.checked);
+        });
+
+        const label = document.createElement("div");
+        label.className = "header-label";
+        label.textContent = h.title;
+
+        const status = document.createElement("div");
+        status.className = "header-status";
+        if (st.text && st.text.trim().length > 0) {
+          status.textContent = "Done";
+          status.classList.add("done");
+        } else {
+          status.textContent = "Open";
+        }
+
+        row.appendChild(cb);
+        row.appendChild(label);
+        row.appendChild(status);
+
+        row.addEventListener("click", () => scrollToAccordion(h.id));
+
+        list.appendChild(row);
+      });
+    }
+
+    function renderAccordion() {
+      const acc = document.getElementById("accordion");
+      acc.innerHTML = "";
+
+      planHeaders.forEach((h, index) => {
+        const st = headerState[h.id] || { text: "", include: false };
+
+        const item = document.createElement("div");
+        item.className = "acc-item";
+        item.id = "accItem_" + h.id;
+
+        const header = document.createElement("div");
+        header.className = "acc-header";
+        header.addEventListener("click", () => toggleAccordionBody(h.id));
+
+        const title = document.createElement("div");
+        title.className = "acc-title";
+        title.textContent = h.title;
+
+        const controls = document.createElement("div");
+        controls.className = "acc-controls";
+
+        const help = document.createElement("button");
+        help.type = "button";
+        help.className = "acc-help";
+        help.textContent = "?";
+        help.title = "Show guidance for this clause";
+        help.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showGuidance(h.id);
+        });
+
+        const toggle = document.createElement("div");
+        toggle.className = "acc-toggle";
+        toggle.id = "accToggle_" + h.id;
+        toggle.textContent = index === 0 ? "−" : "+";
+
+        controls.appendChild(help);
+        controls.appendChild(toggle);
+
+        header.appendChild(title);
+        header.appendChild(controls);
+
+        const body = document.createElement("div");
+        body.className = "acc-body";
+        body.id = "accBody_" + h.id;
+        if (index === 0) {
+          body.classList.add("open");
+        }
+
+        const guidanceBlock = document.createElement("div");
+        guidanceBlock.className = "guidance-block";
+        guidanceBlock.innerHTML = h.guidance;
+
+        const label = document.createElement("div");
+        label.className = "user-input-label";
+        label.textContent = "Your AIS text for this clause";
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "user-input";
+        textarea.value = st.text || "";
+        textarea.addEventListener("input", () => setText(h.id, textarea.value));
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = "Summarise how this applies to your organisation. Keep it practical and decision-focused.";
+
+        body.appendChild(guidanceBlock);
+        body.appendChild(label);
+        body.appendChild(textarea);
+        body.appendChild(hint);
+
+        item.appendChild(header);
+        item.appendChild(body);
+
+        acc.appendChild(item);
+      });
+    }
+
+    function renderDashboard() {
+      const dashStat = document.getElementById("dashStatMain");
+      const dashList = document.getElementById("dashList");
+      const dashSavedTitle = document.getElementById("dashSavedTitle");
+      const dashSavedList = document.getElementById("dashSavedList");
+
+      dashList.innerHTML = "";
+      dashSavedList.innerHTML = "";
+
+      let completed = 0;
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        if (st.text && st.text.trim().length > 0) completed++;
+      });
+
+      const total = planHeaders.length;
+      dashStat.textContent =
+        "You have completed " + completed + " of " + total + " clauses.";
+
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        const li = document.createElement("li");
+        const status = (st.text && st.text.trim().length > 0) ? "Done" : "Open";
+        const inc = st.include ? " (selected)" : "";
+        li.textContent = h.title + ": " + status + inc;
+        if (st.include) li.classList.add("selected");
+        dashList.appendChild(li);
+      });
+
+      const plans = getSavedPlans();
+      const names = Object.keys(plans);
+      if (names.length > 0) {
+        dashSavedTitle.style.display = "block";
+        names.sort((a, b) => a.localeCompare(b));
+        names.forEach(name => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          dashSavedList.appendChild(li);
+        });
+      } else {
+        dashSavedTitle.style.display = "none";
+      }
+    }
+
+    function updateOverallProgress() {
+      let completed = 0;
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        if (st.text && st.text.trim().length > 0) completed++;
+      });
+
+      const total = planHeaders.length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      document.getElementById("overallBarFill").style.width = percent + "%";
+      document.getElementById("overallPercentLabel").textContent = percent + "%";
+      document.getElementById("overallSubtitle").textContent =
+        completed + " of " + total + " clauses have user content.";
+
+      document.querySelectorAll(".header-row").forEach(row => {
+        const id = row.dataset.id;
+        const st = headerState[id] || { text: "", include: false };
+        const statusEl = row.querySelector(".header-status");
+        statusEl.classList.remove("done");
+        if (st.text && st.text.trim().length > 0) {
+          statusEl.textContent = "Done";
+          statusEl.classList.add("done");
+        } else {
+          statusEl.textContent = "Open";
+        }
+        row.classList.toggle("export-selected", !!st.include);
+      });
+    }
+
+    /***********************
+     * STATE HELPERS
+     ***********************/
+    function setText(id, text) {
+      headerState[id] = headerState[id] || { text: "", include: false };
+      headerState[id].text = text;
+      updateOverallProgress();
+      renderDashboard();
+      saveLast(false);
+    }
+
+    function setInclude(id, include) {
+      headerState[id] = headerState[id] || { text: "", include: false };
+      headerState[id].include = include;
+      renderDashboard();
+      updateOverallProgress();
+      saveLast(false);
+    }
+
+    function handlePlanNameChange(name) {
+      planName = name;
+      saveLast(false);
+    }
+
+    function goToAssetAcademy() {
+      window.location.href = "https://asset-academy.com";
+    }
+
+    function openAISGuide() {
+      // Adjust path/filename if your PDF is named differently or hosted elsewhere
+      window.open("Asset_Information_Strategy_Development_Guide.pdf", "_blank");
+    }
+
+    /***********************
+     * ACCORDION
+     ***********************/
+    function toggleAccordionBody(id) {
+      const body = document.getElementById("accBody_" + id);
+      const toggle = document.getElementById("accToggle_" + id);
+      if (!body || !toggle) return;
+      const open = body.classList.contains("open");
+      body.classList.toggle("open", !open);
+      toggle.textContent = open ? "+" : "−";
+    }
+
+    function scrollToAccordion(id) {
+      const item = document.getElementById("accItem_" + id);
+      if (!item) return;
+      item.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      document.querySelectorAll(".header-row").forEach(row => {
+        row.classList.toggle("active", row.dataset.id === id);
+      });
+    }
+
+    /***********************
+     * GUIDANCE MODAL
+     ***********************/
+    function showGuidance(id) {
+      const modal = document.getElementById("guidanceModal");
+      const titleEl = document.getElementById("guidanceModalTitle");
+      const bodyEl = document.getElementById("guidanceModalBody");
+
+      const header = planHeaders.find(h => h.id === id);
+      if (!header) return;
+
+      titleEl.textContent = header.title + " – guidance";
+      bodyEl.innerHTML = header.guidance;
+      modal.classList.add("open");
+    }
+
+    function closeGuidance() {
+      const modal = document.getElementById("guidanceModal");
+      modal.classList.remove("open");
+    }
+
+    /***********************
+     * SAVE / LOAD – LAST SESSION
+     ***********************/
+    function saveLast(showAlert = true) {
+      const payload = {
+        headerState: headerState,
+        planName: planName,
+        timestamp: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (showAlert) {
+          alert("Last AIS session saved in this browser.");
+        }
+      } catch (e) {
+        console.error("Could not save last AIS session:", e);
+      }
+    }
+
+    function getSavedPlans() {
+      try {
+        const raw = localStorage.getItem(PLANS_KEY);
+        if (!raw) return {};
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) {
+        console.error("Could not read saved AIS plans:", e);
+        return {};
+      }
+    }
+
+    function setSavedPlans(obj) {
+      try {
+        localStorage.setItem(PLANS_KEY, JSON.stringify(obj));
+      } catch (e) {
+        console.error("Could not write saved AIS plans:", e);
+      }
+    }
+
+    function refreshSavedPlansList() {
+      const select = document.getElementById("savedPlansSelect");
+      const plans = getSavedPlans();
+      const names = Object.keys(plans).sort((a, b) => a.localeCompare(b));
+
+      select.innerHTML = "";
+      const optDefault = document.createElement("option");
+      optDefault.value = "";
+      optDefault.textContent = "(none yet)";
+      select.appendChild(optDefault);
+
+      names.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+    }
+
+    /***********************
+     * SAVE / LOAD – NAMED PLANS
+     ***********************/
+    function savePlan() {
+      const name = prompt("Save AIS as (enter a plan name):", planName || "");
+      if (!name) return;
+
+      const payload = {
+        headerState: headerState,
+        planName: name,
+        timestamp: new Date().toISOString()
+      };
+
+      const plans = getSavedPlans();
+      plans[name] = payload;
+      setSavedPlans(plans);
+      planName = name;
+      saveLast(false);
+      refreshSavedPlansList();
+      alert("AIS \"" + name + "\" saved in this browser.");
+    }
+
+    function loadPlan() {
+      const select = document.getElementById("savedPlansSelect");
+      const name = select.value || prompt("Load which AIS? (type the exact name):", "");
+      if (!name) return;
+
+      const plans = getSavedPlans();
+      const payload = plans[name];
+      if (!payload || !payload.headerState) {
+        alert("No saved AIS found with that name in this browser.");
+        return;
+      }
+
+      headerState = payload.headerState || headerState;
+      planName = payload.planName || name;
+
+      renderAll();
+      refreshSavedPlansList();
+      saveLast(false);
+
+      alert("AIS \"" + name + "\" loaded from this browser.");
+    }
+
+    function newPlan() {
+      if (!confirm("Start a new AIS and clear all text?")) return;
+      headerState = {};
+      planHeaders.forEach(h => {
+        headerState[h.id] = { text: "", include: false };
+      });
+      if (headerState["ai0"]) headerState["ai0"].include = true;
+      planName = "";
+      renderAll();
+      saveLast(false);
+    }
+
+    /***********************
+     * PRINT SELECTED
+     ***********************/
+    function printSelected() {
+      const selected = planHeaders.filter(
+        h => headerState[h.id] && headerState[h.id].include
+      );
+
+      if (selected.length === 0) {
+        alert("No clauses ticked for export/print.");
+        return;
+      }
+
+      const title = planName || "Asset Information Strategy – Export";
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Popup blocked – please allow popups to print.");
+        return;
+      }
+
+      const doc = win.document;
+      doc.title = title;
+
+      const style = doc.createElement("style");
+      style.textContent =
+        "body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:20px;font-size:13px;}" +
+        "h1{font-size:18px;margin-bottom:6px;}" +
+        "h2{font-size:15px;margin-top:16px;margin-bottom:4px;}" +
+        ".section{margin-bottom:10px;}" +
+        ".user-text{white-space:pre-wrap;border:1px solid #cccccc;padding:6px;border-radius:3px;background:#fdfdfd;}";
+      doc.head.appendChild(style);
+
+      doc.body.innerHTML = "";
+
+      const h1 = doc.createElement("h1");
+      h1.textContent = title;
+      doc.body.appendChild(h1);
+
+      selected.forEach(h => {
+        const st = headerState[h.id] || { text: "" };
+
+        const section = doc.createElement("div");
+        section.className = "section";
+
+        const h2 = doc.createElement("h2");
+        h2.textContent = h.title;
+        section.appendChild(h2);
+
+        const textDiv = doc.createElement("div");
+        textDiv.className = "user-text";
+        textDiv.textContent = st.text || "";
+        section.appendChild(textDiv);
+
+        doc.body.appendChild(section);
+      });
+
+      win.focus();
+      if (win.setTimeout) {
+        win.setTimeout(() => win.print(), 100);
+      } else {
+        win.print();
+      }
+    }
+  </script>
+</body>
+</html>

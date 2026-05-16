@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AM24Seven Ecosystem | Asset Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap & jQuery (for consistency with your other tools) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+      crossorigin="anonymous"
+    />
+
+    <!-- Lexend Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --aa-bg-cream: #fdf7ec;
+        --aa-panel-bg: #fffdf7;
+        --aa-panel-border: #e2ddd2;
+        --aa-text-main: #102a43;
+        --aa-text-muted: #4b5563;
+        --aa-teal: #14b8a6;
+        --aa-teal-soft: #a7f3d0;
+        --aa-pill-bg: #e0f2f1;
+        --aa-pill-border: #80cbc4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: var(--aa-bg-cream);
+        color: var(--aa-text-main);
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      /* Top navigation bar */
+
+      .aa-topbar {
+        border-bottom: 1px solid #e5e7eb;
+        background: #ffffff;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+
+      .aa-topbar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .aa-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .aa-brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .aa-brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .aa-brand-text-main {
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .aa-brand-text-sub {
+        font-size: 0.75rem;
+        color: var(--aa-text-muted);
+      }
+
+      .aa-nav-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .aa-nav-btn {
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: #ffffff;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        color: var(--aa-text-main);
+        transition: background 0.12s ease, box-shadow 0.12s ease,
+          transform 0.08s ease;
+      }
+
+      .aa-nav-btn.primary {
+        background: linear-gradient(135deg, #0f766e, #14b8a6);
+        color: #ffffff;
+        border-color: #0f766e;
+      }
+
+      .aa-nav-btn .icon {
+        font-size: 0.9rem;
+      }
+
+      .aa-nav-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      }
+
+      /* Layout shell */
+
+      .shell {
+        height: calc(100vh - 64px);
+        padding: 0.8rem 0.8rem 1rem;
+      }
+
+      .aa-shell-panel {
+        background: linear-gradient(135deg, #fffdf7, #f3fafb);
+        border-radius: 1.25rem;
+        border: 1px solid var(--aa-panel-border);
+        box-shadow: 0 18px 50px rgba(148, 163, 184, 0.45);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+
+      .aa-shell-header {
+        padding: 0.75rem 1rem 0.4rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .aa-shell-title {
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #0f172a;
+      }
+
+      .aa-shell-subtitle {
+        font-size: 0.8rem;
+        color: var(--aa-text-muted);
+      }
+
+      .aa-shell-header-meta {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .aa-file-indicator span {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--aa-text-muted);
+      }
+
+      .aa-file-indicator strong {
+        display: block;
+        font-size: 0.78rem;
+      }
+
+      .aa-scroll-indicator {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 120px;
+      }
+
+      .aa-scroll-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--aa-text-muted);
+      }
+
+      .aa-scroll-bar {
+        position: relative;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.35);
+        overflow: hidden;
+      }
+
+      .aa-scroll-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          #0f766e,
+          #14b8a6,
+          #22c55e,
+          #0ea5e9
+        );
+        width: 0%;
+        transition: width 0.1s ease-out;
+      }
+
+      .aa-main-row {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        height: 100%;
+      }
+
+      /* Side navs */
+
+      .side-nav {
+        background: #ffffff;
+        border-radius: 0.9rem;
+        border: 1px solid var(--aa-panel-border);
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        box-shadow: 0 10px 26px rgba(148, 163, 184, 0.4);
+        height: 100%;
+      }
+
+      .side-nav h2 {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        margin-bottom: 0.35rem;
+        color: var(--aa-text-muted);
+      }
+
+      .side-nav button {
+        background: linear-gradient(135deg, #ecfeff, #e0f2f1);
+        border-radius: 0.55rem;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        padding: 0.4rem 0.55rem;
+        font-size: 0.75rem;
+        text-align: left;
+        color: var(--aa-text-main);
+        cursor: pointer;
+        transition: background 0.12s ease, transform 0.08s ease,
+          box-shadow 0.12s ease;
+      }
+
+      .side-nav button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(148, 163, 184, 0.35);
+        background: linear-gradient(135deg, #e0f2f1, #ccfbf1);
+      }
+
+      /* Viewer */
+
+      .viewer-shell {
+        background: #ffffff;
+        border-radius: 0.9rem;
+        border: 1px solid var(--aa-panel-border);
+        box-shadow: 0 10px 26px rgba(148, 163, 184, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .viewer-toolbar {
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .viewer-file {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .viewer-file span.dot {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 999px;
+        background: radial-gradient(circle at 0 0, #14b8a6 0, #0ea5e9 40%);
+        box-shadow: 0 0 10px rgba(20, 184, 166, 0.7);
+      }
+
+      .viewer-file-txt {
+        font-size: 0.75rem;
+      }
+
+      .viewer-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .viewer-tag {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--aa-pill-border);
+        color: var(--aa-text-main);
+        background: var(--aa-pill-bg);
+      }
+
+      .viewer-badge {
+        font-size: 0.7rem;
+        padding: 0.18rem 0.5rem;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: var(--aa-text-muted);
+        border: 1px solid #e2e8f0;
+      }
+
+      .viewer {
+        padding: 0.85rem 0.9rem 1.1rem;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .viewer h1 {
+        font-size: 1.35rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .viewer h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .viewer h3 {
+        font-size: 0.95rem;
+        margin-top: 0.8rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .viewer p {
+        margin-bottom: 0.5rem;
+        color: var(--aa-text-muted);
+      }
+
+      .viewer ul {
+        padding-left: 1.2rem;
+      }
+
+      .viewer li {
+        margin-bottom: 0.25rem;
+      }
+
+      .content-pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.8rem 0;
+      }
+
+      .content-pill {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: var(--aa-pill-bg);
+        border: 1px solid var(--aa-pill-border);
+        color: var(--aa-text-main);
+      }
+
+      .content-panel {
+        margin-top: 0.6rem;
+        padding: 0.7rem 0.75rem;
+        border-radius: 0.7rem;
+        background: linear-gradient(135deg, #ecfeff, #fef9c3);
+        border: 1px dashed rgba(148, 163, 184, 0.7);
+      }
+
+      .content-panel h3 {
+        margin-top: 0;
+      }
+
+      /* Plan subject panel + subsections */
+
+      .plan-panel-header {
+        margin-bottom: 0.75rem;
+      }
+
+      .plan-panel-header p {
+        margin-bottom: 0.35rem;
+      }
+
+      .subsection-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .subsection-row {
+        position: relative;
+        border-radius: 0.75rem;
+        padding: 0.7rem 0.8rem 0.8rem;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        background: #f9fafb;
+      }
+
+      .subsection-row-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .subsection-row-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .subsection-help {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.25);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+      }
+
+      .subsection-actions {
+        margin-top: 0.55rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .subsection-btn {
+        font-size: 0.78rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: #ffffff;
+        color: var(--aa-text-main);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: background 0.12s ease, box-shadow 0.12s ease,
+          transform 0.08s ease;
+      }
+
+      .subsection-btn.plan {
+        background: linear-gradient(135deg, #e0f2f1, #a7f3d0);
+        border-color: #0f766e;
+        color: #064e3b;
+      }
+
+      .subsection-btn.training {
+        background: linear-gradient(135deg, #e0f2fe, #f5f3ff);
+        border-color: #2563eb;
+        color: #1e293b;
+      }
+
+      .subsection-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px rgba(148, 163, 184, 0.4);
+      }
+
+      /* Unique pastel backgrounds for rows */
+
+      .subsection-color-1 {
+        background: linear-gradient(135deg, #ecfeff, #e0f2f1);
+      }
+      .subsection-color-2 {
+        background: linear-gradient(135deg, #fef9c3, #fffbeb);
+      }
+      .subsection-color-3 {
+        background: linear-gradient(135deg, #f5f3ff, #e0f2fe);
+      }
+      .subsection-color-4 {
+        background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+      }
+      .subsection-color-5 {
+        background: linear-gradient(135deg, #fee2e2, #fef2f2);
+      }
+      .subsection-color-6 {
+        background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      }
+
+      /* Right-hand tools panel */
+
+      .tools-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-bottom: 0.4rem;
+        color: var(--aa-text-muted);
+      }
+
+      .tool-card {
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        padding: 0.5rem 0.6rem;
+        background: linear-gradient(135deg, #ecfeff, #f5f3ff);
+        margin-bottom: 0.4rem;
+      }
+
+      .tool-card h3 {
+        font-size: 0.8rem;
+        margin: 0 0 0.2rem;
+      }
+
+      .tool-card p {
+        font-size: 0.75rem;
+        margin: 0 0 0.35rem;
+      }
+
+      .tool-card button {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: #ffffff;
+        color: var(--aa-text-main);
+        cursor: pointer;
+      }
+
+      .tool-card button:hover {
+        background: #e0f2fe;
+      }
+
+      @media (max-width: 992px) {
+        .aa-main-row {
+          flex-direction: column;
+          height: auto;
+        }
+
+        .side-nav {
+          min-height: 0;
+          order: 2;
+        }
+
+        .viewer-shell {
+          order: 1;
+          min-height: 320px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top bar -->
+    <header class="aa-topbar">
+      <div class="aa-topbar-inner">
+        <div class="aa-brand">
+          <div class="aa-brand-logo">
+            <!-- Update src to your actual logo filename as needed -->
+            <img src="logoxSTO.png" alt="AM24Seven Logo" />
+          </div>
+          <div>
+            <div class="aa-brand-text-main">AM24Seven</div>
+            <div class="aa-brand-text-sub">Asset Academy | Plans &amp; Training</div>
+          </div>
+        </div>
+
+        <div class="aa-nav-buttons">
+          <button
+            class="aa-nav-btn"
+            onclick="window.location.href='https://asset-academy.com';"
+          >
+            <span class="icon">🏠</span>
+            Asset Academy
+          </button>
+          <button class="aa-nav-btn primary" onclick="goHome();">
+            <span class="icon">⟳</span>
+            Home
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="aa-shell-panel">
+        <div class="aa-shell-header">
+          <div>
+            <div class="aa-shell-title">AM24Seven Ecosystem</div>
+            <div class="aa-shell-subtitle">
+              Implementation phases, plan builders and training modules
+            </div>
+          </div>
+
+          <div class="aa-shell-header-meta">
+            <div class="aa-file-indicator">
+              <span>Current view</span>
+              <strong id="current-file">HOME</strong>
+            </div>
+
+            <div class="aa-scroll-indicator">
+              <div class="aa-scroll-label">Viewer scroll</div>
+              <div class="aa-scroll-bar">
+                <div id="viewer-scroll-fill" class="aa-scroll-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aa-shell-body">
+          <div class="aa-main-row">
+            <!-- Left side nav -->
+            <div class="col-12 col-md-2 col-lg-2">
+              <aside class="side-nav left">
+                <h2>AM24Seven – AMS Implementation Phases</h2>
+                <button onclick="showPlanSubject('initiating')">
+                  1. Initiating an Asset Management System Implementation Project
+                </button>
+                <button onclick="showPlanSubject('gap')">
+                  2. Gap Analysis
+                </button>
+                <button onclick="showPlanSubject('strategy')">
+                  3. Developing an Asset Management Strategy
+                </button>
+                <button onclick="showPlanSubject('establishing')">
+                  4. Establishing an Asset Management System
+                </button>
+                <button onclick="showPlanSubject('implementing')">
+                  5. Implementing the Asset Management System (AMS)
+                </button>
+                <button onclick="showPlanSubject('monitoring')">
+                  6. Monitoring and Reviewing
+                </button>
+                <button onclick="showPlanSubject('improvement')">
+                  7. Continual Improvement
+                </button>
+                <button onclick="showPlanSubject('certification')">
+                  8. Certification
+                </button>
+                <button onclick="showPlanSubject('enablers')">
+                  9. Asset Management System Enablers
+                </button>
+              </aside>
+            </div>
+
+            <!-- Main viewer -->
+            <div class="col-12 col-md-7 col-lg-8">
+              <section class="viewer-shell">
+                <div class="viewer-toolbar">
+                  <div class="viewer-file">
+                    <span class="dot"></span>
+                    <div class="viewer-file-txt">
+                      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em;">
+                        AM24Seven Viewer
+                      </div>
+                      <div style="font-size: 0.8rem; font-weight: 600;">
+                        <span id="viewer-file-label">Home</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="viewer-tools">
+                    <span class="viewer-tag">ISO 55001 aligned</span>
+                    <span class="viewer-badge">Plans &amp; Training</span>
+                  </div>
+                </div>
+
+                <div id="viewer" class="viewer">
+                  <!-- Filled by JS -->
+                </div>
+              </section>
+            </div>
+
+            <!-- Right side tools -->
+            <div class="col-12 col-md-3 col-lg-2">
+              <aside class="side-nav right">
+                <h2 class="tools-title">AM24Seven Tools</h2>
+
+                <div class="tool-card">
+                  <h3>Level 1 – AM24Seven Framework</h3>
+                  <p>
+                    Top-level view of asset management objectives, value,
+                    risk and performance.
+                  </p>
+                  <button onclick="openTool('am24seven_level1.html')">
+                    Open Level 1
+                  </button>
+                </div>
+
+                <div class="tool-card">
+                  <h3>GFMAM – AM Landscape</h3>
+                  <p>
+                    Quick Guides to the 7 Subjects
+                  </p>
+                  <button onclick="openTool('GFAM_TRAINING.html')">
+                    Open GFMAM Training
+                  </button>
+                </div>
+
+                <div class="tool-card">
+                  <h3>Plan &amp; Training Index</h3>
+                  <p>
+                    Use this page as the index to every plan builder and
+                    training module in the AMS implementation pathway.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Utility: inject HTML into viewer
+      function setViewerHTML(html) {
+        const viewer = document.getElementById("viewer");
+        const viewerLabel = document.getElementById("viewer-file-label");
+        if (viewer) {
+          viewer.innerHTML = html;
+          viewer.scrollTop = 0;
+        }
+        if (viewerLabel) {
+          const currentFileSpan = document.getElementById("current-file");
+          viewerLabel.textContent = currentFileSpan
+            ? currentFileSpan.textContent
+            : "View";
+        }
+      }
+
+      function openTool(url) {
+        if (!url) return;
+        window.open(url, "_blank", "noopener");
+      }
+
+      // Home screen content
+      function goHome() {
+        const currentFileSpan = document.getElementById("current-file");
+        if (currentFileSpan) currentFileSpan.textContent = "HOME";
+
+        const homeHTML = `
+          <div>
+            <h1>AM24Seven – All Plans &amp; Training Modules</h1>
+            <p>
+              This index connects every implementation phase of your Asset
+              Management System (AMS) to its supporting plan builders and
+              training modules. Use the left-hand menu to select the phase
+              you are working on, then choose the relevant plan builder or
+              training module for that topic.
+            </p>
+
+            <div class="content-pill-row">
+              <span class="content-pill">Initiation</span>
+              <span class="content-pill">Gap Analysis</span>
+              <span class="content-pill">Strategy &amp; SAMP</span>
+              <span class="content-pill">AMS Establishment</span>
+              <span class="content-pill">Implementation</span>
+              <span class="content-pill">Monitoring &amp; Review</span>
+              <span class="content-pill">Continual Improvement</span>
+              <span class="content-pill">Certification</span>
+              <span class="content-pill">AMS Enablers</span>
+            </div>
+
+            <div class="content-panel">
+              <h3>How to use this index</h3>
+              <ul>
+                <li>
+                  Start with the <strong>Initiating</strong> and
+                  <strong>Gap Analysis</strong> phases to define scope, SMART
+                  objectives and stakeholder expectations.
+                </li>
+                <li>
+                  Move into <strong>Strategy</strong> and
+                  <strong>Establishing the AMS</strong> to create your policy,
+                  SAMP and supporting plans (asset, data, risk and lifecycle).
+                </li>
+                <li>
+                  Use <strong>Implementing</strong>,
+                  <strong>Monitoring &amp; Reviewing</strong> and
+                  <strong>Continual Improvement</strong> to embed, measure and
+                  uplift performance.
+                </li>
+                <li>
+                  Close the loop with <strong>Certification</strong>, using
+                  the pre-certification and audit templates to demonstrate
+                  ISO 55001 alignment.
+                </li>
+                <li>
+                  Leverage <strong>AMS Enablers</strong> (9Key Questions, 6W1H,
+                  7R's, C6 and related tools) to support value-based
+                  decision-making across all phases.
+                </li>
+              </ul>
+            </div>
+          </div>
+        `;
+        setViewerHTML(homeHTML);
+      }
+
+      // Data from the Word document – phases and sub-templates
+      const planSubjects = {
+        initiating: {
+          label: "1. Initiating an Asset Management System Implementation Project",
+          description:
+            "Define objectives, stakeholders and project governance to launch the AMS implementation.",
+          subsections: [
+            "[Organisation Name] SMART Objectives Template",
+            "[Organisation Name] Stakeholder Identification and Communication Plan",
+            "Example Stakeholder Management Plan Template",
+            "[Organisation Name] Project Team List",
+            "[Organisation Name] RACI Matrix",
+            "[Organisation Name] Kick-Off Meeting Agenda and Workshop Topics Template"
+          ]
+        },
+        gap: {
+          label: "2. Gap Analysis",
+          description:
+            "Understand the current state and identify gaps against ISO 55001 and good practice.",
+          subsections: [
+            "[Organisation Name] Current State Report",
+            "[Organisation Name] Benchmarking Matrix – ISO 55001 Alignment",
+            "[Organisation Name] Gap Analysis Report",
+            "Organisation Name] Asset Management Improvement Plan Strategic Action Plan Template"
+          ]
+        },
+        strategy: {
+          label: "3. Developing an Asset Management Strategy",
+          description:
+            "Develop policy, SAMP and supporting strategies that align with organisational objectives.",
+          subsections: [
+            "Example Asset Management Policy",
+            "Asset Management Policy, Typical headers and References",
+            "Strategic Asset Management Plan (SAMP), Typical headers and References",
+            "[Organisation Name] Asset Lifecycle Management Matrix",
+            "[Organisation Name] Risk Management Framework Template",
+            "[Organisation Name] Strategic Implementation Plan Template"
+          ]
+        },
+        establishing: {
+          label: "4. Establishing an Asset Management System",
+          description:
+            "Define and document the core AMS artefacts and registers required for implementation.",
+          subsections: [
+            "[Organisation Name] Asset Register Template",
+            "[Organisation Name] Asset Information Strategy",
+            "[Organisation Name] Asset Management Plan",
+            "[Organisation Name] Data Management Plan Template",
+            "[Organisation Name] Audit and Review Checklist Template"
+          ]
+        },
+        implementing: {
+          label: "5. Implementing the Asset Management System (AMS)",
+          description:
+            "Deliver training, change management and pilot activities to embed the AMS.",
+          subsections: [
+            "[Organisation Name] Training and Competence Development Plan Template",
+            "[Organisation Name] Training Needs Analysis (TNA) Plan and Methodology Template",
+            "[Organisation Name] Change Management Plan Template",
+            "[Organisation Name] Pilot Implementation Plan Template",
+            "[Organisation Name] Pilot Review and Optimisation Report Template",
+            "[Organisation Name] Full-Scale Asset Management System (AMS) Deployment Plan Template"
+          ]
+        },
+        monitoring: {
+          label: "6. Monitoring and Reviewing",
+          description:
+            "Measure performance, complete audits and undertake structured management reviews.",
+          subsections: [
+            "[Organisation Name] Performance Monitoring Plan",
+            "[Organisation Name] Internal Audit Plan Template",
+            "[Organisation Name] Corrective Action Plan Template",
+            "[Organisation Name] Management Review Plan Template"
+          ]
+        },
+        improvement: {
+          label: "7. Continual Improvement",
+          description:
+            "Capture improvement opportunities, corrective actions and learning from implementation.",
+          subsections: [
+            "[Organisation Name] Continuous Improvement Plan Template",
+            "[Organisation Name] Improvement Opportunities Log Template",
+            "[Organisation Name] Corrective and Preventive Action Plan (CAPA) Template",
+            "[Organisation Name] Management Review Report Template (Continual Improvement Focus)",
+            "[Organisation Name] Implementation and Monitoring Log Template",
+            "[Organisation Name] Pre-Implementation Change Communication Plan Template"
+          ]
+        },
+        certification: {
+          label: "8. Certification",
+          description:
+            "Prepare for and manage ISO 55001 certification audits and ongoing maintenance.",
+          subsections: [
+            "[Organisation Name] Pre-Certification Audit Report Template",
+            "Organisation Name] Certification Audit Preparation Checklist Template",
+            "Organisation Name] Certification Audit Plan",
+            "[Organisation Name] Audit Closure Report Template",
+            "[Organisation Name] Maintenance and Improvement Log Template"
+          ]
+        },
+        enablers: {
+          label: "9. Asset Management System Enablers",
+          description:
+            "Cross-cutting methods and tools that support value, risk and performance decisions across the AMS lifecycle.",
+          subsections: [
+            "9.1 9Key Questions",
+            "9.2 6W1H",
+            "9.3 7R's",
+            "9.4 C6",
+            "9.5 Customer Centricity",
+            "9.6 Delivery Model",
+            "9.7 APEX Documents",
+            "9.10 DACMP: Digital Asset Class Management Plans"
+          ]
+        }
+      };
+
+      // Helper to turn subsection title into a safe filename
+      function subsectionToFileBase(title) {
+        return title
+          .replace(/\[.*?\]/g, "") // drop [Organisation Name]
+          .replace(/&/g, "and")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/gi, "_")
+          .replace(/^_+|_+$/g, "");
+      }
+
+      // Show a plan subject in the viewer
+      function showPlanSubject(id) {
+        const subject = planSubjects[id];
+        if (!subject) return;
+
+        const currentFileSpan = document.getElementById("current-file");
+        if (currentFileSpan) currentFileSpan.textContent = subject.label;
+
+        let html = `
+          <div class="plan-panel">
+            <div class="plan-panel-header">
+              <h2>${subject.label}</h2>
+              ${
+                subject.description
+                  ? `<p>${subject.description}</p>`
+                  : ""
+              }
+            </div>
+            <div class="subsection-list">
+        `;
+
+        subject.subsections.forEach((subTitle, index) => {
+          const base = subsectionToFileBase(subTitle);
+          const colorClass = "subsection-color-" + ((index % 6) + 1);
+          const planHref = base + "_Plan_builder.html";
+          const trainingHref = base + "_training.html";
+
+          html += `
+            <div class="subsection-row ${colorClass}">
+              <div class="subsection-row-header">
+                <div class="subsection-row-title">${subTitle}</div>
+                <a href="#" class="subsection-help" title="AMS implementation guidance (coming soon)">?</a>
+              </div>
+              <div class="subsection-actions">
+                <a class="subsection-btn plan" href="${planHref}" target="_blank" rel="noopener">
+                  <span>📁</span> <span>Open Plan Builder</span>
+                </a>
+                <a class="subsection-btn training" href="${trainingHref}" target="_blank" rel="noopener">
+                  <span>🎓</span> <span>Open Training Module</span>
+                </a>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+
+        setViewerHTML(html);
+      }
+
+      // Scroll progress for viewer
+      function handleViewerScroll() {
+        const viewerEl = document.getElementById("viewer");
+        const fill = document.getElementById("viewer-scroll-fill");
+        if (!viewerEl || !fill) return;
+
+        const scrollTop = viewerEl.scrollTop;
+        const scrollHeight = viewerEl.scrollHeight - viewerEl.clientHeight;
+        let pct = 0;
+        if (scrollHeight > 0) {
+          pct = (scrollTop / scrollHeight) * 100;
+        }
+        fill.style.width = pct.toFixed(1) + "%";
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const viewerEl = document.getElementById("viewer");
+        if (viewerEl) {
+          viewerEl.addEventListener("scroll", handleViewerScroll);
+        }
+        goHome();
+      });
+    </script>
+  </body>
+</html>

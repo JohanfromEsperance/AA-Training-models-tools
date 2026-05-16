@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Equipment & Asset Numbering – Learning Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: EQUIP_NUMBERING_TRAINING_V1_2025-11-16 -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-amber: #ffe4a3;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – sections list -------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      outline: 1px solid #c7925a;
+    }
+
+    .header-row.status-none { background: #fdf8ee; }
+    .header-row.status-partial { background: var(--category-amber); }
+    .header-row.status-complete { background: var(--category-green); }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* MIDDLE – current section view ---------------------------------- */
+
+    .section-container {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .section-title-main {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    .guidance-block ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+
+    .question-block {
+      margin-bottom: 6px;
+      padding: 5px 6px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffcf4;
+    }
+
+    .question-text {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .options input[type="radio"] {
+      margin: 0;
+    }
+
+    .feedback {
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .feedback.correct {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .feedback.incorrect {
+      color: #b53b3b;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.good {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-list li.partial {
+      color: #b58a2f;
+    }
+
+    .dash-list li.none {
+      color: var(--text-muted);
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    /* REPORT OVERLAY -------------------------------------------------- */
+
+    .report-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 10px;
+      z-index: 9999;
+    }
+
+    .report-panel {
+      max-width: 1120px;
+      width: 100%;
+      max-height: calc(100vh - 40px);
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(60, 40, 20, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-inner {
+      background: var(--bg-panel-inner);
+      margin: 6px;
+      border-radius: 6px;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f2e6d4;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+    }
+
+    .report-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .report-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-close-report {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-close-report:hover {
+      background: #ffd2d2;
+    }
+
+    .report-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .report-col {
+      flex: 1 1 260px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+
+    .strong {
+      font-weight: 600;
+    }
+
+    .report-spider-wrap {
+      text-align: center;
+    }
+
+    .report-spider-wrap canvas {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    table.report-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #e2d6c2;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.report-table th {
+      background: #f2e6d4;
+    }
+
+    .score-cell {
+      width: 180px;
+    }
+
+    .score-bar {
+      height: 12px;
+      border-radius: 6px;
+      background: #ddd;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .score-text {
+      font-size: 11px;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    /* PRINT: only report overlay ------------------------------------- */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .main-layout,
+      .footer {
+        display: none !important;
+      }
+      #reportOverlay {
+        position: static;
+        display: block !important;
+        padding: 0;
+      }
+      .report-panel {
+        max-height: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .report-inner {
+        max-height: none;
+      }
+      .btn-close-report {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="plan-title">
+      <div class="plan-title-main">Equipment & Asset Numbering – Learning Module</div>
+      <div class="plan-title-sub">
+        Unique identifiers, ISO 14224, data lifecycle, 6W1H and 7R across the asset register.
+      </div>
+      <input
+        type="text"
+        id="learnerName"
+        class="plan-name-input"
+        placeholder="Learner name / cohort (used on report & spider)"
+      />
+    </div>
+
+    <div class="overall-wrapper">
+      <div class="overall-label-row">
+        <span>Quiz completion</span>
+        <span id="overallPercentLabel">0%</span>
+      </div>
+      <div class="overall-bar">
+        <div class="overall-bar-fill" id="overallBarFill"></div>
+      </div>
+      <div class="overall-subtitle" id="overallSubtitle">
+        0 of 35 questions answered • 0 correct.
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="top-buttons">
+        <button class="btn-top" onclick="resetQuiz()">Reset quiz</button>
+        <button class="btn-top" onclick="openReport()">Report & Spider</button>
+        <button class="btn-top" onclick="printQuiz()">Print / PDF export</button>
+        <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- LEFT -->
+    <div class="panel panel-left">
+      <div class="panel-inner">
+        <div class="panel-title">Numbering & master data topics</div>
+        <div class="panel-subtitle">
+          Click a topic to open its guidance and questions in the centre panel.
+        </div>
+        <div class="header-list" id="headerList"></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="panel panel-middle">
+      <div class="panel-inner">
+        <div class="panel-title">Guidance and quiz – selected topic</div>
+        <div class="panel-subtitle">
+          Read the guidance, then answer the questions. Feedback appears under each question.
+        </div>
+        <div class="section-container" id="sectionContent"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel panel-right">
+      <div class="panel-inner">
+        <div class="panel-title">Quiz progress by topic</div>
+        <div class="dash-stat" id="dashStatMain"></div>
+        <div class="panel-subtitle">
+          Each topic has 5 questions. Aim for 80%+ before moving to the next topic.
+        </div>
+        <ul class="dash-list" id="dashList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT OVERLAY -->
+<div id="reportOverlay" class="report-overlay">
+  <div class="report-panel">
+    <div class="report-inner">
+      <div class="report-top">
+        <div>
+          <div class="report-title">Equipment & Asset Numbering – Quiz Report & Spider</div>
+          <div class="report-sub">
+            Learner: <span id="learnerNameReport" class="strong"></span> • Generated from numbering & master data module
+          </div>
+        </div>
+        <button class="btn-close-report" onclick="closeReport()">Close</button>
+      </div>
+
+      <div class="report-row-flex">
+        <div class="report-col">
+          <div class="label">Overall completion</div>
+          <div class="value">
+            <span id="overallPercentReport" class="strong"></span> of questions correct
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Questions answered</div>
+          <div class="value">
+            <span id="answeredReport" class="strong"></span> of
+            <span id="totalQuestionsReport"></span> answered
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Correct answers</div>
+          <div class="value">
+            <span id="correctReport" class="strong"></span> questions correct
+          </div>
+        </div>
+      </div>
+
+      <div class="report-spider-wrap">
+        <div class="label">Spider chart</div>
+        <div class="value" style="margin-bottom:4px;">
+          Each axis is a topic; radial distance is number of correct answers (0–5).
+        </div>
+        <canvas id="reportSpiderCanvas" width="520" height="520"></canvas>
+      </div>
+
+      <div>
+        <div class="label">Topic summary and colour scale</div>
+        <div class="value" style="margin-bottom:4px;">
+          Bar colour ranges from red (0%) through amber to green (100%).
+        </div>
+        <table class="report-table">
+          <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th>Topic</th>
+            <th style="width:110px;">Score (correct)</th>
+            <th class="score-cell">Colour scale (red → green)</th>
+          </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  © 2025 Asset Academy – Equipment & Asset Numbering Learning Module. All rights reserved.
+</div>
+
+<script>
+  /*************************************************
+   * QUIZ DATA – 7 topics × 5 questions each
+   *************************************************/
+  const sections = [
+    {
+      id: "t1",
+      title: "1. Purpose, 6W1H and 7R for numbering",
+      guidance:
+        "<p><strong>Purpose of equipment & asset numbering:</strong> Assign unique identifiers and standardised data formats " +
+        "for all assets so that data is consistent, traceable and ready for integration with CMMS, digital twins and analytics.</p>" +
+        "<p>Numbering is anchored in ISO 14224 concepts and the data lifecycle. It links physical assets to digital records, " +
+        "enabling reliable reporting, risk analysis and value realisation over the asset life.</p>" +
+        "<p><strong>Data lifecycle view (Plan → Archive/Delete):</strong></p>" +
+        "<ul>" +
+          "<li><strong>Plan:</strong> Decide what numbering, coding and formats are needed and why. Define hierarchy, codes and standards.</li>" +
+          "<li><strong>Obtain:</strong> Capture or assign numbers during design, registration and audits.</li>" +
+          "<li><strong>Store:</strong> Load identifiers and formats into CMMS/AMS and linked data stores.</li>" +
+          "<li><strong>Access:</strong> Make numbering visible and usable across functions and tools.</li>" +
+          "<li><strong>Improve:</strong> Clean, rationalise and audit numbering and formats.</li>" +
+          "<li><strong>Utilise:</strong> Re-use identifiers for planning, analysis, predictive maintenance and reporting.</li>" +
+          "<li><strong>Archive & Delete:</strong> Retain or retire data under defined retention rules.</li>" +
+        "</ul>" +
+        "<p><strong>6W1H for numbering:</strong> Asset managers and data specialists (Who) assign unique identifiers and standardised " +
+        "data formats (What) during asset registration and audits (When) across all asset systems (Where) to ensure consistency and " +
+        "traceability (Why) for all assets (Which) through structured numbering and coding systems (How).</p>" +
+        "<p><strong>7R for numbering:</strong> Right asset, right task, right time, right people, right parts, right tools and right " +
+        "documentation. Numbering underpins each ‘right’ by linking physical assets, master data and work management.</p>"
+      ,
+      questions: [
+        {
+          id: "t1q1",
+          text: "The core purpose of equipment and asset numbering is to:",
+          options: [
+            "Give assets memorable nicknames for operators",
+            "Assign unique identifiers and formats so data is consistent, traceable and integrable across systems",
+            "Reduce the amount of data captured about assets",
+            "Avoid using ISO standards and data lifecycles"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t1q2",
+          text: "In the numbering context, the data lifecycle 'Plan' step focuses on:",
+          options: [
+            "Randomly generating IDs on the shop floor",
+            "Defining what codes, formats and structures are required and why",
+            "Archiving obsolete data only",
+            "Deleting unused equipment records without review"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t1q3",
+          text: "Which statement best links numbering to 6W1H?",
+          options: [
+            "Numbering is mainly about where equipment is moved",
+            "Numbering clarifies who assigns IDs, what is captured, when and where it is applied, why it is needed and how it is governed",
+            "6W1H applies only to shutdown planning",
+            "Numbering replaces the need for 6W1H thinking"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t1q4",
+          text: "How does good numbering support the 7R principles?",
+          options: [
+            "By allowing staff to ignore procedures",
+            "By linking the right asset and documentation to the right task, time, people, parts and tools",
+            "By focusing only on financial codes",
+            "By replacing all need for training"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t1q5",
+          text: "Why is traceability a key benefit of structured numbering?",
+          options: [
+            "It helps hide non-compliant assets from auditors",
+            "It allows events, work and costs to be linked back to the correct physical asset over its life",
+            "It only helps during capital approval stages",
+            "It is used purely for marketing reports"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "t2",
+      title: "2. Functional hierarchy and data lifecycle",
+      guidance:
+        "<p><strong>Functional hierarchy:</strong> A structured representation of systems, subsystems and components arranged " +
+        "by function. It provides a logical ‘skeleton’ on which numbering, locations and equipment data are built.</p>" +
+        "<p><strong>Why it matters:</strong> It clarifies how complex systems fit together, supports maintenance planning, risk " +
+        "assessment, shutdown scopes and digital twin visualisation.</p>" +
+        "<p><strong>ISO 14224 link:</strong> ISO 14224 provides guidance on levels and taxonomy so each hierarchy level is traceable and " +
+        "appropriate for reliability and maintenance analysis.</p>" +
+        "<p><strong>Best practice functional hierarchy:</strong></p>" +
+        "<ul>" +
+          "<li>Align levels with ISO 14224 (e.g. system → subsystem → unit → component).</li>" +
+          "<li>Use stable functional locations that survive equipment changes.</li>" +
+          "<li>Integrate hierarchy with digital twin models and drawings.</li>" +
+        "</ul>" +
+        "<p><strong>Data lifecycle applied to functional hierarchy:</strong></p>" +
+        "<ul>" +
+          "<li><strong>Plan:</strong> Decide what levels are needed and why. Produce hierarchy design and templates.</li>" +
+          "<li><strong>Obtain:</strong> Build hierarchy from design docs and SME input.</li>" +
+          "<li><strong>Store:</strong> Load into CMMS/AMS structures and master data tables.</li>" +
+          "<li><strong>Access:</strong> Make hierarchy available to planners, operators and analysts.</li>" +
+          "<li><strong>Improve:</strong> Refine levels and relationships through audits.</li>" +
+          "<li><strong>Utilise:</strong> Use hierarchy for planning, analysis, shutdowns and performance studies.</li>" +
+          "<li><strong>Archive & Delete:</strong> Apply retention rules and maintain historic structures as needed.</li>" +
+        "</ul>"
+      ,
+      questions: [
+        {
+          id: "t2q1",
+          text: "A functional hierarchy is best described as:",
+          options: [
+            "A list of purchase orders sorted by date",
+            "A structured representation of systems, subsystems and components arranged by function",
+            "Only a drawing index for engineering",
+            "A financial hierarchy for cost centres only"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t2q2",
+          text: "Why should functional locations remain stable over time?",
+          options: [
+            "So that asset IDs can be reused without control",
+            "To allow history, work and risk to remain attached to the function even when equipment is replaced",
+            "To keep engineering drawings unchanged forever",
+            "To avoid updating any master data"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t2q3",
+          text: "How does ISO 14224 support functional hierarchies?",
+          options: [
+            "By prohibiting use of hierarchies",
+            "By providing taxonomy and level guidance for reliability and maintenance data",
+            "By focusing only on financial reporting structures",
+            "By defining HR organisation charts"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t2q4",
+          text: "In the data lifecycle for hierarchy, the 'Obtain' step typically involves:",
+          options: [
+            "Randomly guessing hierarchy levels",
+            "Collecting data from design documentation and SMEs to populate the structure",
+            "Deleting unused hierarchy levels",
+            "Only changing asset names"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t2q5",
+          text: "Integrating the hierarchy with a digital twin primarily enables:",
+          options: [
+            "3D visualisation that is independent of any master data",
+            "Visible relationships, navigation and analytics tied to real asset functions and locations",
+            "Only virtual reality training",
+            "Elimination of CMMS usage"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "t3",
+      title: "3. Unique identifiers and data consistency",
+      guidance:
+        "<p><strong>Unique identifiers:</strong> Distinct codes assigned to each asset to avoid duplication and confusion. " +
+        "Typically alphanumeric strings that encode type, location and function.</p>" +
+        "<p><strong>Why unique IDs matter:</strong> They support accurate tracking, lifecycle history, work management, risk " +
+        "registers, and integration with digital twins and analytics.</p>" +
+        "<p><strong>Data consistency:</strong> Ensuring uniform definitions, formats and rules across all systems so data can " +
+        "be trusted, reconciled and re-used.</p>" +
+        "<p><strong>ISO 14224 link:</strong> Recommends structured identifiers and consistent data formats that support " +
+        "reliability and maintenance data exchange.</p>" +
+        "<p><strong>Best practices for IDs & consistency:</strong></p>" +
+        "<ul>" +
+          "<li>Define coding standards that describe asset type, location and function.</li>" +
+          "<li>Apply validation rules and controlled vocabularies in CMMS/AMS.</li>" +
+          "<li>Train people and use SOPs for data entry.</li>" +
+          "<li>Run regular data quality and consistency audits across systems.</li>" +
+        "</ul>" +
+        "<p><strong>Data lifecycle – unique identifiers & consistency:</strong></p>" +
+        "<ul>" +
+          "<li><strong>Plan:</strong> Design the identification system and consistency rules.</li>" +
+          "<li><strong>Obtain:</strong> Assign IDs at registration and collect consistent data.</li>" +
+          "<li><strong>Store:</strong> Maintain IDs and rules centrally in master data tables.</li>" +
+          "<li><strong>Access:</strong> Provide easy lookup and reporting on identifiers.</li>" +
+          "<li><strong>Improve:</strong> Fix duplicates, gaps and inconsistent entries.</li>" +
+          "<li><strong>Utilise:</strong> Use reliable IDs and consistent data for tracking, analytics and regulatory reporting.</li>" +
+          "<li><strong>Archive & Delete:</strong> Retain IDs and consistent records for history and compliance.</li>" +
+        "</ul>"
+      ,
+      questions: [
+        {
+          id: "t3q1",
+          text: "The primary benefit of unique identifiers is that they:",
+          options: [
+            "Allow multiple assets to share the same history",
+            "Prevent duplication and support reliable tracking and analysis of each asset",
+            "Replace the need for a functional hierarchy",
+            "Remove the need for asset descriptions"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t3q2",
+          text: "Which is the best example of a good unique ID approach?",
+          options: [
+            "Free text names chosen by each technician",
+            "Alphanumeric codes structured to reflect asset type, function and location",
+            "Sequential numbers without any rules",
+            "IDs reused every five years"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t3q3",
+          text: "Data consistency focuses on:",
+          options: [
+            "Changing field definitions frequently",
+            "Standardising formats, definitions and rules so data is comparable and reliable",
+            "Allowing each site to invent its own terms without guidance",
+            "Storing data in as many places as possible"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t3q4",
+          text: "During the 'Improve' step of the data lifecycle, you would typically:",
+          options: [
+            "Add random codes to assets",
+            "Review and correct duplicates, gaps and inconsistencies in IDs and fields",
+            "Delete all historic IDs older than one year",
+            "Disable validation rules"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t3q5",
+          text: "Why is training part of data consistency best practice?",
+          options: [
+            "Because training replaces the need for validation in systems",
+            "Because people must understand how to apply standards correctly at the point of entry",
+            "Because training is a regulatory requirement in all cases",
+            "Because training allows users to bypass governance processes"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "t4",
+      title: "4. Data formats, ISO 14224 and statutory coding",
+      guidance:
+        "<p><strong>Data formats:</strong> Structures and field definitions used to store asset information. Examples include " +
+        "standardised attribute lists, schemas and exchange formats (e.g. JSON, XML, CSV).</p>" +
+        "<p><strong>ISO 14224 usage:</strong> Provides standard taxonomy, failure modes, equipment classes and data fields for " +
+        "reliability and maintenance information. Aligning formats with ISO 14224 supports benchmarking and data exchange.</p>" +
+        "<p><strong>Statutory coding:</strong> Codes required by regulators, safety authorities and legislation. These codes " +
+        "must be captured and retained correctly in master data and reporting structures.</p>" +
+        "<p><strong>Consistent language:</strong> A controlled vocabulary and glossary for terms, descriptions and classifications " +
+        "so that everyone uses the same language for the same concept.</p>" +
+        "<p><strong>Best practices:</strong></p>" +
+        "<ul>" +
+          "<li>Define standard data formats and templates for asset attributes and events.</li>" +
+          "<li>Embed ISO 14224 fields (equipment class, failure modes, etc.) into schemas and forms.</li>" +
+          "<li>Maintain statutory coding guides and update with regulatory changes.</li>" +
+          "<li>Use a glossary of terms and train staff on standard wording.</li>" +
+        "</ul>" +
+        "<p><strong>Lifecycle focus:</strong> Plan formats and codes, obtain compliant data, store it in structured databases, " +
+        "ensure easy access for compliance and analysis, improve through periodic reviews, re-use for reporting and benchmarking, " +
+        "and archive under defined retention rules.</p>"
+      ,
+      questions: [
+        {
+          id: "t4q1",
+          text: "Standard data formats are important because they:",
+          options: [
+            "Make it harder to share data",
+            "Ensure compatibility between systems and clarity for users and analytics",
+            "Apply only to financial transactions",
+            "Eliminate the need for validation rules"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t4q2",
+          text: "Using ISO 14224 in data formats helps to:",
+          options: [
+            "Increase the number of bespoke local fields",
+            "Standardise reliability and maintenance data for benchmarking and exchange",
+            "Avoid collecting failure mode information",
+            "Define HR job descriptions"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t4q3",
+          text: "Statutory coding should be:",
+          options: [
+            "Managed informally with no records",
+            "Captured, stored and updated systematically to support compliance and audits",
+            "Used only for internal KPIs",
+            "Left to external auditors to decide"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t4q4",
+          text: "Consistent language in asset records mainly aims to:",
+          options: [
+            "Encourage local slang in descriptions",
+            "Reduce misunderstandings and support integration by using a shared vocabulary and glossary",
+            "Replace the need for training new staff",
+            "Allow each person to choose their own words"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t4q5",
+          text: "In the lifecycle, the 'Access' step for formats and codes focuses on:",
+          options: [
+            "Ensuring structured data and statutory codes are easy to retrieve and use in reports and analytics",
+            "Removing access from non-technical staff",
+            "Changing field names daily",
+            "Storing data in isolated personal spreadsheets"
+          ],
+          correctIndex: 0
+        }
+      ]
+    },
+    {
+      id: "t5",
+      title: "5. Classification, environment and structural data",
+      guidance:
+        "<p><strong>Classified plant & mobile equipment:</strong> Categorising assets by type, function and mobility " +
+        "(stationary plant vs. mobile equipment). This classification supports risk management, statutory inspections " +
+        "and maintenance planning.</p>" +
+        "<p><strong>Environmental parameters:</strong> Data describing the environment in which assets operate (e.g. temperature, " +
+        "humidity, corrosion, dust, vibration). Captured through sensors, inspections and OEM guidance for reliability analysis.</p>" +
+        "<p><strong>Structural / civil information:</strong> Data about foundations, supports, structures and enclosures. " +
+        "Essential for integrity management, upgrades and interfacing plant.</p>" +
+        "<p><strong>Data lifecycle for these classes of data:</strong></p>" +
+        "<ul>" +
+          "<li><strong>Plan:</strong> Define classification schemes, environmental parameters and structural data needs.</li>" +
+          "<li><strong>Obtain:</strong> Classify assets on registration; collect sensor data; capture as-built drawings.</li>" +
+          "<li><strong>Store:</strong> Record class, environment and structural details in CMMS/EDMS and engineering databases.</li>" +
+          "<li><strong>Access:</strong> Use data for inspection planning, reliability studies and design changes.</li>" +
+          "<li><strong>Improve:</strong> Review classifications, sensor coverage and structural data quality over time.</li>" +
+          "<li><strong>Utilise:</strong> Use data for predictive maintenance, corrosion management, risk assessments and upgrades.</li>" +
+          "<li><strong>Archive & Delete:</strong> Retain records for safety, compliance and lifecycle history.</li>" +
+        "</ul>"
+      ,
+      questions: [
+        {
+          id: "t5q1",
+          text: "Classifying plant and mobile equipment helps primarily to:",
+          options: [
+            "Increase the number of asset codes without purpose",
+            "Support maintenance, compliance and risk management based on type and mobility",
+            "Avoid capturing environmental data",
+            "Replace the need for asset registers"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t5q2",
+          text: "Environmental parameter data is used mainly to:",
+          options: [
+            "Design company logos",
+            "Assess how conditions affect asset performance and lifespan",
+            "Schedule staff leave",
+            "Set canteen menus"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t5q3",
+          text: "Structural / civil information typically includes:",
+          options: [
+            "Only payroll information for engineers",
+            "Foundations, supports, enclosures and structural interfaces",
+            "Marketing strategies",
+            "Vendor payment terms"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t5q4",
+          text: "In the lifecycle, 'Utilise' for environmental data means:",
+          options: [
+            "Using raw data without analysis",
+            "Applying environmental data to predictive maintenance and reliability modelling",
+            "Deleting environmental data after one year",
+            "Collecting data only for public relations"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t5q5",
+          text: "Why should classifications and structural information be updated over time?",
+          options: [
+            "To keep auditors guessing",
+            "To reflect modifications, new risks and asset changes accurately in the master data",
+            "To ensure asset IDs never change",
+            "To reduce the amount of documentation"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "t6",
+      title: "6. Design, CMMS, SME and risk-related information",
+      guidance:
+        "<p><strong>Basis of design documents:</strong> Capture the design intent, assumptions and criteria. These underpin " +
+        "future troubleshooting, upgrades and validation of changes.</p>" +
+        "<p><strong>CMMS master data:</strong> Core data in CMMS used to manage work, assets, spares and costs. Must be structured " +
+        "and validated, aligned with ISO 14224 where appropriate.</p>" +
+        "<p><strong>SME information and expectations:</strong> Requirements and insights from subject matter experts on data, " +
+        "performance and risk. This shapes which fields and structures are truly useful.</p>" +
+        "<p><strong>Benchmark data:</strong> External and internal data used to compare performance and practices, driving " +
+        "improvement and alignment with best practice.</p>" +
+        "<p><strong>Engineering and risk artefacts:</strong> PFDs and P&IDs, OEM information, HAZOP records and risk registers " +
+        "all contribute structured data that should be referenced in numbering and master data.</p>" +
+        "<p><strong>Lifecycle perspective:</strong> Design what information is needed (Plan), capture from engineering and SMEs " +
+        "(Obtain), store in CMMS and document systems (Store), provide ready access for decision-making (Access), refine and close " +
+        "gaps (Improve), re-use for planning and risk management (Utilise), and retain for compliance and history (Archive/Delete).</p>"
+      ,
+      questions: [
+        {
+          id: "t6q1",
+          text: "Basis of design documents are important because they:",
+          options: [
+            "Provide design intent and criteria that support troubleshooting, upgrades and validation",
+            "Replace the need for OEM manuals",
+            "Contain only financial approvals",
+            "Are used purely for marketing brochures"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "t6q2",
+          text: "CMMS master data should primarily be:",
+          options: [
+            "Unstructured free text to allow flexibility",
+            "Structured, validated and aligned with asset and reliability standards",
+            "Updated only at project handover then ignored",
+            "Maintained in personal spreadsheets"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t6q3",
+          text: "Why is SME input important for numbering and master data?",
+          options: [
+            "SMEs like to own all data decisions",
+            "SMEs clarify which data and structures are actually needed for performance and risk decisions",
+            "SMEs replace the need for governance",
+            "SMEs only provide narratives for reports"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t6q4",
+          text: "HAZOP records and risk registers should be:",
+          options: [
+            "Stored separately with no link to asset IDs",
+            "Linked to assets and functions so that risks can be managed in context",
+            "Deleted after each shutdown",
+            "Used only during design and then discarded"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t6q5",
+          text: "Benchmark data in this context is used to:",
+          options: [
+            "Compare asset performance and practices with internal and external references",
+            "Define payroll scales",
+            "Choose branding colours",
+            "Avoid collecting local performance data"
+          ],
+          correctIndex: 0
+        }
+      ]
+    },
+    {
+      id: "t7",
+      title: "7. Asset-specific attributes and lifecycle history",
+      guidance:
+        "<p><strong>Asset-specific information:</strong> Detailed data to fully describe and manage each asset. This includes " +
+        "serial and model numbers, manufacturer, installation dates and operating parameters.</p>" +
+        "<p><strong>Nameplate and general information:</strong> Manufacturer details, capacities, limits, asset descriptions, " +
+        "functional purpose, location and current status.</p>" +
+        "<p><strong>Lifecycle events and history (LDEM):</strong> Commissioning events, operational incidents, maintenance " +
+        "records, modifications, rebuilds and decommissioning data. This supports lifecycle optimisation.</p>" +
+        "<p><strong>Technical documents and structures:</strong> Types and guides, exploded views, BOMs, associated parts and " +
+        "locations, cost and location data, asset class, failure modes, reliability metrics and condition data (lubrication, " +
+        "vibration and condition monitoring).</p>" +
+        "<p><strong>Financial and planning data:</strong> Capital and operating costs, maintenance and rebuild costs, " +
+        "depreciation, work and labour/service/material (L/S/M) information.</p>" +
+        "<p><strong>Free text notes and observations:</strong> Recorded visual and operating observations, comments and insights " +
+        "that do not fit structured fields but add important context.</p>" +
+        "<p><strong>6W1H for asset-specific data:</strong> Maintenance teams and asset managers (Who) collect and maintain " +
+        "detailed specifications and history (What) during installation, operation and maintenance checks (When) at asset " +
+        "locations and in CMMS (Where) to support effective management (Why) for all assets (Which) through structured " +
+        "documentation and updates (How).</p>" +
+        "<p><strong>7R for asset-specific data:</strong> Right asset, task, time, people, parts, tools and documentation – all " +
+        "supported by complete master data and history.</p>"
+      ,
+      questions: [
+        {
+          id: "t7q1",
+          text: "Nameplate data typically includes:",
+          options: [
+            "Canteen menu choices",
+            "Manufacturer, model, serial number and key operating parameters",
+            "Only cost centre codes",
+            "Only GPS coordinates"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t7q2",
+          text: "Lifecycle event and history (LDEM) data is used mainly to:",
+          options: [
+            "Track staff performance ratings",
+            "Understand how events, maintenance and modifications affect asset performance over time",
+            "Replace the need for OEM guidelines",
+            "Avoid having to plan rebuilds"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t7q3",
+          text: "Bills of Materials (BOMs) and associated parts/location data are critical because they:",
+          options: [
+            "Only help with finance reconciliations",
+            "Support spares planning, maintenance work and availability of the right parts at the right place",
+            "Replace the need for failure mode analysis",
+            "Are used only for project closeout"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "t7q4",
+          text: "Reliability data (e.g. MTBF, MTTR) combined with condition data (lubrication, vibration, CoD) enables:",
+          options: [
+            "Better predictive maintenance and reliability-centred decisions",
+            "Only marketing dashboards",
+            "Elimination of maintenance strategies",
+            "Payroll forecasting"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "t7q5",
+          text: "Why are free text notes and recorded observations still important in a structured data model?",
+          options: [
+            "They replace the need for any structured fields",
+            "They capture nuanced insights and anomalies that structured fields cannot fully express",
+            "They are used only for HR investigations",
+            "They allow inconsistent language that cannot be interpreted"
+          ],
+          correctIndex: 1
+        }
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const answers = {};
+  let currentSectionId = sections[0].id;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  });
+
+  function renderAll() {
+    renderSectionList();
+    renderSectionContent();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* LEFT: SECTION LIST *************/
+  function renderSectionList() {
+    const list = document.getElementById("headerList");
+    list.innerHTML = "";
+    sections.forEach(sec => {
+      const { answered, correct } = getSectionStats(sec.id);
+
+      const row = document.createElement("div");
+      row.className = "header-row status-none";
+      row.dataset.id = sec.id;
+
+      if (answered === 0) {
+        row.classList.add("status-none");
+      } else if (answered === sec.questions.length && correct === answered) {
+        row.classList.add("status-complete");
+      } else {
+        row.classList.add("status-partial");
+      }
+
+      if (sec.id === currentSectionId) {
+        row.classList.add("active");
+      }
+
+      const label = document.createElement("div");
+      label.className = "header-label";
+      label.textContent = sec.title;
+
+      const status = document.createElement("div");
+      status.className = "header-status";
+      status.textContent = correct + "/" + sec.questions.length;
+
+      row.appendChild(label);
+      row.appendChild(status);
+
+      row.addEventListener("click", () => {
+        currentSectionId = sec.id;
+        renderSectionList();
+        renderSectionContent();
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  /************* MIDDLE: CURRENT SECTION VIEW *************/
+  function renderSectionContent() {
+    const container = document.getElementById("sectionContent");
+    container.innerHTML = "";
+
+    const sec = sections.find(s => s.id === currentSectionId);
+    if (!sec) {
+      container.textContent = "No topic selected.";
+      return;
+    }
+
+    const title = document.createElement("div");
+    title.className = "section-title-main";
+    title.textContent = sec.title;
+    container.appendChild(title);
+
+    const meta = document.createElement("div");
+    meta.className = "section-meta";
+    const stats = getSectionStats(sec.id);
+    meta.textContent =
+      stats.correct + "/" + sec.questions.length +
+      " correct (" + stats.answered + " answered).";
+    container.appendChild(meta);
+
+    const guidance = document.createElement("div");
+    guidance.className = "guidance-block";
+    guidance.innerHTML = sec.guidance;
+    container.appendChild(guidance);
+
+    sec.questions.forEach(q => {
+      const qBlock = document.createElement("div");
+      qBlock.className = "question-block";
+      qBlock.id = "qBlock_" + q.id;
+
+      const qText = document.createElement("div");
+      qText.className = "question-text";
+      qText.textContent = q.text;
+      qBlock.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      q.options.forEach((opt, idx) => {
+        const label = document.createElement("label");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = sec.id + "_" + q.id;
+        radio.value = idx;
+
+        const selected = answers[sec.id][q.id];
+        if (typeof selected === "number" && selected === idx) {
+          radio.checked = true;
+        }
+
+        radio.addEventListener("change", () => {
+          handleAnswer(sec.id, q.id, idx);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsDiv.appendChild(label);
+      });
+
+      qBlock.appendChild(optionsDiv);
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + q.id;
+      const current = answers[sec.id][q.id];
+      if (typeof current === "number") {
+        if (current === q.correctIndex) {
+          fb.classList.add("correct");
+          fb.textContent = "Correct.";
+        } else {
+          fb.classList.add("incorrect");
+          fb.textContent =
+            "Incorrect – correct answer: " + q.options[q.correctIndex];
+        }
+      }
+      qBlock.appendChild(fb);
+
+      container.appendChild(qBlock);
+    });
+
+    container.scrollTop = 0;
+  }
+
+  function handleAnswer(sectionId, questionId, selectedIndex) {
+    answers[sectionId][questionId] = selectedIndex;
+
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return;
+    const q = sec.questions.find(qq => qq.id === questionId);
+    if (!q) return;
+
+    const fb = document.getElementById("fb_" + questionId);
+    if (fb) {
+      fb.classList.remove("correct", "incorrect");
+      if (selectedIndex === q.correctIndex) {
+        fb.classList.add("correct");
+        fb.textContent = "Correct.";
+      } else {
+        fb.classList.add("incorrect");
+        fb.textContent =
+          "Incorrect – correct answer: " + q.options[q.correctIndex];
+      }
+    }
+
+    renderSectionList();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* RIGHT: DASHBOARD *************/
+  function getSectionStats(sectionId) {
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return { answered: 0, correct: 0 };
+    let answered = 0;
+    let correct = 0;
+    sec.questions.forEach(q => {
+      const sel = answers[sectionId][q.id];
+      if (typeof sel === "number") {
+        answered++;
+        if (sel === q.correctIndex) correct++;
+      }
+    });
+    return { answered, correct };
+  }
+
+  function renderDashboard() {
+    const dashMain = document.getElementById("dashStatMain");
+    const dashList = document.getElementById("dashList");
+    dashList.innerHTML = "";
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+
+      const li = document.createElement("li");
+      let cls = "none";
+      if (stats.answered === 0) cls = "none";
+      else if (stats.answered === sec.questions.length && stats.correct === stats.answered) cls = "good";
+      else cls = "partial";
+      li.className = cls;
+
+      li.textContent =
+        sec.title + " – " +
+        stats.correct + "/" + sec.questions.length +
+        " correct (" + stats.answered + " answered)";
+      dashList.appendChild(li);
+    });
+
+    dashMain.textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS + " questions answered • " +
+      totalCorrect + " correct.";
+  }
+
+  function updateOverallProgress() {
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+    });
+
+    const percent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("overallBarFill").style.width = percent + "%";
+    document.getElementById("overallPercentLabel").textContent = percent + "%";
+    document.getElementById("overallSubtitle").textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS +
+      " questions answered • " + totalCorrect + " correct.";
+  }
+
+  /************* RESET / PRINT / NAV *************/
+  function resetQuiz() {
+    if (!confirm("Reset all answers for this quiz?")) return;
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  }
+
+  // Print only the report overlay (spider + summary)
+  function printQuiz() {
+    const overlay = document.getElementById("reportOverlay");
+    const wasOpen = overlay.style.display && overlay.style.display !== "none";
+
+    if (!wasOpen) {
+      openReport();
+    }
+
+    setTimeout(() => {
+      window.print();
+      if (!wasOpen) {
+        closeReport();
+      }
+    }, 100);
+  }
+
+  function goToAssetAcademy() {
+    window.location.href = "https://asset-academy.com";
+  }
+
+  /************* REPORT OVERLAY + SPIDER *************/
+  function openReport() {
+    const learnerName = (document.getElementById("learnerName").value || "").trim() || "Not specified";
+
+    const sectionResults = sections.map(sec => {
+      const st = getSectionStats(sec.id);
+      const total = sec.questions.length;
+      const percent = total === 0 ? 0 : Math.round((st.correct / total) * 100);
+      return {
+        id: sec.id,
+        title: sec.title,
+        answered: st.answered,
+        correct: st.correct,
+        total,
+        percent
+      };
+    });
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sectionResults.forEach(r => {
+      totalAnswered += r.answered;
+      totalCorrect += r.correct;
+    });
+    const overallPercent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("learnerNameReport").textContent = learnerName;
+    document.getElementById("overallPercentReport").textContent = overallPercent + "%";
+    document.getElementById("answeredReport").textContent = totalAnswered.toString();
+    document.getElementById("correctReport").textContent = totalCorrect.toString();
+    document.getElementById("totalQuestionsReport").textContent = TOTAL_QUESTIONS.toString();
+
+    const body = document.getElementById("summaryTableBody");
+    body.innerHTML = "";
+    sectionResults.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+
+      const tdIndex = document.createElement("td");
+      tdIndex.textContent = (idx + 1).toString();
+      tr.appendChild(tdIndex);
+
+      const tdTitle = document.createElement("td");
+      tdTitle.textContent = row.title;
+      tr.appendChild(tdTitle);
+
+      const tdScore = document.createElement("td");
+      tdScore.textContent = row.correct + "/" + row.total + " correct";
+      tr.appendChild(tdScore);
+
+      const tdBar = document.createElement("td");
+      tdBar.className = "score-cell";
+      const bar = document.createElement("div");
+      bar.className = "score-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "score-fill";
+      fill.style.width = row.percent + "%";
+      fill.style.background = hslForPercent(row.percent);
+
+      bar.appendChild(fill);
+      tdBar.appendChild(bar);
+
+      const txt = document.createElement("span");
+      txt.className = "score-text";
+      txt.textContent = row.percent + "%";
+      tdBar.appendChild(txt);
+
+      tr.appendChild(tdBar);
+
+      body.appendChild(tr);
+    });
+
+    drawSpiderOverlay(sectionResults);
+
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "flex";
+  }
+
+  function closeReport() {
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "none";
+  }
+
+  function hslForPercent(pct) {
+    const h = (pct / 100) * 120; // 0 = red, 120 = green
+    return "hsl(" + h + ",80%,50%)";
+  }
+
+  function drawSpiderOverlay(sectionData) {
+    const canvas = document.getElementById("reportSpiderCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = Math.min(w, h) * 0.40;
+    const n = sectionData.length;
+    if (n === 0) return;
+
+    const maxScore = 5;
+
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Grid circles (1–5) with labels
+    ctx.strokeStyle = "#e0d2bf";
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= maxScore; k++) {
+      const f = k / maxScore;
+      const r = radius * f;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const lx = cx;
+      const ly = cy - r;
+      ctx.fillStyle = "#8a7a67";
+      ctx.fillText(k.toString(), lx, ly - 6);
+    }
+
+    // Axes + labels
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "#d2c1aa";
+      ctx.stroke();
+
+      const labelDist = radius + 18;
+      const lx = cx + labelDist * Math.cos(angle);
+      const ly = cy + labelDist * Math.sin(angle);
+
+      const shortTitle = (i + 1) + ". " + sectionData[i].title.replace(/^\d+\.\s*/, "");
+      const maxLen = 32;
+      const labelText = shortTitle.length > maxLen
+        ? shortTitle.slice(0, maxLen - 1) + "…"
+        : shortTitle;
+
+      ctx.fillStyle = "#5a4733";
+      ctx.fillText(labelText, lx, ly);
+    }
+
+    // Data polygon using correct answers 0–5
+    ctx.beginPath();
+    sectionData.forEach((row, i) => {
+      const score = row.correct;
+      const f = score / maxScore;
+      const r = radius * f;
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(79, 176, 120, 0.35)";
+    ctx.strokeStyle = "#2f7a32";
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
+  }
+</script>
+</body>
+</html>

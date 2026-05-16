@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Goals & Objectives – Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: AIS_BUILDER_V1_2025-11-18 -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --accent-muted: #f7dcdc;
+      --accent-soft: #ffecec;
+      --accent-highlight: #fdd9d9;
+      --accent-tag: #ffe0e0;
+      --accent-amber: #ffeb99;
+      --accent-amber-soft: #fff6cc;
+      --accent-amber-border: #f5dd7a;
+      --accent-amber-text: #7d5a00;
+      --accent-green-soft: #e3f6e8;
+      --accent-green-border: #a8e6b0;
+      --accent-green-text: #2f6f3a;
+      --accent-blue-soft: #e3f2fd;
+      --accent-blue: #bbdefb;
+      --accent-blue-strong: #64b5f6;
+      --accent-blue-border: #90caf9;
+      --accent-blue-text: #1e4b78;
+      --accent-purple-soft: #f3e5f5;
+      --accent-purple-border: #ce93d8;
+      --accent-purple-text: #4a148c;
+      --accent-grey-tag: #eceff1;
+      --accent-grey-tag-border: #cfd8dc;
+      --accent-grey-tag-text: #455a64;
+      --text-main: #4a4033;
+      --text-muted: #7a6c5b;
+      --text-soft: #9c8d7b;
+      --border-strong: #c8b59a;
+      --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.08);
+      --radius-panel: 10px;
+      --radius-chip: 999px;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #fff8e8 0, #f6efe3 40%, #f1e6d8 100%);
+      color: var(--text-main);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(to bottom, #f2e6d4 0, #f6efe3 60%, rgba(246, 239, 227, 0.5) 100%);
+      border-bottom: 1px solid rgba(200, 181, 154, 0.7);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px 8px;
+    }
+
+    .top-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      justify-content: space-between;
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 240px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.9);
+      min-width: 220px;
+      max-width: 260px;
+    }
+
+    .plan-name-input:focus {
+      outline: none;
+      border-color: #f5a6a6;
+      box-shadow: 0 0 0 1px rgba(245, 166, 166, 0.6);
+    }
+
+    .top-header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-top {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 4px 10px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.primary {
+      background: #f8bcbc;
+      border-color: #f19292;
+      color: #7e3535;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: var(--accent-blue-text);
+    }
+
+    .btn-top .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f08080;
+    }
+
+    .btn-top .dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .btn-top .icon {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .btn-top .label-main {
+      font-weight: 500;
+    }
+
+    .btn-top .label-sub {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    .btn-top .stacked {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .btn-top.disabled {
+      opacity: 0.4;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .top-saved {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .top-saved select {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .top-saved select:focus {
+      outline: none;
+      border-color: var(--accent-blue-border);
+      box-shadow: 0 0 0 1px rgba(144, 202, 249, 0.7);
+    }
+
+    .main {
+      flex: 1 1 auto;
+      padding: 10px 14px 16px;
+    }
+
+    .main-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .main-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: var(--radius-panel);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .panel-title .tag {
+      border-radius: var(--radius-chip);
+      padding: 2px 8px;
+      font-size: 10px;
+      border: 1px solid var(--accent-grey-tag-border);
+      background: var(--accent-grey-tag);
+      color: var(--accent-grey-tag-text);
+    }
+
+    .panel-title span.icon {
+      font-size: 14px;
+      margin-right: 4px;
+    }
+
+    .panel-title-main-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-header-help {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .header-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .header-summary-label {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .header-summary-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-soft);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .chip-dot.green {
+      background: #81c784;
+    }
+
+    .chip-dot.amber {
+      background: #ffb74d;
+    }
+
+    .chip-dot.red {
+      background: #e57373;
+    }
+
+    .chip-dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .chip-label-strong {
+      font-weight: 600;
+    }
+
+    .chip-label-soft {
+      opacity: 0.9;
+    }
+
+    .divider-soft {
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        rgba(200, 181, 154, 0.0),
+        rgba(200, 181, 154, 0.55),
+        rgba(200, 181, 154, 0.0)
+      );
+      margin: 6px 0 7px;
+    }
+
+    .header-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .field-row label {
+      min-width: 120px;
+      color: var(--text-soft);
+    }
+
+    .field-row input[type="text"],
+    .field-row input[type="date"],
+    .field-row select {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 3px 8px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .field-row input[type="text"]:focus,
+    .field-row input[type="date"]:focus,
+    .field-row select:focus {
+      outline: none;
+      border-color: var(--accent-blue-border);
+      box-shadow: 0 0 0 1px rgba(144, 202, 249, 0.7);
+    }
+
+    .field-row.short label {
+      min-width: 80px;
+    }
+
+    .field-row-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .field-row-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .field-row-inline input[type="checkbox"] {
+      margin: 0;
+    }
+
+    .header-section-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .section-chip {
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid var(--accent-blue-border);
+      background: #e3f2fd;
+      color: var(--accent-blue-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .section-chip.active {
+      background: #bbdefb;
+      border-color: #64b5f6;
+    }
+
+    .section-chip .index {
+      font-weight: 600;
+    }
+
+    .section-chip .section-title {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 230px;
+    }
+
+    .header-checklist-wrap {
+      margin-top: 6px;
+      padding: 6px 7px;
+      border-radius: 6px;
+      border: 1px dashed rgba(200, 181, 154, 0.8);
+      background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.9),
+        rgba(253, 217, 217, 0.6)
+      );
+    }
+
+    .header-checklist-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #7b4949;
+    }
+
+    .header-checklist-title .icon {
+      font-size: 13px;
+    }
+
+    .header-checklist-progress {
+      font-size: 10px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .header-checklist-bar {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffe6e6;
+      overflow: hidden;
+    }
+
+    .header-checklist-bar-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #f8bcbc, #f28e8e);
+      width: 0%;
+    }
+
+    .header-checklist-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .header-checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 10px;
+      padding: 2px 0;
+    }
+
+    .header-checklist-item input[type="checkbox"] {
+      margin-top: 2px;
+    }
+
+    .header-checklist-item label {
+      flex: 1;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .header-checklist-empty {
+      font-size: 10px;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    .panel-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed rgba(200, 181, 154, 0.6);
+      margin-top: 8px;
+    }
+
+    .panel-footer-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .panel-footer-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .footer-tag {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid var(--accent-grey-tag-border);
+      background: var(--accent-grey-tag);
+      color: var(--accent-grey-tag-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #f08080;
+    }
+
+    .footer-tag .dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .footer-tag .dot.green {
+      background: #81c784;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px dashed rgba(200, 181, 154, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2px 8px;
+      font-size: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      background: #fff3f3;
+      color: #7b4949;
+    }
+
+    .btn-ghost .icon {
+      font-size: 12px;
+    }
+
+    .right-panel {
+      min-height: 300px;
+    }
+
+    .right-header {
+      margin-bottom: 6px;
+    }
+
+    .right-header-top-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .right-header-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .right-header-main-title {
+      font-weight: 600;
+    }
+
+    .right-header-main-tag {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid var(--accent-amber-border);
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber-text);
+    }
+
+    .right-header-main-tag .icon {
+      font-size: 11px;
+    }
+
+    .right-header-help {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .right-header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .right-header-controls .btn-top {
+      box-shadow: none;
+      border-style: dashed;
+      padding: 3px 8px;
+    }
+
+    .right-header-controls .btn-top.secondary {
+      background: #f3e5f5;
+      border-color: var(--accent-purple-border);
+      color: var(--accent-purple-text);
+    }
+
+    .right-header-controls .btn-top.secondary:hover {
+      background: #e1bee7;
+    }
+
+    .right-body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 800px) {
+      .right-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-col {
+      border-radius: 8px;
+      border: 1px solid rgba(200, 181, 154, 0.7);
+      background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.95),
+        rgba(247, 240, 228, 0.95)
+      );
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 180px;
+    }
+
+    .right-col-title-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .right-col-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .right-col-title .icon {
+      font-size: 13px;
+    }
+
+    .right-col-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .badge-soft {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid rgba(200, 181, 154, 0.7);
+      background: rgba(247, 240, 228, 0.9);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-soft .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+    }
+
+    .badge-soft .dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .badge-soft .dot.green {
+      background: #81c784;
+    }
+
+    .badge-soft .dot.amber {
+      background: #ffb74d;
+    }
+
+    .badge-soft .dot.purple {
+      background: #ba68c8;
+    }
+
+    .right-col-scroll {
+      flex: 1;
+      overflow-y: auto;
+      margin-top: 4px;
+      padding-right: 4px;
+    }
+
+    .guidance-block {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .guidance-block p {
+      margin: 0 0 6px;
+    }
+
+    .guidance-block ul {
+      margin: 0 0 6px 16px;
+      padding: 0;
+    }
+
+    .guidance-block li {
+      margin-bottom: 3px;
+    }
+
+    .guidance-ref-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid var(--accent-blue-border);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue-text);
+      margin: 2px 0 4px;
+    }
+
+    .right-col-footer {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(200, 181, 154, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .right-col-footer-left {
+      font-size: 10px;
+      color: var(--text-soft);
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .right-col-footer-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .right-col-footer .chip {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 6px;
+      border: 1px solid rgba(200, 181, 154, 0.7);
+      padding: 6px 7px;
+      font-size: 11px;
+      resize: vertical;
+      font-family: inherit;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.95),
+        rgba(252, 245, 234, 0.95)
+      );
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 1px rgba(240, 140, 140, 0.7);
+    }
+
+    .notes-helper {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .notes-helper strong {
+      font-weight: 600;
+      color: #7b4949;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(200, 181, 154, 0.7);
+      background: #f2e6d4;
+      padding: 6px 14px 7px;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-inner span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-tagline {
+      font-style: italic;
+    }
+
+    .footer-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .footer-badge {
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid rgba(200, 181, 154, 0.6);
+      background: rgba(246, 239, 227, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #f08c8c;
+    }
+
+    .footer-badge .dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .footer-badge .dot.green {
+      background: #81c784;
+    }
+
+    .footer-badge-label {
+      font-size: 10px;
+    }
+
+    .utils-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10px;
+    }
+
+    .utils-row button {
+      border-radius: 999px;
+      border: 1px dashed rgba(200, 181, 154, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2px 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-soft);
+    }
+
+    .utils-row button:hover {
+      background: #fff3f3;
+      color: #7b4949;
+    }
+
+    .utils-row button .icon {
+      font-size: 12px;
+    }
+
+    /***********************
+     * ACCORDION
+     ***********************/
+    .accordion-list {
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(200, 181, 154, 0.7);
+      background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.95),
+        rgba(247, 240, 228, 0.95)
+      );
+      padding: 5px 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .accordion-item {
+      border-radius: 6px;
+      border: 1px solid transparent;
+      margin-bottom: 3px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .accordion-item.active {
+      border-color: rgba(240, 140, 140, 0.7);
+      background: linear-gradient(
+        to right,
+        rgba(253, 217, 217, 0.65),
+        rgba(255, 250, 242, 0.9)
+      );
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 5px;
+      cursor: pointer;
+    }
+
+    .acc-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      max-width: 100%;
+    }
+
+    .acc-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .acc-index {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 1px 5px;
+      background: var(--accent-tag);
+      color: #7b4949;
+      border: 1px solid #f4b4b4;
+    }
+
+    .acc-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .acc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .acc-toggle {
+      font-size: 18px;
+      line-height: 1;
+      color: #b37575;
+    }
+
+    .acc-tag-ref {
+      font-size: 9px;
+      border-radius: 999px;
+      padding: 1px 5px;
+      border: 1px solid var(--accent-blue-border);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue-text);
+      white-space: nowrap;
+    }
+
+    .acc-subtitle {
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .acc-extra-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      font-size: 9px;
+      margin-top: 2px;
+    }
+
+    .acc-extra-tag {
+      border-radius: 999px;
+      padding: 1px 4px;
+      border: 1px solid rgba(200, 181, 154, 0.8);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-soft);
+    }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-out;
+      background: transparent;
+    }
+
+    .acc-body-inner {
+      padding: 0 6px 5px;
+      font-size: 10px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .acc-body-inner p {
+      margin: 2px 0 4px;
+    }
+
+    .acc-body-inner ul {
+      margin: 0 0 3px 14px;
+      padding: 0;
+    }
+
+    .acc-body-inner li {
+      margin-bottom: 2px;
+    }
+
+    .acc-body.open {
+      max-height: 400px;
+    }
+
+    .acc-footer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .acc-footer-tag {
+      font-size: 9px;
+      border-radius: 999px;
+      padding: 1px 5px;
+      border: 1px solid rgba(200, 181, 154, 0.8);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-soft);
+    }
+
+    .acc-footer-tag .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #f08c8c;
+      margin-right: 3px;
+    }
+
+    .acc-footer-tag .dot.green {
+      background: #81c784;
+    }
+
+    .acc-footer-tag .dot.blue {
+      background: var(--accent-blue-strong);
+    }
+
+    .acc-footer-tag .dot.amber {
+      background: #ffb74d;
+    }
+
+    /***********************
+     * PRINT
+     ***********************/
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .top-header,
+      .footer {
+        display: none;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .main-inner {
+        max-width: 100%;
+        margin: 0;
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .panel-inner {
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-header">
+      <div class="top-header-inner">
+        <div class="plan-title">
+          <div class="plan-title-main">Goals & Objectives – Builder</div>
+          <div class="plan-title-sub">
+            Decision-led AMS objectives & goals builder aligned with ISO 55000/55001:2024, ISO 55010–55013 and GFMAM AM Landscape (Ed.3).
+          </div>
+          <input
+            type="text"
+            id="planNameInput"
+            class="plan-name-input"
+            placeholder="Name this AMS objectives & goals workbook (e.g. 'Port AMS Objectives v1')"
+          />
+        </div>
+
+        <div class="top-header-controls">
+          <button class="btn-top primary" onclick="saveCurrentPlan()">
+            <span class="dot"></span>
+            <span class="stacked">
+              <span class="label-main">Save workbook</span>
+              <span class="label-sub">Header + sections + notes</span>
+            </span>
+          </button>
+
+          <button class="btn-top secondary" onclick="exportPlanToJSON()">
+            <span class="dot blue"></span>
+            <span class="stacked">
+              <span class="label-main">Export JSON</span>
+              <span class="label-sub">For reuse / backup</span>
+            </span>
+          </button>
+
+          <div class="top-saved">
+            <span>Objectives drafts:</span>
+            <select id="savedPlansSelect" onchange="loadSelectedPlan()">
+              <option value="">(none yet)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="main-inner">
+        <!-- LEFT PANEL – HEADER & CHECKLIST -->
+        <div class="panel">
+          <div class="panel-inner">
+            <div class="panel-title">
+              <div class="panel-title-main-text">
+                <span class="icon">📋</span>
+                <span>Plan header & checklist</span>
+              </div>
+              <span class="tag">Step 1 – Frame the AMS objectives context</span>
+            </div>
+
+            <div class="panel-header-help">
+              Use this panel to define the high-level AMS objectives workbook (scope, purpose, owner) and to track completion of key design and alignment activities.
+            </div>
+
+            <div class="header-summary-row">
+              <div class="header-summary-label">Workbook status:</div>
+              <div class="header-summary-badges">
+                <span class="chip">
+                  <span class="chip-dot green"></span>
+                  <span class="chip-label-strong" id="statusChipLabel">Drafting</span>
+                </span>
+                <span class="chip">
+                  <span class="chip-dot amber"></span>
+                  <span class="chip-label-soft" id="statusChipDetails">0% checklist complete</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="divider-soft"></div>
+
+            <!-- HEADER FIELDS -->
+            <div class="header-fields">
+              <div class="field-row">
+                <label for="orgNameInput">Organisation / BU</label>
+                <input
+                  type="text"
+                  id="orgNameInput"
+                  placeholder="e.g. Southern Ports – Operations Division"
+                  oninput="updateHeaderState('orgName', this.value)"
+                />
+              </div>
+
+              <div class="field-row">
+                <label for="planScopeInput">Scope / asset classes</label>
+                <input
+                  type="text"
+                  id="planScopeInput"
+                  placeholder="e.g. Bulk handling, wharves, mobile fleet, utilities"
+                  oninput="updateHeaderState('planScope', this.value)"
+                />
+              </div>
+
+              <div class="field-row">
+                <label for="timeHorizonInput">Planning horizon</label>
+                <input
+                  type="text"
+                  id="timeHorizonInput"
+                  placeholder="e.g. 3-year AMS objectives review cycle"
+                  oninput="updateHeaderState('timeHorizon', this.value)"
+                />
+              </div>
+
+              <div class="field-row">
+                <label for="ownerInput">Document owner</label>
+                <input
+                  type="text"
+                  id="ownerInput"
+                  placeholder="e.g. Manager Asset Management"
+                  oninput="updateHeaderState('owner', this.value)"
+                />
+              </div>
+
+              <div class="field-row">
+                <label for="sponsorInput">Executive sponsor</label>
+                <input
+                  type="text"
+                  id="sponsorInput"
+                  placeholder="e.g. GM Operations / CFO / COO"
+                  oninput="updateHeaderState('sponsor', this.value)"
+                />
+              </div>
+
+              <div class="field-row">
+                <label for="reviewDateInput">Next review date</label>
+                <input
+                  type="date"
+                  id="reviewDateInput"
+                  oninput="updateHeaderState('reviewDate', this.value)"
+                />
+              </div>
+
+              <div class="field-row short">
+                <label for="statusSelect">Status</label>
+                <select
+                  id="statusSelect"
+                  onchange="updateHeaderState('status', this.value); updateStatusChip();"
+                >
+                  <option value="Drafting">Drafting</option>
+                  <option value="In review">In review</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </div>
+
+              <div class="field-row short">
+                <label for="versionInput">Version</label>
+                <input
+                  type="text"
+                  id="versionInput"
+                  placeholder="e.g. v0.1 – working draft"
+                  oninput="updateHeaderState('version', this.value)"
+                />
+              </div>
+
+              <div class="field-row-inline">
+                <span>
+                  <input
+                    type="checkbox"
+                    id="isoAlignedCheckbox"
+                    onchange="updateHeaderState('isoAligned', this.checked)"
+                  />
+                  <label for="isoAlignedCheckbox">Aligned to ISO 55001:2024 (clauses 4–7)</label>
+                </span>
+                <span>
+                  <input
+                    type="checkbox"
+                    id="gfmamAlignedCheckbox"
+                    onchange="updateHeaderState('gfmamAligned', this.checked)"
+                  />
+                  <label for="gfmamAlignedCheckbox">Aligned to GFMAM AM Landscape Ed.3</label>
+                </span>
+              </div>
+            </div>
+
+            <div class="header-section-row" id="headerSectionRow"></div>
+
+            <!-- CHECKLIST -->
+            <div class="header-checklist-wrap">
+              <div class="header-checklist-title">
+                <span class="icon">✅</span>
+                <span>Core AMS objectives design checklist</span>
+              </div>
+
+              <div class="header-checklist-progress">
+                <span id="checklistProgressLabel">0 of 0 items complete</span>
+                <div class="header-checklist-bar">
+                  <div
+                    class="header-checklist-bar-inner"
+                    id="checklistProgressBar"
+                  ></div>
+                </div>
+              </div>
+
+              <ul class="header-checklist-list" id="headerChecklistList">
+                <!-- populated by JS -->
+              </ul>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="panel-footer">
+              <div class="panel-footer-left">
+                <span class="footer-tag">
+                  <span class="dot"></span>
+                  <span>Use left panel for meta-data + checklist only</span>
+                </span>
+              </div>
+              <div class="panel-footer-right">
+                <button class="btn-ghost" onclick="resetHeader()">
+                  <span class="icon">♻️</span>
+                  <span>Reset header for this workbook</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL – GUIDANCE & NOTES -->
+        <div class="panel right-panel">
+          <div class="panel-inner">
+            <div class="panel-title right-header">
+              <div class="right-header-top-row">
+                <div>
+                  <div class="right-header-main">
+                    <span class="icon">🧭</span>
+                    <span class="right-header-main-title" id="currentSectionTitle">
+                      AMS objectives design guidance
+                    </span>
+                    <span class="right-header-main-tag">
+                      <span class="icon">📑</span>
+                      ISO 55001 & GFMAM-aligned
+                    </span>
+                  </div>
+                  <div class="right-header-help">
+                    Select a section on the left to view detailed guidance and capture your AMS objectives notes, assumptions and decisions.
+                  </div>
+                </div>
+
+                <div class="right-header-controls">
+                  <button class="btn-top secondary" onclick="exportSectionToPrint()">
+                    <span class="icon">🖨️</span>
+                    <span class="stacked">
+                      <span class="label-main">Print section</span>
+                      <span class="label-sub">Guidance + your notes</span>
+                    </span>
+                  </button>
+                  <button class="btn-top" onclick="copySectionNotesToClipboard()">
+                    <span class="icon">📋</span>
+                    <span class="stacked">
+                      <span class="label-main">Copy notes</span>
+                      <span class="label-sub">For SAMP / AMP updates</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="right-body">
+              <!-- Guidance column -->
+              <div class="right-col">
+                <div class="right-col-title-row">
+                  <div class="right-col-title">
+                    <span class="icon">📖</span>
+                    <span>Guidance & reference prompts</span>
+                  </div>
+                  <div class="right-col-badges" id="guidanceBadges">
+                    <span class="badge-soft">
+                      <span class="dot blue"></span>
+                      <span>ISO 55001:2024</span>
+                    </span>
+                    <span class="badge-soft">
+                      <span class="dot"></span>
+                      <span>GFMAM Landscape Ed.3</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="right-col-scroll">
+                  <div class="guidance-block" id="guidanceBlock">
+                    <!-- dynamically populated -->
+                  </div>
+                </div>
+
+                <div class="right-col-footer">
+                  <div class="right-col-footer-left">
+                    <span>Tip: Use this guidance to frame the wording of objectives, not as a rigid template.</span>
+                  </div>
+                  <div class="right-col-footer-right">
+                    <span class="chip">
+                      <span class="chip-dot blue"></span>
+                      <span>Focus on value, cost, risk & performance</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes column -->
+              <div class="right-col">
+                <div class="right-col-title-row">
+                  <div class="right-col-title">
+                    <span class="icon">✏️</span>
+                    <span>Your AMS objectives notes</span>
+                  </div>
+                  <div class="right-col-badges">
+                    <span class="badge-soft">
+                      <span class="dot green"></span>
+                      <span>Decision-ready content</span>
+                    </span>
+                    <span class="badge-soft">
+                      <span class="dot amber"></span>
+                      <span>Link to SAMP / AMP</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="right-col-scroll">
+                  <textarea
+                    id="sectionNotesTextarea"
+                    class="notes-textarea"
+                    placeholder="Capture your AMS objectives, targets, measures, stakeholders and key assumptions for the selected section…"
+                    oninput="updateCurrentSectionNotes(this.value)"
+                  ></textarea>
+                  <div class="notes-helper">
+                    <strong>Hint:</strong> Write in plain language, but make sure each objective is measurable, time-bound and owned by a role or governance forum.
+                  </div>
+                </div>
+
+                <div class="right-col-footer">
+                  <div class="right-col-footer-left">
+                    <span>Autosaves in this browser when you save the workbook.</span>
+                  </div>
+                  <div class="right-col-footer-right">
+                    <button class="btn-ghost" onclick="clearCurrentSectionNotes()">
+                      <span class="icon">🧹</span>
+                      <span>Clear notes for this section</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel footer -->
+            <div class="panel-footer">
+              <div class="panel-footer-left">
+                <span class="footer-tag">
+                  <span class="dot green"></span>
+                  <span>Build once, reuse across SAMPs / AMPs / business cases</span>
+                </span>
+              </div>
+              <div class="panel-footer-right">
+                <button class="btn-ghost" onclick="printFullWorkbook()">
+                  <span class="icon">🖨️</span>
+                  <span>Print full AMS objectives workbook</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- END RIGHT PANEL -->
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-inner">
+        <span class="footer-tagline">
+          Goals & Objectives Template Builder. All rights reserved.
+        </span>
+        <div class="footer-badges">
+          <span class="footer-badge">
+            <span class="dot"></span>
+            <span class="footer-badge-label">ISO 55000/55001:2024-aligned</span>
+          </span>
+          <span class="footer-badge">
+            <span class="dot blue"></span>
+            <span class="footer-badge-label">GFMAM AM Landscape Ed.3</span>
+          </span>
+          <span class="footer-badge">
+            <span class="dot green"></span>
+            <span class="footer-badge-label">Supports SAMP / AMP development</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * DATA MODEL – from AIS learning template
+     ***********************/
+    const planHeaders = [
+      /* 0 – Cover page / meta */
+      {
+        id: "go0",
+        title: "0. AMS Objectives & Goals – cover page",
+        guidance:
+          "<p><strong>References:</strong> ISO 55000/55001:2024 – 4.1–4.3, 5.1, 6.1–6.2; ISO 55010–55013; GFMAM Asset Management Landscape Ed.3 – Context & Stakeholders, Asset Management Decision-Making, Value.</p>" +
+          "<p>Capture the key meta-data for the AMS objectives and goals workbook so that it can be clearly linked to the organisation\\'s AM Policy, SAMP, AMP(s) and corporate strategy.</p>" +
+          "<ul>" +
+          "<li>Organisation name, business unit and key service / product lines.</li>" +
+          "<li>Strategic objectives that the AMS must support (cost, risk, performance, ESG, safety, customers).</li>" +
+          "<li>Scope of assets covered (classes, systems, locations) and planning horizon.</li>" +
+          "<li>Key stakeholders and governance forums that own or review AMS objectives.</li>" +
+          "<li>Links to the AM Policy, SAMP, corporate plan, capital plan and risk management framework.</li>" +
+          "<li>Document owner, version, approval date and next review date.</li>" +
+          "</ul>"
+      },
+
+      /* 1 – DEFINE OBJECTIVES */
+      {
+        id: "go1_1",
+        title: "1.1 Establish clear AMS objectives (SMART)",
+        guidance:
+          "<p><strong>References:</strong> ISO 55000 – principles of value, leadership and alignment; ISO 55001:2024 – 6.2 Asset management objectives; ISO 55010–55013 – value, finance and decision-making alignment; GFMAM AM Landscape Ed.3 – 1. Context & Stakeholders, 3. Asset Management Decision-Making, 4. Asset Management Life Cycle.</p>" +
+          "<p>Set SMART (Specific, Measurable, Achievable, Relevant, Time-bound) objectives to drive AMS design and implementation. Objectives must describe the outcomes to be achieved in terms of cost, risk, performance and value.</p>" +
+          "<ul>" +
+          "<li>Use ISO 55000 and the GFMAM Landscape to structure goal-setting around value, risk and lifecycle performance.</li>" +
+          "<li>Identify the asset-related problems or opportunities the AMS must address (e.g. reliability, safety, cost volatility, data quality).</li>" +
+          "<li>Draft measurable AMS objectives such as availability targets, maintenance cost reductions, defect rate reductions, or certification milestones.</li>" +
+          "<li>Check that each objective is clearly measurable, with defined baselines, targets, timeframes and owners.</li>" +
+          "<li>Confirm that objectives cover the full lifecycle (planning, acquisition, operation, maintenance, renewal and disposal) and key enabling capabilities (information, skills, systems).</li>" +
+          "<li>Record assumptions, constraints and dependencies for each objective (funding, resources, system upgrades, regulatory approvals).</li>" +
+          "</ul>"
+      },
+
+      /* 2 – ALIGN WITH STRATEGY & STAKEHOLDER VALUE */
+      {
+        id: "go1_2",
+        title: "1.2 Align AMS objectives with organisational strategy",
+        guidance:
+          "<p><strong>References:</strong> ISO 55000 – value and alignment; ISO 55001:2024 – 4.1–4.3, 5.1, 6.1–6.2; ISO 55010 – alignment of asset management, finance and accounting; GFMAM AM Landscape Ed.3 – 1. Context & Stakeholders, 2. Leadership & Organisation, 5. Organisation & People, 7. Risk & Review.</p>" +
+          "<p>Ensure AMS objectives clearly support broader organisational strategies and stakeholder expectations so that asset management is visibly connected to business success.</p>" +
+          "<ul>" +
+          "<li>Map each AMS objective to specific corporate KPIs, strategic themes or business outcomes (financial, operational, safety, ESG, customer).</li>" +
+          "<li>Check alignment with enterprise risk registers, risk appetite statements and critical risk controls.</li>" +
+          "<li>Reference external drivers such as regulations, industry standards, customer charters, ESG commitments and concession / licence obligations.</li>" +
+          "<li>Identify key stakeholder groups for each objective (owners, funders, users, maintainers, regulators, community) and document how their needs are addressed.</li>" +
+          "<li>Use internal and external benchmarking data to validate the ambition and realism of the objectives.</li>" +
+          "<li>Summarise the line-of-sight between AMS objectives, the SAMP, AMP(s) and operations so it can be easily communicated to executives and frontline teams.</li>" +
+          "</ul>"
+      }
+    ];
+
+    /***********************
+     * CHECKLIST ITEMS
+     ***********************/
+    const headerChecklistItems = [
+      {
+        id: "chk_meta_scope",
+        label: "Cover page completed – organisation, scope, owner, sponsor, planning horizon and version defined."
+      },
+      {
+        id: "chk_smart_objectives",
+        label: "SMART AMS objectives drafted (including baselines, targets, timeframes and owners)."
+      },
+      {
+        id: "chk_value_risk_perf",
+        label: "Each objective clearly links to value, cost, risk and performance outcomes."
+      },
+      {
+        id: "chk_alignment_corp",
+        label: "AMS objectives mapped to corporate KPIs, strategic themes and risk registers."
+      },
+      {
+        id: "chk_stakeholder_needs",
+        label: "Key stakeholder groups identified and their needs / expectations documented for each objective."
+      },
+      {
+        id: "chk_iso_gfmam_links",
+        label: "Explicit references recorded to ISO 55001 clauses and GFMAM Landscape subjects relevant to each objective."
+      },
+      {
+        id: "chk_dependencies",
+        label: "Dependencies, constraints and enabling initiatives (e.g. data, systems, capability) documented."
+      },
+      {
+        id: "chk_review_cycle",
+        label: "Review cycle, governance forums and triggers for updating objectives defined."
+      }
+    ];
+
+    /***********************
+     * STATE
+     ***********************/
+    let headerState = {
+      orgName: "",
+      planScope: "",
+      timeHorizon: "",
+      owner: "",
+      sponsor: "",
+      reviewDate: "",
+      status: "Drafting",
+      version: "",
+      isoAligned: false,
+      gfmamAligned: false
+    };
+
+    let checklistState = {};
+    headerChecklistItems.forEach(item => {
+      checklistState[item.id] = false;
+    });
+
+    let currentSectionId = planHeaders[0].id;
+
+    let sectionNotesState = {};
+    planHeaders.forEach(p => {
+      sectionNotesState[p.id] = "";
+    });
+
+    /***********************
+     * INIT
+     ***********************/
+    document.addEventListener("DOMContentLoaded", () => {
+      initHeaderSectionChips();
+      initHeaderChecklist();
+      renderAccordion();
+      selectSection(planHeaders[0].id);
+      loadFromLocalStorage();
+      updateStatusChip();
+    });
+
+    function initHeaderSectionChips() {
+      const row = document.getElementById("headerSectionRow");
+      if (!row) return;
+      row.innerHTML = "";
+      planHeaders.forEach((p, index) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "section-chip" + (index === 0 ? " active" : "");
+        chip.dataset.sectionId = p.id;
+
+        const indexSpan = document.createElement("span");
+        indexSpan.className = "index";
+        indexSpan.textContent = index;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "section-title";
+        titleSpan.textContent = p.title;
+
+        chip.appendChild(indexSpan);
+        chip.appendChild(titleSpan);
+
+        chip.addEventListener("click", () => {
+          document
+            .querySelectorAll(".section-chip")
+            .forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          selectSection(p.id);
+        });
+
+        row.appendChild(chip);
+      });
+    }
+
+    function initHeaderChecklist() {
+      const list = document.getElementById("headerChecklistList");
+      if (!list) return;
+      list.innerHTML = "";
+
+      headerChecklistItems.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "header-checklist-item";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = "chk_" + item.id;
+        cb.checked = !!checklistState[item.id];
+        cb.addEventListener("change", () => {
+          checklistState[item.id] = cb.checked;
+          updateChecklistProgress();
+          saveToLocalStorage();
+        });
+
+        const label = document.createElement("label");
+        label.htmlFor = "chk_" + item.id;
+        label.textContent = item.label;
+
+        li.appendChild(cb);
+        li.appendChild(label);
+        list.appendChild(li);
+      });
+
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const values = Object.values(checklistState);
+      const total = values.length;
+      const done = values.filter(v => v).length;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      const label = document.getElementById("checklistProgressLabel");
+      const bar = document.getElementById("checklistProgressBar");
+
+      if (label) {
+        label.textContent = `${done} of ${total} items complete (${percent}%)`;
+      }
+      if (bar) {
+        bar.style.width = percent + "%";
+      }
+
+      const statusDetails = document.getElementById("statusChipDetails");
+      if (statusDetails) {
+        statusDetails.textContent = `${percent}% checklist complete`;
+      }
+    }
+
+    /***********************
+     * ACCORDION
+     ***********************/
+    function renderAccordion() {
+      const list = document.createElement("div");
+      list.className = "accordion-list";
+
+      planHeaders.forEach((p, index) => {
+        const item = document.createElement("div");
+        item.className =
+          "accordion-item" + (p.id === currentSectionId ? " active" : "");
+        item.id = "accItem_" + p.id;
+
+        const header = document.createElement("div");
+        header.className = "accordion-header";
+
+        const main = document.createElement("div");
+        main.className = "acc-main";
+
+        const badgeRow = document.createElement("div");
+        badgeRow.className = "acc-badge-row";
+
+        const idxChip = document.createElement("span");
+        idxChip.className = "acc-index";
+        idxChip.textContent = index;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "acc-title";
+        titleSpan.textContent = p.title;
+
+        badgeRow.appendChild(idxChip);
+        badgeRow.appendChild(titleSpan);
+
+        const tagRef = document.createElement("span");
+        tagRef.className = "acc-tag-ref";
+        tagRef.textContent = "Guided AMS objectives section";
+
+        const subtitle = document.createElement("div");
+        subtitle.className = "acc-subtitle";
+        subtitle.textContent =
+          index === 0
+            ? "Cover page and context for this AMS objectives workbook."
+            : "Guided content to define and align AMS objectives.";
+
+        main.appendChild(badgeRow);
+        main.appendChild(tagRef);
+        main.appendChild(subtitle);
+
+        const controls = document.createElement("div");
+        controls.className = "acc-controls";
+
+        const toggle = document.createElement("span");
+        toggle.className = "acc-toggle";
+        toggle.id = "accToggle_" + p.id;
+        toggle.textContent = p.id === currentSectionId ? "▾" : "▸";
+
+        controls.appendChild(toggle);
+
+        header.appendChild(main);
+        header.appendChild(controls);
+
+        const body = document.createElement("div");
+        body.className = "acc-body" + (p.id === currentSectionId ? " open" : "");
+        body.id = "accBody_" + p.id;
+
+        const inner = document.createElement("div");
+        inner.className = "acc-body-inner";
+        inner.innerHTML = p.guidance || "";
+
+        body.appendChild(inner);
+
+        header.addEventListener("click", () => {
+          selectSection(p.id);
+        });
+
+        item.appendChild(header);
+        item.appendChild(body);
+
+        list.appendChild(item);
+      });
+
+      const existing = document.querySelector(".accordion-list");
+      const parent = document.querySelector(".panel-inner");
+      if (existing) {
+        existing.replaceWith(list);
+      } else if (parent) {
+        parent.appendChild(list);
+      }
+    }
+
+    function toggleAccordionBody(id) {
+      const body = document.getElementById("accBody_" + id);
+      const toggle = document.getElementById("accToggle_" + id);
+      if (!body || !toggle) return;
+      const open = body.classList.contains("open");
+      body.classList.toggle("open", !open);
+      toggle.textContent = open ? "▸" : "▾";
+    }
+
+    function selectSection(sectionId) {
+      currentSectionId = sectionId;
+
+      const activeItem = document.querySelector(".accordion-item.active");
+      if (activeItem) activeItem.classList.remove("active");
+      const newActive = document.getElementById("accItem_" + sectionId);
+      if (newActive) newActive.classList.add("active");
+
+      planHeaders.forEach(p => {
+        const body = document.getElementById("accBody_" + p.id);
+        const toggle = document.getElementById("accToggle_" + p.id);
+        if (!body || !toggle) return;
+        if (p.id === sectionId) {
+          body.classList.add("open");
+          toggle.textContent = "▾";
+        } else {
+          body.classList.remove("open");
+          toggle.textContent = "▸";
+        }
+      });
+
+      const section = planHeaders.find(p => p.id === sectionId);
+      const titleEl = document.getElementById("currentSectionTitle");
+      if (section && titleEl) {
+        titleEl.textContent = section.title;
+      }
+
+      const guidanceEl = document.getElementById("guidanceBlock");
+      if (guidanceEl && section) {
+        guidanceEl.innerHTML = section.guidance || "";
+      }
+
+      const notesTextarea = document.getElementById("sectionNotesTextarea");
+      if (notesTextarea) {
+        notesTextarea.value = sectionNotesState[sectionId] || "";
+      }
+
+      const chips = document.querySelectorAll(".section-chip");
+      chips.forEach(c => {
+        c.classList.toggle(
+          "active",
+          c.dataset.sectionId === sectionId
+        );
+      });
+    }
+
+    /***********************
+     * NOTES
+     ***********************/
+    function updateCurrentSectionNotes(value) {
+      sectionNotesState[currentSectionId] = value;
+      saveToLocalStorage();
+    }
+
+    function clearCurrentSectionNotes() {
+      if (
+        !confirm(
+          "Clear notes for the current AMS objectives section? This cannot be undone."
+        )
+      )
+        return;
+      sectionNotesState[currentSectionId] = "";
+      const notesTextarea = document.getElementById("sectionNotesTextarea");
+      if (notesTextarea) {
+        notesTextarea.value = "";
+      }
+      saveToLocalStorage();
+    }
+
+    function copySectionNotesToClipboard() {
+      const notes = sectionNotesState[currentSectionId] || "";
+      if (!notes) {
+        alert("No notes to copy for this section.");
+        return;
+      }
+      navigator.clipboard
+        .writeText(notes)
+        .then(() => {
+          alert("Section notes copied to clipboard.");
+        })
+        .catch(() => {
+          alert("Could not copy to clipboard in this browser.");
+        });
+    }
+
+    /***********************
+     * HEADER STATE
+     ***********************/
+    function updateHeaderState(key, value) {
+      headerState[key] = value;
+      saveToLocalStorage();
+    }
+
+    function updateStatusChip() {
+      const label = document.getElementById("statusChipLabel");
+      if (!label) return;
+      label.textContent = headerState.status || "Drafting";
+    }
+
+    function resetHeader() {
+      if (
+        !confirm(
+          "Reset header fields for this AMS objectives workbook? Notes and sections will not be deleted."
+        )
+      )
+        return;
+
+      headerState = {
+        orgName: "",
+        planScope: "",
+        timeHorizon: "",
+        owner: "",
+        sponsor: "",
+        reviewDate: "",
+        status: "Drafting",
+        version: "",
+        isoAligned: false,
+        gfmamAligned: false
+      };
+
+      document.getElementById("orgNameInput").value = "";
+      document.getElementById("planScopeInput").value = "";
+      document.getElementById("timeHorizonInput").value = "";
+      document.getElementById("ownerInput").value = "";
+      document.getElementById("sponsorInput").value = "";
+      document.getElementById("reviewDateInput").value = "";
+      document.getElementById("statusSelect").value = "Drafting";
+      document.getElementById("versionInput").value = "";
+      document.getElementById("isoAlignedCheckbox").checked = false;
+      document.getElementById("gfmamAlignedCheckbox").checked = false;
+
+      updateStatusChip();
+      saveToLocalStorage();
+    }
+
+    /***********************
+     * SAVE / LOAD
+     ***********************/
+    function getPlanNameKey() {
+      const nameInput = document.getElementById("planNameInput");
+      const name = (nameInput && nameInput.value.trim()) || "default_goals_objectives";
+      return "goalsObjectivesPlan_" + name;
+    }
+
+    function saveToLocalStorage() {
+      const key = getPlanNameKey();
+      const payload = {
+        headerState,
+        checklistState,
+        sectionNotesState,
+        currentSectionId
+      };
+      try {
+        localStorage.setItem(key, JSON.stringify(payload));
+      } catch (e) {
+        console.warn("Could not save AMS objectives workbook to localStorage", e);
+      }
+    }
+
+    function loadFromLocalStorage() {
+      const nameInput = document.getElementById("planNameInput");
+      if (!nameInput) return;
+
+      const defaultKey = "goalsObjectivesPlan_default_goals_objectives";
+      let payloadRaw = localStorage.getItem(defaultKey);
+
+      if (!payloadRaw) {
+        return;
+      }
+
+      try {
+        const payload = JSON.parse(payloadRaw);
+        if (payload.headerState) headerState = payload.headerState;
+        if (payload.checklistState) checklistState = payload.checklistState;
+        if (payload.sectionNotesState)
+          sectionNotesState = payload.sectionNotesState;
+        if (payload.currentSectionId)
+          currentSectionId = payload.currentSectionId;
+
+        document.getElementById("orgNameInput").value =
+          headerState.orgName || "";
+        document.getElementById("planScopeInput").value =
+          headerState.planScope || "";
+        document.getElementById("timeHorizonInput").value =
+          headerState.timeHorizon || "";
+        document.getElementById("ownerInput").value =
+          headerState.owner || "";
+        document.getElementById("sponsorInput").value =
+          headerState.sponsor || "";
+        document.getElementById("reviewDateInput").value =
+          headerState.reviewDate || "";
+        document.getElementById("statusSelect").value =
+          headerState.status || "Drafting";
+        document.getElementById("versionInput").value =
+          headerState.version || "";
+        document.getElementById("isoAlignedCheckbox").checked =
+          !!headerState.isoAligned;
+        document.getElementById("gfmamAlignedCheckbox").checked =
+          !!headerState.gfmamAligned;
+
+        Object.keys(checklistState).forEach(id => {
+          const cb = document.getElementById("chk_" + id);
+          if (cb) cb.checked = !!checklistState[id];
+        });
+
+        updateStatusChip();
+        updateChecklistProgress();
+        renderAccordion();
+        selectSection(currentSectionId || planHeaders[0].id);
+      } catch (e) {
+        console.warn("Could not load AMS objectives workbook from localStorage", e);
+      }
+    }
+
+    function saveCurrentPlan() {
+      const nameInput = document.getElementById("planNameInput");
+      if (!nameInput) {
+        alert("Plan name input not found.");
+        return;
+      }
+      const name = nameInput.value.trim();
+      if (!name) {
+        alert("Please provide a name for this AMS objectives workbook.");
+        return;
+      }
+
+      const key = getPlanNameKey();
+      const payload = {
+        headerState,
+        checklistState,
+        sectionNotesState,
+        currentSectionId
+      };
+
+      try {
+        localStorage.setItem(key, JSON.stringify(payload));
+      } catch (e) {
+        console.warn("Could not save AMS objectives workbook to localStorage", e);
+        alert("Could not save this workbook in your browser storage.");
+        return;
+      }
+
+      let savedList = JSON.parse(
+        localStorage.getItem("goalsObjectivesPlan_list") || "[]"
+      );
+      if (!savedList.includes(name)) {
+        savedList.push(name);
+        localStorage.setItem(
+          "goalsObjectivesPlan_list",
+          JSON.stringify(savedList)
+        );
+      }
+
+      refreshSavedPlansDropdown();
+      alert("AMS objectives workbook \"" + name + "\" saved in this browser.");
+    }
+
+    function refreshSavedPlansDropdown() {
+      const select = document.getElementById("savedPlansSelect");
+      if (!select) return;
+      const savedList = JSON.parse(
+        localStorage.getItem("goalsObjectivesPlan_list") || "[]"
+      );
+      select.innerHTML = '<option value="">(none yet)</option>';
+      savedList.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+    }
+
+    window.addEventListener("load", refreshSavedPlansDropdown);
+
+    function loadSelectedPlan() {
+      const select = document.getElementById("savedPlansSelect");
+      if (!select) return;
+      const name = select.value;
+      if (!name) return;
+
+      const key = "goalsObjectivesPlan_" + name;
+      const raw = localStorage.getItem(key);
+      if (!raw) {
+        alert("No AMS objectives workbook found with that name in this browser.");
+        return;
+      }
+
+      try {
+        const payload = JSON.parse(raw);
+        if (payload.headerState) headerState = payload.headerState;
+        if (payload.checklistState) checklistState = payload.checklistState;
+        if (payload.sectionNotesState)
+          sectionNotesState = payload.sectionNotesState;
+        if (payload.currentSectionId)
+          currentSectionId = payload.currentSectionId;
+      } catch (e) {
+        console.warn("Could not parse saved AMS objectives workbook", e);
+        alert("Saved AMS objectives workbook could not be loaded.");
+        return;
+      }
+
+      const nameInput = document.getElementById("planNameInput");
+      if (nameInput) nameInput.value = name;
+
+      document.getElementById("orgNameInput").value =
+        headerState.orgName || "";
+      document.getElementById("planScopeInput").value =
+        headerState.planScope || "";
+      document.getElementById("timeHorizonInput").value =
+        headerState.timeHorizon || "";
+      document.getElementById("ownerInput").value =
+        headerState.owner || "";
+      document.getElementById("sponsorInput").value =
+        headerState.sponsor || "";
+      document.getElementById("reviewDateInput").value =
+        headerState.reviewDate || "";
+      document.getElementById("statusSelect").value =
+        headerState.status || "Drafting";
+      document.getElementById("versionInput").value =
+        headerState.version || "";
+      document.getElementById("isoAlignedCheckbox").checked =
+        !!headerState.isoAligned;
+      document.getElementById("gfmamAlignedCheckbox").checked =
+        !!headerState.gfmamAligned;
+
+      Object.keys(checklistState).forEach(id => {
+        const cb = document.getElementById("chk_" + id);
+        if (cb) cb.checked = !!checklistState[id];
+      });
+
+      updateStatusChip();
+      updateChecklistProgress();
+      renderAccordion();
+      selectSection(currentSectionId || planHeaders[0].id);
+
+      alert("AMS objectives workbook \"" + name + "\" loaded from this browser.");
+    }
+
+    function exportPlanToJSON() {
+      const payload = {
+        headerState,
+        checklistState,
+        sectionNotesState,
+        currentSectionId,
+        planHeaders
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Goals_Objectives_workbook_export.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printFullWorkbook() {
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Pop-up blocked. Please allow pop-ups for this site to print.");
+        return;
+      }
+
+      const doc = win.document;
+      doc.open();
+      doc.write("<!DOCTYPE html><html><head><title>Goals & Objectives – Workbook Print</title>");
+      doc.write(
+        '<meta charset="UTF-8" /><style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11px;color:#333;background:#fff;margin:12px;}h1,h2,h3{margin:0 0 6px;}h1{font-size:18px;}h2{font-size:14px;margin-top:12px;}h3{font-size:12px;margin-top:10px;}p{margin:0 0 4px;}ul{margin:0 0 4px 16px;padding:0;}li{margin:0 0 2px;}hr{border:none;border-top:1px solid #ccc;margin:10px 0;}pre{white-space:pre-wrap;word-wrap:break-word;font-size:11px;background:#f7f7f7;padding:6px;border-radius:4px;}</style>'
+      );
+      doc.write("</head><body>");
+
+      doc.write("<h1>Goals & Objectives – AMS workbook</h1>");
+
+      doc.write("<h2>Header</h2>");
+      doc.write("<p><strong>Organisation / BU:</strong> " + (headerState.orgName || "") + "</p>");
+      doc.write("<p><strong>Scope / asset classes:</strong> " + (headerState.planScope || "") + "</p>");
+      doc.write("<p><strong>Planning horizon:</strong> " + (headerState.timeHorizon || "") + "</p>");
+      doc.write("<p><strong>Document owner:</strong> " + (headerState.owner || "") + "</p>");
+      doc.write("<p><strong>Executive sponsor:</strong> " + (headerState.sponsor || "") + "</p>");
+      doc.write("<p><strong>Next review date:</strong> " + (headerState.reviewDate || "") + "</p>");
+      doc.write("<p><strong>Status:</strong> " + (headerState.status || "Drafting") + "</p>");
+      doc.write("<p><strong>Version:</strong> " + (headerState.version || "") + "</p>");
+      doc.write(
+        "<p><strong>ISO 55001 aligned:</strong> " +
+          (headerState.isoAligned ? "Yes" : "No") +
+          "</p>"
+      );
+      doc.write(
+        "<p><strong>GFMAM AM Landscape aligned:</strong> " +
+          (headerState.gfmamAligned ? "Yes" : "No") +
+          "</p>"
+      );
+
+      doc.write("<h2>Checklist</h2><ul>");
+      headerChecklistItems.forEach(item => {
+        doc.write(
+          "<li>" +
+            (checklistState[item.id] ? "☑" : "☐") +
+            " " +
+            item.label +
+            "</li>"
+        );
+      });
+      doc.write("</ul><hr />");
+
+      planHeaders.forEach((p, index) => {
+        doc.write("<h2>" + (index + 1) + ". " + p.title + "</h2>");
+        doc.write("<h3>Guidance</h3>");
+        doc.write('<div style="font-size:11px;margin-bottom:4px;">' + (p.guidance || "") + "</div>");
+        doc.write("<h3>Your notes</h3>");
+        const notes = sectionNotesState[p.id] || "";
+        doc.write("<pre>" + (notes ? notes.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "") + "</pre>");
+        doc.write("<hr />");
+      });
+
+      doc.write("</body></html>");
+      doc.close();
+
+      win.focus();
+      if (win.setTimeout) {
+        win.setTimeout(() => win.print(), 100);
+      } else {
+        win.print();
+      }
+    }
+
+    function exportSectionToPrint() {
+      const section = planHeaders.find(p => p.id === currentSectionId);
+      if (!section) return;
+
+      const notes = sectionNotesState[currentSectionId] || "";
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Pop-up blocked. Please allow pop-ups for this site to print.");
+        return;
+      }
+
+      const doc = win.document;
+      doc.open();
+      doc.write(
+        "<!DOCTYPE html><html><head><title>Print – " +
+          (section.title || "AMS objectives section") +
+          "</title>"
+      );
+      doc.write(
+        '<meta charset="UTF-8" /><style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11px;color:#333;background:#fff;margin:12px;}h1,h2,h3{margin:0 0 6px;}h1{font-size:16px;}h2{font-size:13px;margin-top:10px;}p{margin:0 0 4px;}ul{margin:0 0 4px 16px;padding:0;}li{margin:0 0 2px;}pre{white-space:pre-wrap;word-wrap:break-word;font-size:11px;background:#f7f7f7;padding:6px;border-radius:4px;}</style>'
+      );
+      doc.write("</head><body>");
+
+      doc.write("<h1>" + (section.title || "AMS objectives section") + "</h1>");
+      doc.write("<h2>Guidance</h2>");
+      doc.write('<div style="font-size:11px;margin-bottom:4px;">' + (section.guidance || "") + "</div>");
+      doc.write("<h2>Your notes</h2>");
+      doc.write(
+        "<pre>" +
+          (notes ? notes.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "") +
+          "</pre>"
+      );
+
+      doc.write("</body></html>");
+      doc.close();
+
+      win.focus();
+      if (win.setTimeout) {
+        win.setTimeout(() => win.print(), 100);
+      } else {
+        win.print();
+      }
+    }
+  </script>
+</body>
+</html>

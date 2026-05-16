@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asset Information Strategy (AIS) – Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: AIS_BUILDER_V1_2025-11-18 -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-green-hover: #a2e689;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .saved-plans {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .saved-plans label {
+      white-space: nowrap;
+    }
+
+    .saved-plans select {
+      font-size: 12px;
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fffaf3;
+      max-width: 220px;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.primary {
+      background: #f8bcbc;
+      border-color: #f19292;
+      color: #7e3535;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – header list --------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) 50px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      background: var(--category-green);
+      border-color: #93d67d;
+    }
+
+    .header-row.export-selected {
+      border-color: #5fa851;
+      box-shadow: 0 0 0 1px rgba(95, 168, 81, 0.35);
+    }
+
+    .header-row input[type="checkbox"] {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .header-status.done {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .left-footer {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #e2d6c2;
+      text-align: center;
+    }
+
+    .btn-guide {
+      border-radius: 4px;
+      border: 1px solid #9ec3f7;
+      background: #e3f1ff;
+      padding: 5px 8px;
+      font-size: 11px;
+      color: #24587a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .btn-guide:hover {
+      background: #d3e7ff;
+    }
+
+    /* MIDDLE – accordion --------------------------------------------- */
+
+    .accordion {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .acc-item {
+      border-radius: 4px;
+      border: 1px solid #ead8c3;
+      margin-bottom: 6px;
+      background: #fffdf7;
+    }
+
+    .acc-header {
+      padding: 6px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: #f9eddc;
+    }
+
+    .acc-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .acc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .acc-toggle {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    .acc-help {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #d4a4a4;
+      background: #ffe1e1;
+      font-size: 11px;
+      line-height: 16px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      color: #7f3232;
+    }
+
+    .acc-help:hover {
+      background: #ffd2d2;
+    }
+
+    .acc-body {
+      padding: 6px 8px 8px;
+      border-top: 1px solid #ead8c3;
+      display: none;
+    }
+
+    .acc-body.open {
+      display: block;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 6px;
+    }
+
+    .user-input-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .user-input {
+      width: 100%;
+      min-height: 80px;
+      resize: vertical;
+      font-size: 12px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffaf1;
+      padding: 5px;
+      font-family: inherit;
+    }
+
+    .user-input:focus {
+      outline: 1px solid #f3b693;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.selected {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-saved-title {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dash-saved-list {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+      padding-left: 16px;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+
+    /* Guidance modal -------------------------------------------------- */
+
+    .guidance-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .guidance-modal.open {
+      display: flex;
+    }
+
+    .guidance-modal-content {
+      background: #fffaf3;
+      border-radius: 6px;
+      border: 1px solid #e2d6c2;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      max-width: 720px;
+      width: 94%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guidance-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2d6c2;
+      background: #f7ebda;
+    }
+
+    .guidance-modal-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .guidance-close {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      color: #8a7a67;
+      padding: 0 4px;
+    }
+
+    .guidance-modal-body {
+      padding: 8px 10px 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      overflow-y: auto;
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .panel-left,
+      .panel-right,
+      .top-buttons,
+      .saved-plans,
+      .footer,
+      .guidance-modal {
+        display: none !important;
+      }
+      .panel-middle {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .accordion {
+        overflow: visible;
+      }
+      .guidance-block {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP HEADER -->
+    <div class="top-header">
+      <div class="plan-title">
+        <div class="plan-title-main">Asset Information Strategy (AIS) – Builder</div>
+        <div class="plan-title-sub">
+          Decision-led Asset Information Strategy template aligned with ISO 55000/55001:2024, ISO 55013:2024 and GFMAM AM Landscape (Ed.3).
+        </div>
+        <input
+          type="text"
+          id="planName"
+          class="plan-name-input"
+          placeholder="Plan name (e.g. Asset Information Strategy – 2026–2030)"
+          oninput="handlePlanNameChange(this.value)"
+        />
+      </div>
+
+      <div class="overall-wrapper">
+        <div class="overall-label-row">
+          <span>Clause completion</span>
+          <span id="overallPercentLabel">0%</span>
+        </div>
+        <div class="overall-bar">
+          <div class="overall-bar-fill" id="overallBarFill"></div>
+        </div>
+        <div class="overall-subtitle" id="overallSubtitle">
+          0 of 0 clauses have user content.
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="saved-plans">
+          <label for="savedPlansSelect">Saved AIS drafts:</label>
+          <select id="savedPlansSelect">
+            <option value="">(none yet)</option>
+          </select>
+        </div>
+        <div class="top-buttons">
+          <button class="btn-top primary" onclick="savePlan()">Save AIS</button>
+          <button class="btn-top" onclick="loadPlan()">Load AIS</button>
+          <button class="btn-top" onclick="newPlan()">New AIS</button>
+          <button class="btn-top" onclick="printSelected()">Print selected clauses</button>
+          <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+      <!-- LEFT -->
+      <div class="panel panel-left">
+        <div class="panel-inner">
+          <div class="panel-title">AIS learning clauses</div>
+          <div class="panel-subtitle">
+            Tick to include clause + text in export/print. Click a row (or ?) to edit and view guidance.
+          </div>
+          <div class="header-list" id="headerList"></div>
+          <div class="left-footer">
+            <button class="btn-guide" onclick="openAISGuide()">
+              Download AIS Guide (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE -->
+      <div class="panel panel-middle">
+        <div class="panel-inner">
+          <div class="panel-title">Guidance and AIS text</div>
+          <div class="accordion" id="accordion"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="panel panel-right">
+        <div class="panel-inner">
+          <div class="panel-title">Completion dashboard</div>
+          <div class="dash-stat" id="dashStatMain"></div>
+          <div class="panel-subtitle">
+            A clause is considered <strong>complete</strong> once some user text has been entered.
+          </div>
+          <ul class="dash-list" id="dashList"></ul>
+          <div class="dash-saved-title" id="dashSavedTitle" style="display:none;">
+            Saved AIS in this browser:
+          </div>
+          <ul class="dash-saved-list" id="dashSavedList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guidance modal -->
+  <div class="guidance-modal" id="guidanceModal">
+    <div class="guidance-modal-content">
+      <div class="guidance-modal-header">
+        <div class="guidance-modal-title" id="guidanceModalTitle"></div>
+        <button class="guidance-close" onclick="closeGuidance()">×</button>
+      </div>
+      <div class="guidance-modal-body" id="guidanceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Asset Academy – Asset Information Strategy (AIS) Learning Template Builder. All rights reserved.
+  </div>
+
+  <script>
+    /***********************
+     * DATA MODEL – from AIS learning template
+     ***********************/
+    const planHeaders = [
+      /* 0 – Cover page / meta */
+      {
+        id: "ai0",
+        title: "0. AIS & organisation details (cover page)",
+        guidance:
+          "<p>This cover page captures the key details for the Asset Information Strategy (AIS). It links the AIS to the organisation’s AM Policy, SAMP and digital roadmap.</p>" +
+          "<ul>" +
+          "<li>Organisation name, logo and business unit.</li>" +
+          "<li>Asset Information Strategy title and reference.</li>" +
+          "<li>Plan sponsor, executive owner and approval body.</li>" +
+          "<li>Effective date, planning horizon, and next review date.</li>" +
+          "<li>Version number, document ID and relationship to the SAMP and ICT/digital strategies.</li>" +
+          "</ul>"
+      },
+
+      /* 1 – EXECUTIVE SUMMARY & CONTEXT */
+      {
+        id: "ai1_1",
+        title: "1.1 AIS Executive Summary",
+        guidance:
+          "<p><strong>References:</strong> ISO 55000/55001:2024 – 4.1–4.4; ISO 55013:2024 – overall guidance; GFMAM – Context & Stakeholders; Asset Information.</p>" +
+          "<p>Provide a concise executive summary explaining why asset information is a strategic resource and what this AIS will deliver.</p>" +
+          "<ul>" +
+          "<li>How information enables cost–risk–performance trade-offs and service outcomes.</li>" +
+          "<li>The high-level aims of the AIS (decision-ready information, SPOT, digital enablement).</li>" +
+          "<li>Key benefits for customers, regulators, shareholders and the workforce.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai1_2",
+        title: "1.2 Purpose and Scope of the AIS",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.3, 4.4, 6.1; ISO 55013:2024 – strategy and scope; GFMAM – AM System; Asset Information.</p>" +
+          "<p>Define the purpose of the AIS and the boundaries of asset information it covers.</p>" +
+          "<ul>" +
+          "<li>Purpose: define what information is required, how it will be governed, and how capability will be uplifted.</li>" +
+          "<li>Scope: assets, networks, portfolios and information domains covered (e.g. registers, condition, performance, risk, LoS, project handover, OT/IoT).</li>" +
+          "<li>Lifecycle coverage from planning and design through to disposal.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai1_3",
+        title: "1.3 Alignment to Asset Management System & Standards",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.4, 5.1, 7.5, 7.6; ISO 55013:2024 – governance and information management; GFMAM – AM System; Asset Information; ISO 19650 (digital handover).</p>" +
+          "<p>Explain how the AIS fits within the asset management system and external standards.</p>" +
+          "<ul>" +
+          "<li>Relationship to the AM Policy, SAMP, AMPs and supporting procedures.</li>" +
+          "<li>Links to ICT/digital strategies, data governance frameworks and cyber/security requirements.</li>" +
+          "<li>Alignment with ISO 55000 series, ISO 55013:2024 and GFMAM Asset Management Landscape (Ed.3).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai1_4",
+        title: "1.4 Decision-Led Foundations & Priority Decision Domains",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 9.1–9.3; GFMAM – Decision-Making, Risk & Finance.</p>" +
+          "<p>Describe the decision-led philosophy: collect and govern the right information, not all information.</p>" +
+          "<ul>" +
+          "<li>List the priority decision domains: Levels of Service, Asset Health & Performance, Asset Criticality, Asset Risk, Optimal Intervention Planning (renewal, replacement, refurbishment).</li>" +
+          "<li>Explain how these decisions drive AMPs, capital programs and operational plans.</li>" +
+          "<li>Note that Asset Information Requirements (AIRs) will be defined for each priority decision.</li>" +
+          "</ul>"
+      },
+
+      /* 2 – PRIORITY DECISIONS & ASSET INFORMATION REQUIREMENTS */
+      {
+        id: "ai2_1",
+        title: "2.1 Decision Area – Levels of Service (LoS) & AIRs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.1–4.2, 6.2, 9.1; GFMAM – Outcomes & Impacts; AM Strategy & Objectives.</p>" +
+          "<p>Describe key LoS decisions and the information required to support them.</p>" +
+          "<ul>" +
+          "<li>Define service outcomes and KPIs (e.g. availability, reliability, quality, safety, environment).</li>" +
+          "<li>Specify the asset information required (condition grades, capacity data, demand forecasts, service incidents).</li>" +
+          "<li>Explain how LoS information supports planning, customer promises and regulatory obligations.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai2_2",
+        title: "2.2 Decision Area – Asset Health & Performance & AIRs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 9.1; GFMAM – Asset Performance; Lifecycle Delivery.</p>" +
+          "<p>Define the decisions about asset health and performance and their information needs.</p>" +
+          "<ul>" +
+          "<li>What health indices, performance indicators and utilisation measures are required.</li>" +
+          "<li>Sources of data (inspections, sensors, OT/SCADA, work history, failure reports, OEM information).</li>" +
+          "<li>How health information is combined, scored and reported for decision-makers.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai2_3",
+        title: "2.3 Decision Area – Asset Criticality & AIRs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 8.1; GFMAM – Risk; Criticality; Asset Information.</p>" +
+          "<p>Describe how criticality decisions are made and what data they depend on.</p>" +
+          "<ul>" +
+          "<li>Criticality framework (criteria for safety, environment, service, financial and reputation).</li>" +
+          "<li>Information inputs: asset function, redundancy, consequence of failure, exposure, customer impact.</li>" +
+          "<li>Expected outputs: criticality scores, rankings and how these are used (maintenance, renewal, spares).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai2_4",
+        title: "2.4 Decision Area – Asset Risk & AIRs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 8.2; GFMAM – Risk Management; Outcomes & Impacts.</p>" +
+          "<p>Define asset-risk decisions and the information required to support probability and consequence assessments.</p>" +
+          "<ul>" +
+          "<li>Risk models used (likelihood, consequence, risk rating matrices).</li>" +
+          "<li>Required information: failure history, condition, environment, vulnerability, consequence parameters.</li>" +
+          "<li>How asset risk is aggregated, visualised and integrated with enterprise risk.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai2_5",
+        title: "2.5 Decision Area – Optimal Intervention Planning & Digital AMPs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.2, 8.1, 8.2; GFMAM – Lifecycle Delivery; Asset Planning; Financial & Funding.</p>" +
+          "<p>Explain decisions on when and how to intervene (maintenance, renewal, refurbishment) and required information.</p>" +
+          "<ul>" +
+          "<li>Information for lifecycle modelling and Remaining Useful Life (RuL) assessment.</li>" +
+          "<li>Links between health, risk, LoS and cost to trigger interventions.</li>" +
+          "<li>How digital AMPs and decision-support tools use this information.</li>" +
+          "</ul>"
+      },
+
+      /* 3 – CURRENT STATE ASSESSMENT */
+      {
+        id: "ai3_1",
+        title: "3.1 Summary of Current Information Capability",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.1–4.4, 9.1; ISO 55013:2024 – current-state review; GFMAM – Asset Information; Maturity Assessment.</p>" +
+          "<p>Summarise the current state of asset information and systems.</p>" +
+          "<ul>" +
+          "<li>Strengths (e.g. established registers, good work history, some analytics).</li>" +
+          "<li>Weaknesses (e.g. missing condition data, inconsistent structures, manual workarounds).</li>" +
+          "<li>Key risks and pain points arising from current information limitations.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai3_2",
+        title: "3.2 Current Capability by Information Capability Pillars",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.5, 7.6, 8.1; GFMAM – Asset Information; Organisation & People; Continuous Improvement.</p>" +
+          "<p>Assess the current capability across the six AIS capability pillars.</p>" +
+          "<ul>" +
+          "<li>Governance & Information Leadership (policies, roles, assurance).</li>" +
+          "<li>Data & Information Standards (hierarchy, classifications, metadata, templates).</li>" +
+          "<li>Data Quality & Lifecycle Controls (creation, validation, maintenance, archive).</li>" +
+          "<li>Architecture, Systems & Integration (SPOT, interoperability, APIs, spatial and OT links).</li>" +
+          "<li>Analytics & Decision Support (dashboards, models, digital twins).</li>" +
+          "<li>People, Competency & Culture (data literacy, training, adoption).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai3_3",
+        title: "3.3 Current Issues, Risks and Improvement Drivers",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 9.1, 10.1; GFMAM – Risk; Improvement & Innovation.</p>" +
+          "<p>Describe the main information-related issues and why change is required.</p>" +
+          "<ul>" +
+          "<li>Examples: inconsistent data, duplicate systems, limited integration, manual reporting.</li>" +
+          "<li>Impacts on safety, compliance, service risk, cost and decision quality.</li>" +
+          "<li>Drivers for improvement (regulatory expectations, digital strategy, growth, ageing assets).</li>" +
+          "</ul>"
+      },
+
+      /* 4 – FUTURE STATE VISION & CAPABILITY PILLARS */
+      {
+        id: "ai4_1",
+        title: "4.1 Future State Vision for Asset Information",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.2; ISO 55013:2024 – future-state design; GFMAM – Asset Information; AM Strategy & Objectives.</p>" +
+          "<p>Describe the target future state for asset information and decision support.</p>" +
+          "<ul>" +
+          "<li>Shift from reactive to predictive and optimised decision-making.</li>" +
+          "<li>Information treated as a strategic asset with defined governance and SPOT.</li>" +
+          "<li>Integrated, digital environment enabling analytics, digital twins and scenario modelling.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai4_2",
+        title: "4.2 Future State Capability Pillars",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.5, 7.6, 8.1; GFMAM – Asset Information; Organisation & People.</p>" +
+          "<p>Explain how each capability pillar will look at the target state.</p>" +
+          "<ul>" +
+          "<li>Governance & Information Leadership (policy, standards, stewardship, audits).</li>" +
+          "<li>Data & Information Standards (enterprise data model, naming standards, templates, BIM/DE deliverables).</li>" +
+          "<li>Data Quality & Lifecycle Controls (DQ KPIs, workflows, change control).</li>" +
+          "<li>Architecture, Systems & Integration (SPOT, integration patterns, spatial/OT/IoT integration).</li>" +
+          "<li>Analytics & Decision Support (dashboards, health/risk models, digital twins).</li>" +
+          "<li>People, Competency & Culture (training, roles, data-driven culture).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai4_3",
+        title: "4.3 Minimum Viable Product (MVP) – Future State Design",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.2, 8.1, 10.1; GFMAM – Improvement; Maturity.</p>" +
+          "<p>Define the MVP elements required for a viable future-state design.</p>" +
+          "<ul>" +
+          "<li>Target maturity level and scope of the future state.</li>" +
+          "<li>Documented Asset Information Requirements (AIRs) for priority decisions.</li>" +
+          "<li>Standardised data model, governance framework, architecture map and DQ KPIs.</li>" +
+          "<li>Defined reporting suite and capability uplift plan.</li>" +
+          "</ul>"
+      },
+
+      /* 5 – REQUIRED CAPABILITY STEP CHANGES */
+      {
+        id: "ai5_1",
+        title: "5.1 Overview of Capability Step Changes",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 6.2, 7.2–7.6; GFMAM – Asset Information; Organisation & People.</p>" +
+          "<p>Summarise the capability gaps and required step changes across the AIS capability areas.</p>" +
+          "<ul>" +
+          "<li>Headline capability areas (e.g. governance, standards, DQ, architecture, analytics, people).</li>" +
+          "<li>Major gaps between current and target state.</li>" +
+          "<li>Principles for prioritising capability uplift (safety, compliance, value, readiness).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai5_2",
+        title: "5.2 Capability Areas 1–6 (Governance, Standards, DQ, Architecture)",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 5, 7.5, 7.6, 8.1; ISO 55013:2024 – governance, architecture; GFMAM – Asset Information.</p>" +
+          "<p>Describe the required step changes for governance, standards, data quality and architecture.</p>" +
+          "<ul>" +
+          "<li>Governance & Information Leadership (policy updates, RACI, committees, assurance).</li>" +
+          "<li>Data & Information Standards (hierarchy uplift, classification, naming, metadata, templates).</li>" +
+          "<li>Data Quality & Lifecycle Controls (DQ policies, workflows, validation rules, KPIs).</li>" +
+          "<li>Architecture, Systems & Integration (system-of-record definitions, integration patterns, SPOT).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai5_3",
+        title: "5.3 Capability Areas 7–12 (Analytics, Failure, Criticality, People)",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 7.2, 7.3, 9.1; GFMAM – Analytics; Risk; Organisation & People.</p>" +
+          "<p>Describe the required step changes for analytics, failure information, risk/criticality and people capability.</p>" +
+          "<ul>" +
+          "<li>Analytics & Decision Support (dashboards, health/risk models, renewal modelling, digital twins).</li>" +
+          "<li>Failure Information Management (failure codes, libraries, RCA, trend analysis).</li>" +
+          "<li>Criticality, Risk & Lifecycle Integration (models, tools, integration with AMPs and capital planning).</li>" +
+          "<li>Resource Capability & Competency (training pathways, competency assessment, information roles).</li>" +
+          "</ul>"
+      },
+
+      /* 6 – ROADMAP, PRIORITISATION & INVESTMENT PLANNING */
+      {
+        id: "ai6_1",
+        title: "6.1 Purpose of the AIS Roadmap",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1–6.3, 10.1; GFMAM – Maturity & Continuous Improvement.</p>" +
+          "<p>Explain why an AIS roadmap is required and how it will be used.</p>" +
+          "<ul>" +
+          "<li>Translate the future-state vision into sequenced, funded initiatives.</li>" +
+          "<li>Provide transparency for leaders on priorities, timing and dependencies.</li>" +
+          "<li>Support continuous improvement and staged capability uplift.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai6_2",
+        title: "6.2 Roadmap Principles & Three-Horizon Model",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 8.1; GFMAM – Improvement & Innovation.</p>" +
+          "<p>Define the principles for building the roadmap and describe the three-horizon structure.</p>" +
+          "<ul>" +
+          "<li>Horizon 1 – Foundations (stabilise, fix critical issues, establish governance and standards).</li>" +
+          "<li>Horizon 2 – Integrated & Decision-Ready (integration, SPOT, analytics, digital AMPs).</li>" +
+          "<li>Horizon 3 – Optimised & Predictive (digital twins, predictive analytics, automated data flows).</li>" +
+          "<li>Principles such as decision-led prioritisation, value focus, risk reduction and achievability.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai6_3",
+        title: "6.3 Roadmap Prioritisation Framework",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1–6.2; GFMAM – Planning; Value Realisation.</p>" +
+          "<p>Describe how AIS initiatives will be prioritised and sequenced.</p>" +
+          "<ul>" +
+          "<li>Criteria such as decision criticality, value contribution, readiness and dependencies.</li>" +
+          "<li>Consideration of resource availability, digital enablement potential and risk of not doing.</li>" +
+          "<li>Approach to balancing quick wins, foundational work and transformational initiatives.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai6_4",
+        title: "6.4 Investment Planning & Financial Alignment",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 8.1; GFMAM – Financial & Funding; Value.</p>" +
+          "<p>Explain how AIS investments will link to financial planning and capital/operating budgets.</p>" +
+          "<ul>" +
+          "<li>Linkage to AMS, SAMP and corporate financial objectives.</li>" +
+          "<li>Categories of investment (foundational, enabling digital, advanced analytics, capability uplift).</li>" +
+          "<li>Approach to benefits estimation and alignment with risk appetite and service commitments.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai6_5",
+        title: "6.5 Proof of Concept (POC) Strategy & MVP Roadmap Requirements",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 8.1, 10.1; GFMAM – Improvement; Innovation.</p>" +
+          "<p>Describe how POCs will be used to test concepts and how the roadmap MVP will be defined.</p>" +
+          "<ul>" +
+          "<li>POC principles (clear decision problem, real data, 90-day timeframe, measured insights).</li>" +
+          "<li>How POCs will feed into the roadmap and inform full-scale investments.</li>" +
+          "<li>MVP roadmap content (initiative descriptions, timing, dependencies, indicative costs and KPIs).</li>" +
+          "</ul>"
+      },
+
+      /* 7 – STRATEGIC RESPONSES & CROSS-CUTTING FOUNDATIONS */
+      {
+        id: "ai7_1",
+        title: "7.1 Strategic Responses – Priority Decision Areas",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1–6.2, 8.1; GFMAM – AM Strategy & Objectives; Asset Planning.</p>" +
+          "<p>Set out the strategic responses for each priority decision area.</p>" +
+          "<ul>" +
+          "<li>LoS: LoS register, service definitions and reporting.</li>" +
+          "<li>Health & Performance: health framework, inspection programs, performance analytics.</li>" +
+          "<li>Criticality: consistent criticality framework and application across asset classes.</li>" +
+          "<li>Risk: alignment with enterprise risk, asset-risk models and dashboards.</li>" +
+          "<li>Intervention Planning: digital AMPs, RuL modelling, intervention triggers and optimisation.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai7_2",
+        title: "7.2 Strategic Responses – Cross-Cutting Foundations",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.4, 7.5, 7.6, 8.1; ISO 55013:2024 – data standards & architecture; GFMAM – Asset Information.</p>" +
+          "<p>Describe the cross-cutting foundations that support all decision areas.</p>" +
+          "<ul>" +
+          "<li>Asset information standards (classification, naming, LoS, condition, risk, performance).</li>" +
+          "<li>Data model review and integration with BIM, GIS, OT and enterprise systems.</li>" +
+          "<li>Master Data Management (system-of-record, data ownership, integration architecture, governance rules).</li>" +
+          "<li>Decision-support views (dashboards and BI aligned with SPOT).</li>" +
+          "<li>People, culture and organisational capability uplifts.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai7_3",
+        title: "7.3 MVP Requirements – Strategic Responses",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1–6.2, 10.1; GFMAM – Improvement & Innovation.</p>" +
+          "<p>Define the minimum viable requirements for each strategic response.</p>" +
+          "<ul>" +
+          "<li>Clear problem statements and defined AIRs.</li>" +
+          "<li>Updated standards, templates and workflows.</li>" +
+          "<li>Role clarity (Data Owner, Steward, Custodian) and training requirements.</li>" +
+          "<li>System configuration changes, quality measures, KPIs and benefits tracking.</li>" +
+          "</ul>"
+      },
+
+      /* 8 – GOVERNANCE, ROLES & INFORMATION STEWARDSHIP */
+      {
+        id: "ai8_1",
+        title: "8.1 Purpose of Asset Information Governance",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 5, 7.5, 7.6, 10; ISO 55013:2024 – governance; GFMAM – Asset Information; Governance.</p>" +
+          "<p>Explain why asset information governance is required and what it must achieve.</p>" +
+          "<ul>" +
+          "<li>Ensure information is reliable, consistent and decision-ready.</li>" +
+          "<li>Provide clear accountability and compliance with standards and legislation.</li>" +
+          "<li>Sustain improvements from the AIS roadmap and support continuous improvement.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai8_2",
+        title: "8.2 Governance Structure, Committees and Decision Rights",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 5.1, 5.3; GFMAM – Corporate Governance; Asset Information.</p>" +
+          "<p>Describe the governance structure for asset information.</p>" +
+          "<ul>" +
+          "<li>Asset Information Governance Committee (purpose, membership, frequency).</li>" +
+          "<li>Links to AM, ICT, Finance and Project governance forums.</li>" +
+          "<li>Decision rights, escalation paths and reporting requirements.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai8_3",
+        title: "8.3 Roles – Data Owners, Stewards, Custodians & System Custodians",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 5.3, 7.2, 7.3, 7.5; GFMAM – Organisation & People; Asset Information.</p>" +
+          "<p>Define key roles and responsibilities for asset information management.</p>" +
+          "<ul>" +
+          "<li>Data Owners – accountable for information quality in defined domains.</li>" +
+          "<li>Data Stewards – manage day-to-day quality, processes and DQ initiatives.</li>" +
+          "<li>Custodians & System Custodians – manage systems, access, configuration and integrations.</li>" +
+          "<li>Field roles and SMEs contributing data and using information for decisions.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai8_4",
+        title: "8.4 Governance Processes, Assurance & Maturity",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 9.1–9.3, 10.1–10.3; GFMAM – Assurance & Audit; Continuous Improvement.</p>" +
+          "<p>Explain how governance will be executed, assured and matured over time.</p>" +
+          "<ul>" +
+          "<li>Key processes (policy updates, standards management, DQ initiatives, exception handling).</li>" +
+          "<li>Assurance mechanisms (audits, checks, KPIs, non-conformance management).</li>" +
+          "<li>Maturity assessment cycles and integration with AM system reviews.</li>" +
+          "</ul>"
+      },
+
+      /* 9 – DATA & INFORMATION STANDARDS */
+      {
+        id: "ai9_1",
+        title: "9.1 Asset Information Standards & Data Model",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.5, 7.6; ISO 55013:2024 – information structures; GFMAM – Asset Information.</p>" +
+          "<p>Describe the standards and data models that will apply to asset information.</p>" +
+          "<ul>" +
+          "<li>Asset hierarchy structures, classification schemes and segmentations.</li>" +
+          "<li>Data models for assets, work, condition, performance, risk and LoS.</li>" +
+          "<li>Metadata and naming standards, templates and minimum data sets.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai9_2",
+        title: "9.2 Data Quality Framework & Lifecycle Controls",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.5–7.6, 8.1, 9.1; GFMAM – Asset Information; Continuous Improvement.</p>" +
+          "<p>Define the framework for managing data quality across the information lifecycle.</p>" +
+          "<ul>" +
+          "<li>Lifecycle stages (create, validate, use, maintain, archive, dispose).</li>" +
+          "<li>DQ rules, controls and workflows (e.g. mandatory fields, validation checks, approvals).</li>" +
+          "<li>DQ KPIs, dashboards and improvement programs (DQIPs).</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai9_3",
+        title: "9.3 Asset Information Requirements Register & Traceability",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 7.5, 9.1; GFMAM – Asset Information; Decision-Making.</p>" +
+          "<p>Explain how Asset Information Requirements (AIRs) will be documented and managed.</p>" +
+          "<ul>" +
+          "<li>AIR register structure (decision → AIRs → data elements → systems → reports).</li>" +
+          "<li>Traceability from decisions and KPIs back to source data and owners.</li>" +
+          "<li>Integration of AIRs into standards, workflows and system design.</li>" +
+          "</ul>"
+      },
+
+      /* 10 – ARCHITECTURE, SYSTEMS & INTEGRATION */
+      {
+        id: "ai10_1",
+        title: "10.1 Single Point of Truth (SPOT) & System-of-Record Definitions",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.5–7.6; ISO 55013:2024 – architecture & SPOT; GFMAM – Asset Information.</p>" +
+          "<p>Define how SPOT will be implemented and where each data domain’s system-of-record will reside.</p>" +
+          "<ul>" +
+          "<li>System-of-record definitions for core domains (asset register, work, condition, performance, risk, finance, GIS, OT, BIM/DE).</li>" +
+          "<li>Principles for data ownership, authoring and synchronisation.</li>" +
+          "<li>Approach to system consolidation or federation.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai10_2",
+        title: "10.2 Integration Architecture & Information Flows",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 4.4, 7.5, 7.6; ISO 55013:2024 – interoperability; GFMAM – Asset Information; Lifecycle Delivery.</p>" +
+          "<p>Describe the desired integration architecture and critical information flows.</p>" +
+          "<ul>" +
+          "<li>Interfaces between EAM/CMMS, GIS, financials, OT/SCADA, BIM/DE, analytics and document systems.</li>" +
+          "<li>Integration patterns (APIs, middleware, event-based integration).</li>" +
+          "<li>How information flows across lifecycle stages and supports end-to-end processes.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai10_3",
+        title: "10.3 Digital Handover, BIM/DE & Lifecycle Integration",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 8.1; ISO 19650 – digital engineering; ISO 55013:2024 – lifecycle information; GFMAM – Asset Creation & Handover.</p>" +
+          "<p>Explain how project and digital engineering information will be captured and integrated into BAU systems.</p>" +
+          "<ul>" +
+          "<li>Digital handover requirements (ISO 19650 aligned) and standard deliverables.</li>" +
+          "<li>Structured commissioning and asset handover processes.</li>" +
+          "<li>How DE/BIM models link to the asset register, GIS, OT and analytics environment.</li>" +
+          "</ul>"
+      },
+
+      /* 11 – PEOPLE, COMPETENCY & CULTURE */
+      {
+        id: "ai11_1",
+        title: "11.1 Information Capability Objectives & Competencies",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.2–7.3; GFMAM – Organisation & People; Asset Information.</p>" +
+          "<p>Define the objectives for workforce capability in asset information.</p>" +
+          "<ul>" +
+          "<li>Target competencies for key roles (data literacy, AM, BIM/DE, analytics, governance).</li>" +
+          "<li>Desired behaviours (evidence-based decisions, disciplined data handling, stewardship mindset).</li>" +
+          "<li>Links to organisational competency models and AM qualifications.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai11_2",
+        title: "11.2 Training, Coaching & Change Program",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 7.2–7.3, 7.4; GFMAM – Organisation & People; Change Management.</p>" +
+          "<p>Describe the training, coaching and change activities that will support AIS implementation.</p>" +
+          "<ul>" +
+          "<li>Training programs for systems, standards and information processes.</li>" +
+          "<li>Coaching and support for key roles (Data Owners, Stewards, Custodians).</li>" +
+          "<li>Communication strategy and stakeholder engagement.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai11_3",
+        title: "11.3 Culture, Adoption & Behavioural Change",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 5.1, 7.3; GFMAM – Leadership & Culture; Organisation & People.</p>" +
+          "<p>Explain how the organisation will embed a data-driven culture.</p>" +
+          "<ul>" +
+          "<li>Leadership expectations and behaviours regarding asset information.</li>" +
+          "<li>Recognition, consequences and incentives related to data quality and usage.</li>" +
+          "<li>Mechanisms to sustain adoption (communities of practice, champions, feedback loops).</li>" +
+          "</ul>"
+      },
+
+      /* 12 – BENEFITS REALISATION, ASSURANCE & REVIEW */
+      {
+        id: "ai12_1",
+        title: "12.1 Benefits Realisation & KPIs",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 6.1, 9.1–9.3, 10.1; GFMAM – Outcomes & Impacts; Benefits Realisation.</p>" +
+          "<p>Describe how AIS benefits will be defined, measured and reported.</p>" +
+          "<ul>" +
+          "<li>Benefit categories (risk reduction, cost optimisation, service improvements, compliance, productivity).</li>" +
+          "<li>KPIs linked to AIS initiatives (e.g. DQ scores, time-to-decision, rework reduction, analytics adoption).</li>" +
+          "<li>Approach to benefits tracking and review.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai12_2",
+        title: "12.2 AIS Assurance, Audit & Maturity Tracking",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 9.1–9.3, 10.2; GFMAM – Assurance & Audit; Maturity Assessment.</p>" +
+          "<p>Explain how AIS effectiveness will be assured over time.</p>" +
+          "<ul>" +
+          "<li>Internal audits and external reviews of AIS processes and governance.</li>" +
+          "<li>Use of maturity models and periodic assessments (e.g. GFMAM-based).</li>" +
+          "<li>Integration with AM system reviews and ISO 55001 certification cycles.</li>" +
+          "</ul>"
+      },
+      {
+        id: "ai12_3",
+        title: "12.3 Review Cycle & Continuous Improvement",
+        guidance:
+          "<p><strong>References:</strong> ISO 55001:2024 – 10.1–10.3; GFMAM – Continuous Improvement; Learning.</p>" +
+          "<p>Describe the AIS review cycle and how learning will be fed back into the strategy.</p>" +
+          "<ul>" +
+          "<li>Review triggers (major incidents, audits, regulatory feedback, technology changes).</li>" +
+          "<li>Planned review cadence (e.g. annual refresh, 3–5-year full rewrite).</li>" +
+          "<li>Mechanisms to capture lessons learned and update standards, AIRs, roadmap and governance.</li>" +
+          "</ul>"
+      }
+    ];
+
+    const STORAGE_KEY = "ais_builder_v1_last";
+    const PLANS_KEY   = "ais_builder_v1_plans";
+
+    // State: { [id]: { text: string, include: boolean } }
+    let headerState = {};
+    let planName = "";
+
+    /***********************
+     * INIT
+     ***********************/
+    document.addEventListener("DOMContentLoaded", () => {
+      planHeaders.forEach(h => {
+        headerState[h.id] = { text: "", include: false };
+      });
+      // default: cover page included
+      if (headerState["ai0"]) {
+        headerState["ai0"].include = true;
+      }
+
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const payload = JSON.parse(raw);
+          if (payload && payload.headerState) {
+            headerState = payload.headerState;
+            planName = payload.planName || "";
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      renderAll();
+      refreshSavedPlansList();
+    });
+
+    /***********************
+     * RENDER
+     ***********************/
+    function renderAll() {
+      renderHeaderList();
+      renderAccordion();
+      renderDashboard();
+      updateOverallProgress();
+      document.getElementById("planName").value = planName || "";
+    }
+
+    function renderHeaderList() {
+      const list = document.getElementById("headerList");
+      list.innerHTML = "";
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        const row = document.createElement("div");
+        row.className = "header-row";
+        row.dataset.id = h.id;
+
+        if (st.include) row.classList.add("export-selected");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!st.include;
+        cb.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setInclude(h.id, cb.checked);
+        });
+
+        const label = document.createElement("div");
+        label.className = "header-label";
+        label.textContent = h.title;
+
+        const status = document.createElement("div");
+        status.className = "header-status";
+        if (st.text && st.text.trim().length > 0) {
+          status.textContent = "Done";
+          status.classList.add("done");
+        } else {
+          status.textContent = "Open";
+        }
+
+        row.appendChild(cb);
+        row.appendChild(label);
+        row.appendChild(status);
+
+        row.addEventListener("click", () => scrollToAccordion(h.id));
+
+        list.appendChild(row);
+      });
+    }
+
+    function renderAccordion() {
+      const acc = document.getElementById("accordion");
+      acc.innerHTML = "";
+
+      planHeaders.forEach((h, index) => {
+        const st = headerState[h.id] || { text: "", include: false };
+
+        const item = document.createElement("div");
+        item.className = "acc-item";
+        item.id = "accItem_" + h.id;
+
+        const header = document.createElement("div");
+        header.className = "acc-header";
+        header.addEventListener("click", () => toggleAccordionBody(h.id));
+
+        const title = document.createElement("div");
+        title.className = "acc-title";
+        title.textContent = h.title;
+
+        const controls = document.createElement("div");
+        controls.className = "acc-controls";
+
+        const help = document.createElement("button");
+        help.type = "button";
+        help.className = "acc-help";
+        help.textContent = "?";
+        help.title = "Show guidance for this clause";
+        help.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showGuidance(h.id);
+        });
+
+        const toggle = document.createElement("div");
+        toggle.className = "acc-toggle";
+        toggle.id = "accToggle_" + h.id;
+        toggle.textContent = index === 0 ? "−" : "+";
+
+        controls.appendChild(help);
+        controls.appendChild(toggle);
+
+        header.appendChild(title);
+        header.appendChild(controls);
+
+        const body = document.createElement("div");
+        body.className = "acc-body";
+        body.id = "accBody_" + h.id;
+        if (index === 0) {
+          body.classList.add("open");
+        }
+
+        const guidanceBlock = document.createElement("div");
+        guidanceBlock.className = "guidance-block";
+        guidanceBlock.innerHTML = h.guidance;
+
+        const label = document.createElement("div");
+        label.className = "user-input-label";
+        label.textContent = "Your AIS text for this clause";
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "user-input";
+        textarea.value = st.text || "";
+        textarea.addEventListener("input", () => setText(h.id, textarea.value));
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = "Summarise how this applies to your organisation. Keep it practical and decision-focused.";
+
+        body.appendChild(guidanceBlock);
+        body.appendChild(label);
+        body.appendChild(textarea);
+        body.appendChild(hint);
+
+        item.appendChild(header);
+        item.appendChild(body);
+
+        acc.appendChild(item);
+      });
+    }
+
+    function renderDashboard() {
+      const dashStat = document.getElementById("dashStatMain");
+      const dashList = document.getElementById("dashList");
+      const dashSavedTitle = document.getElementById("dashSavedTitle");
+      const dashSavedList = document.getElementById("dashSavedList");
+
+      dashList.innerHTML = "";
+      dashSavedList.innerHTML = "";
+
+      let completed = 0;
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        if (st.text && st.text.trim().length > 0) completed++;
+      });
+
+      const total = planHeaders.length;
+      dashStat.textContent =
+        "You have completed " + completed + " of " + total + " clauses.";
+
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        const li = document.createElement("li");
+        const status = (st.text && st.text.trim().length > 0) ? "Done" : "Open";
+        const inc = st.include ? " (selected)" : "";
+        li.textContent = h.title + ": " + status + inc;
+        if (st.include) li.classList.add("selected");
+        dashList.appendChild(li);
+      });
+
+      const plans = getSavedPlans();
+      const names = Object.keys(plans);
+      if (names.length > 0) {
+        dashSavedTitle.style.display = "block";
+        names.sort((a, b) => a.localeCompare(b));
+        names.forEach(name => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          dashSavedList.appendChild(li);
+        });
+      } else {
+        dashSavedTitle.style.display = "none";
+      }
+    }
+
+    function updateOverallProgress() {
+      let completed = 0;
+      planHeaders.forEach(h => {
+        const st = headerState[h.id] || { text: "", include: false };
+        if (st.text && st.text.trim().length > 0) completed++;
+      });
+
+      const total = planHeaders.length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      document.getElementById("overallBarFill").style.width = percent + "%";
+      document.getElementById("overallPercentLabel").textContent = percent + "%";
+      document.getElementById("overallSubtitle").textContent =
+        completed + " of " + total + " clauses have user content.";
+
+      document.querySelectorAll(".header-row").forEach(row => {
+        const id = row.dataset.id;
+        const st = headerState[id] || { text: "", include: false };
+        const statusEl = row.querySelector(".header-status");
+        statusEl.classList.remove("done");
+        if (st.text && st.text.trim().length > 0) {
+          statusEl.textContent = "Done";
+          statusEl.classList.add("done");
+        } else {
+          statusEl.textContent = "Open";
+        }
+        row.classList.toggle("export-selected", !!st.include);
+      });
+    }
+
+    /***********************
+     * STATE HELPERS
+     ***********************/
+    function setText(id, text) {
+      headerState[id] = headerState[id] || { text: "", include: false };
+      headerState[id].text = text;
+      updateOverallProgress();
+      renderDashboard();
+      saveLast(false);
+    }
+
+    function setInclude(id, include) {
+      headerState[id] = headerState[id] || { text: "", include: false };
+      headerState[id].include = include;
+      renderDashboard();
+      updateOverallProgress();
+      saveLast(false);
+    }
+
+    function handlePlanNameChange(name) {
+      planName = name;
+      saveLast(false);
+    }
+
+    function goToAssetAcademy() {
+      window.location.href = "https://asset-academy.com";
+    }
+
+    function openAISGuide() {
+      // Adjust path/filename if your PDF is named differently or hosted elsewhere
+      window.open("Asset_Information_Strategy_Development_Guide.pdf", "_blank");
+    }
+
+    /***********************
+     * ACCORDION
+     ***********************/
+    function toggleAccordionBody(id) {
+      const body = document.getElementById("accBody_" + id);
+      const toggle = document.getElementById("accToggle_" + id);
+      if (!body || !toggle) return;
+      const open = body.classList.contains("open");
+      body.classList.toggle("open", !open);
+      toggle.textContent = open ? "+" : "−";
+    }
+
+    function scrollToAccordion(id) {
+      const item = document.getElementById("accItem_" + id);
+      if (!item) return;
+      item.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      document.querySelectorAll(".header-row").forEach(row => {
+        row.classList.toggle("active", row.dataset.id === id);
+      });
+    }
+
+    /***********************
+     * GUIDANCE MODAL
+     ***********************/
+    function showGuidance(id) {
+      const modal = document.getElementById("guidanceModal");
+      const titleEl = document.getElementById("guidanceModalTitle");
+      const bodyEl = document.getElementById("guidanceModalBody");
+
+      const header = planHeaders.find(h => h.id === id);
+      if (!header) return;
+
+      titleEl.textContent = header.title + " – guidance";
+      bodyEl.innerHTML = header.guidance;
+      modal.classList.add("open");
+    }
+
+    function closeGuidance() {
+      const modal = document.getElementById("guidanceModal");
+      modal.classList.remove("open");
+    }
+
+    /***********************
+     * SAVE / LOAD – LAST SESSION
+     ***********************/
+    function saveLast(showAlert = true) {
+      const payload = {
+        headerState: headerState,
+        planName: planName,
+        timestamp: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (showAlert) {
+          alert("Last AIS session saved in this browser.");
+        }
+      } catch (e) {
+        console.error("Could not save last AIS session:", e);
+      }
+    }
+
+    function getSavedPlans() {
+      try {
+        const raw = localStorage.getItem(PLANS_KEY);
+        if (!raw) return {};
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) {
+        console.error("Could not read saved AIS plans:", e);
+        return {};
+      }
+    }
+
+    function setSavedPlans(obj) {
+      try {
+        localStorage.setItem(PLANS_KEY, JSON.stringify(obj));
+      } catch (e) {
+        console.error("Could not write saved AIS plans:", e);
+      }
+    }
+
+    function refreshSavedPlansList() {
+      const select = document.getElementById("savedPlansSelect");
+      const plans = getSavedPlans();
+      const names = Object.keys(plans).sort((a, b) => a.localeCompare(b));
+
+      select.innerHTML = "";
+      const optDefault = document.createElement("option");
+      optDefault.value = "";
+      optDefault.textContent = "(none yet)";
+      select.appendChild(optDefault);
+
+      names.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+    }
+
+    /***********************
+     * SAVE / LOAD – NAMED PLANS
+     ***********************/
+    function savePlan() {
+      const name = prompt("Save AIS as (enter a plan name):", planName || "");
+      if (!name) return;
+
+      const payload = {
+        headerState: headerState,
+        planName: name,
+        timestamp: new Date().toISOString()
+      };
+
+      const plans = getSavedPlans();
+      plans[name] = payload;
+      setSavedPlans(plans);
+      planName = name;
+      saveLast(false);
+      refreshSavedPlansList();
+      alert("AIS \"" + name + "\" saved in this browser.");
+    }
+
+    function loadPlan() {
+      const select = document.getElementById("savedPlansSelect");
+      const name = select.value || prompt("Load which AIS? (type the exact name):", "");
+      if (!name) return;
+
+      const plans = getSavedPlans();
+      const payload = plans[name];
+      if (!payload || !payload.headerState) {
+        alert("No saved AIS found with that name in this browser.");
+        return;
+      }
+
+      headerState = payload.headerState || headerState;
+      planName = payload.planName || name;
+
+      renderAll();
+      refreshSavedPlansList();
+      saveLast(false);
+
+      alert("AIS \"" + name + "\" loaded from this browser.");
+    }
+
+    function newPlan() {
+      if (!confirm("Start a new AIS and clear all text?")) return;
+      headerState = {};
+      planHeaders.forEach(h => {
+        headerState[h.id] = { text: "", include: false };
+      });
+      if (headerState["ai0"]) headerState["ai0"].include = true;
+      planName = "";
+      renderAll();
+      saveLast(false);
+    }
+
+    /***********************
+     * PRINT SELECTED
+     ***********************/
+    function printSelected() {
+      const selected = planHeaders.filter(
+        h => headerState[h.id] && headerState[h.id].include
+      );
+
+      if (selected.length === 0) {
+        alert("No clauses ticked for export/print.");
+        return;
+      }
+
+      const title = planName || "Asset Information Strategy – Export";
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Popup blocked – please allow popups to print.");
+        return;
+      }
+
+      const doc = win.document;
+      doc.title = title;
+
+      const style = doc.createElement("style");
+      style.textContent =
+        "body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:20px;font-size:13px;}" +
+        "h1{font-size:18px;margin-bottom:6px;}" +
+        "h2{font-size:15px;margin-top:16px;margin-bottom:4px;}" +
+        ".section{margin-bottom:10px;}" +
+        ".user-text{white-space:pre-wrap;border:1px solid #cccccc;padding:6px;border-radius:3px;background:#fdfdfd;}";
+      doc.head.appendChild(style);
+
+      doc.body.innerHTML = "";
+
+      const h1 = doc.createElement("h1");
+      h1.textContent = title;
+      doc.body.appendChild(h1);
+
+      selected.forEach(h => {
+        const st = headerState[h.id] || { text: "" };
+
+        const section = doc.createElement("div");
+        section.className = "section";
+
+        const h2 = doc.createElement("h2");
+        h2.textContent = h.title;
+        section.appendChild(h2);
+
+        const textDiv = doc.createElement("div");
+        textDiv.className = "user-text";
+        textDiv.textContent = st.text || "";
+        section.appendChild(textDiv);
+
+        doc.body.appendChild(section);
+      });
+
+      win.focus();
+      if (win.setTimeout) {
+        win.setTimeout(() => win.print(), 100);
+      } else {
+        win.print();
+      }
+    }
+  </script>
+</body>
+</html>

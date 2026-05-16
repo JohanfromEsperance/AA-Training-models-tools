@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AM24Seven Level 1 Asset Management Framework</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --grey:    #f5f5fb;
+      --blue:    #e3f0ff;
+      --red:     #ffe0e7;
+      --yellow:  #fff4cf;
+      --green:   #e4f6df;
+      --aqua:    #e0f7ff;
+      --orange:  #ffe7cf;
+      --purple:  #f1e4ff;
+      --magenta: #ffd9f2;
+
+      --text-main: #303651;
+      --text-sub:  #555b74;
+      --open-tag:  #a0a4c0;
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.06);
+      --radius-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #fdfdff 0, #f4f5fb 40%, #eef0f8 100%);
+      color: var(--text-main);
+    }
+
+    .am24-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .legend {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    /* Generic card / block styling */
+
+    .block-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: var(--radius-xl);
+      padding: 16px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease,
+        translate 0.18s ease;
+    }
+
+    .block-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(40, 45, 80, 0.16);
+    }
+
+    .block-link:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .block-code {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .block-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .block-body {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.35;
+      max-width: 34em;
+    }
+
+    .open-tag {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--open-tag);
+      font-weight: 600;
+    }
+
+    /* Layout */
+
+    .block-1,
+    .block-10 {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .block-1 {
+      background: var(--grey);
+    }
+
+    .block-10 {
+      background: var(--magenta);
+      margin-top: 18px;
+    }
+
+    .middle-row {
+      display: flex;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* 9.0 vertical backbone */
+    .info-backbone {
+      flex: 0 0 260px;
+      background: var(--purple);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+
+    /* Columns for 7–8, 4–5–6, 2–3 */
+    .mid-columns {
+      flex: 1 1 auto;
+      display: flex;
+      gap: 18px;
+    }
+
+    .mid-col {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Colour mapping */
+    .block-2 { background: var(--blue); }
+    .block-3 { background: var(--red); }
+    .block-4 { background: var(--yellow); }
+    .block-5 { background: var(--green); }
+    .block-6 { background: var(--aqua); }
+    .block-7 { background: var(--orange); }
+    .block-8 { background: var(--purple); } /* softer variant of purple/orange pair */
+
+    /* Responsive behaviour */
+    @media (max-width: 960px) {
+      body {
+        padding: 16px;
+      }
+
+      .middle-row {
+        flex-direction: column;
+      }
+
+      .info-backbone {
+        flex: 1 1 auto;
+        min-height: auto;
+      }
+
+      .mid-columns {
+        flex-direction: column;
+      }
+
+      .mid-col {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="am24-wrapper">
+    <header>
+      <h1>AM24Seven Level 1 Asset Management Framework</h1>
+      <div class="legend">
+        Grey → Blue → Red → Yellow → Green → Aqua → Orange → Purple → Magenta
+      </div>
+      <div class="hint">
+        Click any block to open its detailed AM24Seven page.
+      </div>
+    </header>
+
+    <!-- 1.0 PURPOSE & SCOPE (full width) -->
+    <a
+      href="pages/AM24Seven_L1/purpose_scope.html"
+      class="block-link block-1"
+      onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/purpose_scope.html'); }"
+    >
+      <div class="block-code">1.0 Purpose &amp; Scope</div>
+      <div class="block-title">Purpose &amp; Scope</div>
+      <div class="block-body">
+        Defines organisational purpose, value drivers, stakeholders,
+        scope and boundary of the Asset Management System.
+      </div>
+      <span class="open-tag">OPEN 1.0</span>
+    </a>
+
+    <div class="middle-row">
+      <!-- 9.0 INFORMATION BACKBONE – vertical strip  -->
+      <a
+        href="pages/AM24Seven_L1/information_backbone.html"
+        class="block-link info-backbone"
+        onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/information_backbone.html'); }"
+      >
+        <div>
+          <div class="block-code">9.0 Information Backbone</div>
+          <div class="block-title">Information Backbone</div>
+          <div class="block-body">
+            Defines the asset information strategy, standards,
+            systems and analytics that underpin every element of the framework
+            and enable decision-ready insight.
+          </div>
+        </div>
+        <span class="open-tag">OPEN 9.0</span>
+      </a>
+
+      <!-- Main three columns:
+           Column 1: 7.0 & 8.0
+           Column 2: 4.0, 5.0 & 6.0
+           Column 3: 2.0 & 3.0
+      -->
+      <div class="mid-columns">
+        <!-- Column 1: Assurance (7) + Improvement (8) -->
+        <div class="mid-col">
+          <a
+            href="pages/AM24Seven_L1/assurance_performance_compliance.html"
+            class="block-link block-7"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/assurance_performance_compliance.html'); }"
+          >
+            <div class="block-code">7.0 Assurance – Performance &amp; Compliance</div>
+            <div class="block-title">Assurance – Performance &amp; Compliance</div>
+            <div class="block-body">
+              Provides governance, internal control and assurance that AMS processes,
+              risks and obligations are being managed as intended.
+            </div>
+            <span class="open-tag">OPEN 7.0</span>
+          </a>
+
+          <a
+            href="pages/AM24Seven_L1/improvement_learning_optimisation.html"
+            class="block-link block-8"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/improvement_learning_optimisation.html'); }"
+          >
+            <div class="block-code">8.0 Improvement – Learning &amp; Optimisation</div>
+            <div class="block-title">Improvement – Learning &amp; Optimisation</div>
+            <div class="block-body">
+              Drives continual improvement through reviews, audits, lessons learned
+              and structured optimisation across the asset lifecycle.
+            </div>
+            <span class="open-tag">OPEN 8.0</span>
+          </a>
+        </div>
+
+        <!-- Column 2: Strategy (4) + Plans (5) + Execution (6) -->
+        <div class="mid-col">
+          <a
+            href="pages/AM24Seven_L1/asset_management_strategy.html"
+            class="block-link block-4"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/asset_management_strategy.html'); }"
+          >
+            <div class="block-code">4.0 Strategy</div>
+            <div class="block-title">Asset Management Strategy</div>
+            <div class="block-body">
+              Translates purpose and objectives into a clear asset
+              management strategy, principles and risk-based approaches.
+            </div>
+            <span class="open-tag">OPEN 4.0</span>
+          </a>
+
+          <a
+            href="pages/AM24Seven_L1/plans_programmes.html"
+            class="block-link block-5"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/plans_programmes.html'); }"
+          >
+            <div class="block-code">5.0 Plans &amp; Programmes</div>
+            <div class="block-title">Plans &amp; Programmes</div>
+            <div class="block-body">
+              Converts strategy into structured, resourced and prioritised
+              plans across the asset lifecycle and portfolio.
+            </div>
+            <span class="open-tag">OPEN 5.0</span>
+          </a>
+
+          <a
+            href="pages/AM24Seven_L1/execution_control.html"
+            class="block-link block-6"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/execution_control.html'); }"
+          >
+            <div class="block-code">6.0 Execution &amp; Control</div>
+            <div class="block-title">Execution &amp; Control</div>
+            <div class="block-body">
+              Executes projects, works and services safely and efficiently,
+              controlling risk, cost, performance and change.
+            </div>
+            <span class="open-tag">OPEN 6.0</span>
+          </a>
+        </div>
+
+        <!-- Column 3: Leadership (2) + Capability (3) -->
+        <div class="mid-col">
+          <a
+            href="pages/AM24Seven_L1/leadership_direction.html"
+            class="block-link block-2"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/leadership_direction.html'); }"
+          >
+            <div class="block-code">2.0 Leadership &amp; Direction</div>
+            <div class="block-title">Leadership &amp; Direction</div>
+            <div class="block-body">
+              Provides policy, leadership, objectives and alignment of
+              decision-making with organisational value and risk appetite.
+            </div>
+            <span class="open-tag">OPEN 2.0</span>
+          </a>
+
+          <a
+            href="pages/AM24Seven_L1/capability_culture_resources.html"
+            class="block-link block-3"
+            onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/capability_culture_resources.html'); }"
+          >
+            <div class="block-code">3.0 Capability, Culture &amp; Resources</div>
+            <div class="block-title">Capability, Culture &amp; Resources</div>
+            <div class="block-body">
+              Builds the people, processes, tools and culture required
+              to reliably deliver asset management outcomes.
+            </div>
+            <span class="open-tag">OPEN 3.0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10.0 VALUE & OUTCOMES (full width bottom) -->
+    <a
+      href="pages/AM24Seven_L1/value_outcomes_feedback.html"
+      class="block-link block-10"
+      onclick="if (typeof loadContent === 'function') { event.preventDefault(); loadContent('pages/AM24Seven_L1/value_outcomes_feedback.html'); }"
+    >
+      <div class="block-code">10.0 Value, Outcomes &amp; Feedback Loop</div>
+      <div class="block-title">Value, Outcomes &amp; Feedback Loop</div>
+      <div class="block-body">
+        Measures performance, cost, risk and stakeholder outcomes,
+        closing the value loop and feeding back into purpose, strategy
+        and continual improvement.
+      </div>
+      <span class="open-tag">OPEN 10.0</span>
+    </a>
+  </div>
+</body>
+</html>

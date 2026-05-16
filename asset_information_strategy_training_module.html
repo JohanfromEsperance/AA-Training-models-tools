@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asset Information Strategy – Training Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: AIS_TRAINING_MODULE_V1_2025-11-17 (7 sections, 5 questions each, spider & report) -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-amber: #ffe4a3;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – sections list -------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      outline: 1px solid #c7925a;
+    }
+
+    .header-row.status-none { background: #fdf8ee; }
+    .header-row.status-partial { background: var(--category-amber); }
+    .header-row.status-complete { background: var(--category-green); }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* MIDDLE – current section view ---------------------------------- */
+
+    .section-container {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .section-title-main {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    .guidance-block ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+
+    .question-block {
+      margin-bottom: 6px;
+      padding: 5px 6px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffcf4;
+    }
+
+    .question-text {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .options input[type="radio"] {
+      margin: 0;
+    }
+
+    .feedback {
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .feedback.correct {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .feedback.incorrect {
+      color: #b53b3b;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.good {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-list li.partial {
+      color: #b58a2f;
+    }
+
+    .dash-list li.none {
+      color: var(--text-muted);
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    /* REPORT OVERLAY -------------------------------------------------- */
+
+    .report-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 10px;
+      z-index: 9999;
+    }
+
+    .report-panel {
+      max-width: 1120px;
+      width: 100%;
+      max-height: calc(100vh - 40px);
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(60, 40, 20, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-inner {
+      background: var(--bg-panel-inner);
+      margin: 6px;
+      border-radius: 6px;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f2e6d4;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+    }
+
+    .report-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .report-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-close-report {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-close-report:hover {
+      background: #ffd2d2;
+    }
+
+    .report-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .report-col {
+      flex: 1 1 260px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+
+    .strong {
+      font-weight: 600;
+    }
+
+    .report-spider-wrap {
+      text-align: center;
+    }
+
+    .report-spider-wrap canvas {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    table.report-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #e2d6c2;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.report-table th {
+      background: #f2e6d4;
+    }
+
+    .score-cell {
+      width: 180px;
+    }
+
+    .score-bar {
+      height: 12px;
+      border-radius: 6px;
+      background: #ddd;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .score-text {
+      font-size: 11px;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    /* PRINT: only report overlay ------------------------------------- */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .main-layout,
+      .footer {
+        display: none !important;
+      }
+      #reportOverlay {
+        position: static;
+        display: block !important;
+        padding: 0;
+      }
+      .report-panel {
+        max-height: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .report-inner {
+        max-height: none;
+      }
+      .btn-close-report {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="plan-title">
+      <div class="plan-title-main">Asset Information Strategy – Training Module</div>
+      <div class="plan-title-sub">
+        Decision-led asset information, ISO 5500x & GFMAM alignment, governance and roadmap.
+      </div>
+      <input
+        type="text"
+        id="learnerName"
+        class="plan-name-input"
+        placeholder="Learner name / cohort (used on report & spider)"
+      />
+    </div>
+
+    <div class="overall-wrapper">
+      <div class="overall-label-row">
+        <span>Quiz completion</span>
+        <span id="overallPercentLabel">0%</span>
+      </div>
+      <div class="overall-bar">
+        <div class="overall-bar-fill" id="overallBarFill"></div>
+      </div>
+      <div class="overall-subtitle" id="overallSubtitle">
+        0 of 35 questions answered • 0 correct.
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="top-buttons">
+        <button class="btn-top" onclick="resetQuiz()">Reset quiz</button>
+        <button class="btn-top" onclick="openReport()">Report & Spider</button>
+        <button class="btn-top" onclick="printQuiz()">Print / PDF export</button>
+        <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- LEFT -->
+    <div class="panel panel-left">
+      <div class="panel-inner">
+        <div class="panel-title">AIS learning sections</div>
+        <div class="panel-subtitle">
+          Click a section to open its guidance and questions in the centre panel.
+        </div>
+        <div class="header-list" id="headerList"></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="panel panel-middle">
+      <div class="panel-inner">
+        <div class="panel-title">Guidance and quiz – selected AIS section</div>
+        <div class="panel-subtitle">
+          Read the guidance (from the AIS guideline), then answer the questions.
+        </div>
+        <div class="section-container" id="sectionContent"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel panel-right">
+      <div class="panel-inner">
+        <div class="panel-title">Quiz progress by AIS section</div>
+        <div class="dash-stat" id="dashStatMain"></div>
+        <div class="panel-subtitle">
+          Each section has 5 questions. Aim for 80%+ before moving on.
+        </div>
+        <ul class="dash-list" id="dashList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT OVERLAY -->
+<div id="reportOverlay" class="report-overlay">
+  <div class="report-panel">
+    <div class="report-inner">
+      <div class="report-top">
+        <div>
+          <div class="report-title">Asset Information Strategy – Quiz Report & Spider</div>
+          <div class="report-sub">
+            Learner: <span id="learnerNameReport" class="strong"></span> • Generated from AIS training module
+          </div>
+        </div>
+        <button class="btn-close-report" onclick="closeReport()">Close</button>
+      </div>
+
+      <div class="report-row-flex">
+        <div class="report-col">
+          <div class="label">Overall completion</div>
+          <div class="value">
+            <span id="overallPercentReport" class="strong"></span> of questions correct
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Questions answered</div>
+          <div class="value">
+            <span id="answeredReport" class="strong"></span> of
+            <span id="totalQuestionsReport"></span> answered
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Correct answers</div>
+          <div class="value">
+            <span id="correctReport" class="strong"></span> questions correct
+          </div>
+        </div>
+      </div>
+
+      <div class="report-spider-wrap">
+        <div class="label">Spider chart</div>
+        <div class="value" style="margin-bottom:4px;">
+          Each axis is an AIS section; radial distance is number of correct answers (0–5).
+        </div>
+        <canvas id="reportSpiderCanvas" width="520" height="520"></canvas>
+      </div>
+
+      <div>
+        <div class="label">Section summary and colour scale</div>
+        <div class="value" style="margin-bottom:4px;">
+          Bar colour ranges from red (0%) through amber to green (100%).
+        </div>
+        <table class="report-table">
+          <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th>Section</th>
+            <th style="width:110px;">Score (correct)</th>
+            <th class="score-cell">Colour scale (red → green)</th>
+          </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  © 2025 Asset Academy – Asset Information Strategy Training Module. All rights reserved.
+</div>
+
+<script>
+  /*************************************************
+   * QUIZ DATA – 7 sections × 5 questions each
+   *************************************************/
+  const sections = [
+    {
+      id: "s1",
+      title: "1. AIS Purpose, Scope & Decision-Led Foundations",
+      guidance:
+        "<p>The Asset Information Strategy (AIS) defines how the organisation will treat asset information as a strategic resource. " +
+        "It identifies what information is needed for high-value asset decisions, how that information is governed, structured, " +
+        "maintained and used, and how it aligns with ISO 55000/55001/55002, GFMAM and ISO 19650 digital engineering guidance.</p>" +
+        "<ul>" +
+          "<li>Purpose: support lifecycle asset-management decisions with trusted, decision-ready information.</li>" +
+          "<li>Scope: covers the full asset-information lifecycle from planning and design through operation, renewal and disposal.</li>" +
+          "<li>Decision-led philosophy: collect and govern the right information, not all possible data.</li>" +
+          "<li>Priority decision domains: Levels of Service, Asset Health & Performance, Asset Criticality, Asset Risk, and Optimal Intervention Planning.</li>" +
+          "<li>Alignment with international frameworks: information must enable value realisation, not become an administrative burden.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s1q1",
+          text: "What is the primary purpose of an Asset Information Strategy (AIS)?",
+          options: [
+            "To provide a list of IT hardware and software in the organisation",
+            "To define how asset information supports lifecycle decisions, governance and value realisation",
+            "To replace the Asset Management Policy and SAMP",
+            "To record staff training attendance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q2",
+          text: "A decision-led AIS means that:",
+          options: [
+            "The organisation collects as much data as possible, regardless of use",
+            "Information requirements are defined by the decisions that create value for the business",
+            "Only financial decisions are considered",
+            "Decisions are made based purely on engineering intuition"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q3",
+          text: "Which of the following is NOT one of the AIS priority decision domains?",
+          options: [
+            "Asset Health & Performance",
+            "Levels of Service (LoS)",
+            "Asset Criticality",
+            "Corporate branding and marketing campaigns"
+          ],
+          correctIndex: 3
+        },
+        {
+          id: "s1q4",
+          text: "How does the AIS align with ISO 55001?",
+          options: [
+            "It contradicts the requirement for information management",
+            "It supports clauses on information requirements, value from assets and evidence-based decision-making",
+            "It replaces the need for an asset management system",
+            "It applies only to financial reporting"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q5",
+          text: "Why is it important that the AIS cover the full asset-information lifecycle?",
+          options: [
+            "So information can be managed only during asset disposal",
+            "To ensure information is created, maintained and retired systematically from projects through operations to end-of-life",
+            "To avoid any integration between projects and operations",
+            "To focus solely on inspection data"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s2",
+      title: "2. Decision Categories & Information Requirements",
+      guidance:
+        "<p>The AIS identifies high-value decision categories and defines the information requirements (IRs) for each. " +
+        "Key categories include Levels of Service, Asset Health & Performance, Asset Criticality, Asset Risk and Optimal Intervention Planning.</p>" +
+        "<ul>" +
+          "<li>Each decision category has clearly defined information needs (e.g. condition, performance, criticality, risk, RuL).</li>" +
+          "<li>Information quality attributes (completeness, accuracy, timeliness, consistency) are specified.</li>" +
+          "<li>Information requirements are mapped to data models, systems and standards.</li>" +
+          "<li>MVP requirements include a list of priority decisions, mapped IRs and basic decision-support tools.</li>" +
+          "<li>This ensures information is decision-ready, rather than a collection of disconnected data points.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s2q1",
+          text: "In the AIS, decision categories are used to:",
+          options: [
+            "Group staff into departments",
+            "Define what asset information is needed to make specific, high-value decisions",
+            "List all physical assets in the register",
+            "Replace the corporate risk framework"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q2",
+          text: "Which decision category focuses on timing and type of maintenance, renewal and disposal?",
+          options: [
+            "Asset Criticality",
+            "Optimal Intervention Planning",
+            "Levels of Service",
+            "Corporate HR planning"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q3",
+          text: "Information Requirements (IRs) for decisions should include:",
+          options: [
+            "Only financial cost codes",
+            "Minimal information so that decisions are made on gut feel",
+            "Data elements, quality thresholds and how data will be captured and maintained",
+            "A list of preferred suppliers"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s2q4",
+          text: "Why is the decision-led approach emphasised in international guidance (ISO, GFMAM, Digital Engineering)?",
+          options: [
+            "To encourage collection of all possible data for future use",
+            "To ensure information enables value-based decision-making and avoids low-value data collection",
+            "To focus asset information only on accounting requirements",
+            "To minimise the need for governance and standards"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q5",
+          text: "A minimum viable AIS for decision-led information should include:",
+          options: [
+            "A catalogue of all historic documents",
+            "Priority decisions, mapped IRs, basic data models and simple dashboards/analytics",
+            "Only a list of standards with no implementation actions",
+            "A one-off condition survey with no follow-up"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s3",
+      title: "3. Current State Assessment & Information Gaps",
+      guidance:
+        "<p>The AIS is grounded in a structured current-state assessment of information capability. " +
+        "This covers governance, standards, data quality, systems, processes, people and integration across the asset lifecycle.</p>" +
+        "<ul>" +
+          "<li>Purpose: identify information deficiencies that compromise decision-making and quantify value leakage.</li>" +
+          "<li>Assessment domains: governance & roles, standards & data models, data quality & lifecycle control, systems & integration, analytics, people & culture, lifecycle processes.</li>" +
+          "<li>Common gaps: weak LoS definitions, incomplete condition data, immature criticality and risk models, fragmented systems, unclear data ownership.</li>" +
+          "<li>Outputs: baseline maturity, gaps vs ISO/GFMAM, and focus areas for roadmap initiatives.</li>" +
+          "<li>MVP: structured maturity assessment, data-quality review and architecture/integration scan for priority asset classes.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s3q1",
+          text: "Why is a current-state assessment essential for an AIS?",
+          options: [
+            "To justify buying new systems without evidence",
+            "To understand existing information capability, gaps and risks before designing improvements",
+            "To avoid engaging stakeholders",
+            "To delay implementation of governance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q2",
+          text: "Which of the following is a common information-related issue in asset-intensive organisations?",
+          options: [
+            "Overly mature LoS frameworks",
+            "Complete and perfectly integrated condition data",
+            "Fragmented systems, incomplete condition data and unclear information ownership",
+            "Too much predictive analytics capability"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s3q3",
+          text: "A robust current-state assessment typically covers:",
+          options: [
+            "Only the finance system",
+            "Governance, standards, data quality, systems, analytics, people and lifecycle processes",
+            "Only maintenance execution practices",
+            "Only external audit findings"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q4",
+          text: "How does the current-state assessment link to the AIS roadmap?",
+          options: [
+            "It is unrelated to roadmap planning",
+            "It provides evidence on where capability uplift is required and which initiatives will deliver most value",
+            "It is used only for regulatory reporting",
+            "It replaces the need for project business cases"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q5",
+          text: "A minimum viable current-state assessment for AIS should include:",
+          options: [
+            "A generic policy statement with no data",
+            "Structured maturity assessment, data-quality audit and architecture/integration review for priority assets",
+            "Only interviews with executives",
+            "A sample of old paper drawings"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s4",
+      title: "4. Future State Model & Capability Pillars",
+      guidance:
+        "<p>The future state model describes what “good” looks like for asset information. " +
+        "Information is treated as an asset, governed and integrated through a Single Point of Truth (SPOT), with digital handover, " +
+        "automation, analytics and predictive capabilities.</p>" +
+        "<ul>" +
+          "<li>Key characteristics: information as an asset, SPOT, end-to-end lifecycle integration, automation where practical, predictive analytics, mature governance.</li>" +
+          "<li>Six capability pillars: Governance & Information Leadership; Data & Information Standards; Data Quality & Lifecycle Controls; Architecture, Systems & Integration; Analytics & Decision Support; People, Competency & Culture.</li>" +
+          "<li>Future state drives investment and roadmap design.</li>" +
+          "<li>Aligned to ISO 55001 (planning, information requirements) and GFMAM Subject Group 5 (Information).</li>" +
+          "<li>MVP future-state design includes a clear vision, target maturity, information requirements, data model and governance/basics of architecture.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s4q1",
+          text: "Which statement best describes information treated as an asset?",
+          options: [
+            "Information is stored wherever convenient, with no ownership",
+            "Information has defined ownership, lifecycle controls, quality management and is recognised as a strategic resource",
+            "Information is viewed as a by-product with no value",
+            "Information is managed only by IT and not by business owners"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q2",
+          text: "What is a Single Point of Truth (SPOT) in the AIS context?",
+          options: [
+            "One server that stores every file in the organisation",
+            "An authoritative, integrated source of asset master data and key attributes that other systems draw from",
+            "A single spreadsheet maintained by one engineer",
+            "A list of unstructured email attachments"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q3",
+          text: "Which of the following is NOT one of the six AIS capability pillars?",
+          options: [
+            "Governance & Information Leadership",
+            "Analytics & Decision Support",
+            "People, Competency & Culture",
+            "Marketing & Social Media Management"
+          ],
+          correctIndex: 3
+        },
+        {
+          id: "s4q4",
+          text: "Automation and predictive analytics in the AIS future state are used to:",
+          options: [
+            "Replace all human judgement with algorithms",
+            "Reduce manual data entry, improve data quality and support proactive, evidence-based decisions",
+            "Avoid using any standards",
+            "Eliminate the need for an asset management system"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q5",
+          text: "A minimum future-state design for the AIS should include:",
+          options: [
+            "Only a vision statement with no supporting detail",
+            "A defined vision, target maturity, information requirements, data model, governance and high-level architecture",
+            "A list of historic projects with no link to decisions",
+            "Only a digital twin prototype"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s5",
+      title: "5. Capability Step Changes & Strategic Responses",
+      guidance:
+        "<p>The AIS identifies capability step changes and strategic responses needed to move from current to future state. " +
+        "These cover Asset Information Requirements (AIRs), data models, standards, processes, data capture, data quality, LoS, health, failure data, " +
+        "architecture, criticality, risk and workforce capability.</p>" +
+        "<ul>" +
+          "<li>Capability areas include AIRs, data models, standards, information processes, data capture practices, data quality management, LoS, health & performance, failure information, architecture/MDM, risk & criticality integration and capability uplift.</li>" +
+          "<li>Strategic responses are organised around decision areas and cross-cutting foundations.</li>" +
+          "<li>Each response defines step changes, initiatives and MVP outcomes.</li>" +
+          "<li>Focus is on practical uplift directly tied to decision needs.</li>" +
+          "<li>These responses feed directly into the AIS roadmap and investment plan.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s5q1",
+          text: "Asset Information Requirements (AIRs) primarily exist to:",
+          options: [
+            "Document all possible data fields in the EAM",
+            "Specify exactly what information is needed to support key decisions, with quality thresholds and lifecycle expectations",
+            "Replace project scopes of work",
+            "Define staff performance targets"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q2",
+          text: "Which of the following is an example of a capability step change?",
+          options: [
+            "Reducing the number of condition inspections without reason",
+            "Standardising condition scales and failure coding, and improving data capture processes",
+            "Removing all data standards to give staff more freedom",
+            "Focusing only on financial statements"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q3",
+          text: "Strategic responses in the AIS are grouped around:",
+          options: [
+            "Office layout and staff parking",
+            "Decision areas (LoS, Health, Criticality, Risk, Interventions) and cross-cutting foundations",
+            "Marketing campaigns",
+            "Short-term cost-cutting only"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q4",
+          text: "Which capability area focuses on ensuring data accuracy, completeness and timeliness?",
+          options: [
+            "Data Quality Management",
+            "Office Administration",
+            "Industrial Relations",
+            "Corporate Catering"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s5q5",
+          text: "Why must capability step changes be explicitly defined?",
+          options: [
+            "So projects can proceed without measurable outcomes",
+            "To provide a clear description of what must change in governance, data, systems and people to deliver decision-ready information",
+            "To increase documentation only",
+            "To satisfy IT procurement checklists"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s6",
+      title: "6. Governance, Roles, Stewardship & People",
+      guidance:
+        "<p>Governance and people are the backbone of the AIS. " +
+        "An Asset Information Governance Committee, Data Owners, Data Stewards, System Custodians and Process Owners are defined, " +
+        "with clear roles and accountability. A Data Quality Framework (DQF) and standards are implemented and enforced.</p>" +
+        "<ul>" +
+          "<li>Governance framework: Asset Information Governance Committee, policies, standards, DQF, assurance and audits.</li>" +
+          "<li>Roles: Data Owners (accountability), Data Stewards (quality and lifecycle), System Custodians (configuration and security), Process Owners (workflow alignment).</li>" +
+          "<li>People & culture: data literacy, digital competency, AM systems competency, DE/BIM capability, reliability and risk literacy.</li>" +
+          "<li>Change and communication: training pathways, leadership engagement, cultural uplift and continual reinforcement.</li>" +
+          "<li>MVP: functioning governance forums, defined roles, approved policy & standards and initial DQF with KPIs.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s6q1",
+          text: "What is the primary purpose of the Asset Information Governance Committee?",
+          options: [
+            "Manage staff rosters",
+            "Provide strategic oversight, approve standards and monitor asset information performance and roadmap delivery",
+            "Operate field equipment",
+            "Negotiate supplier discounts"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q2",
+          text: "Data Stewards are mainly responsible for:",
+          options: [
+            "High-level budgeting decisions",
+            "Operational control of data quality, lifecycle and compliance with standards",
+            "Running board meetings",
+            "Designing organisational logos"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q3",
+          text: "A Data Quality Framework (DQF) typically defines:",
+          options: [
+            "Office dress codes",
+            "Data quality dimensions, KPIs, audit processes and remediation workflows",
+            "Marketing slogans",
+            "Only storage locations for files"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q4",
+          text: "Why is workforce capability so critical to AIS success?",
+          options: [
+            "Technology alone ensures information quality",
+            "People create, maintain, interpret and use asset information; their literacy and behaviour determine whether information is decision-ready",
+            "Only executives interact with information",
+            "It is not critical; AIS is purely a technical exercise"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q5",
+          text: "An MVP governance model for AIS should include:",
+          options: [
+            "No defined roles but many meetings",
+            "A functioning governance committee, asset information policy, defined roles and basic data quality metrics",
+            "Only an IT change-advisory board",
+            "Informal understandings with no documentation"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s7",
+      title: "7. Roadmap, Horizons, Long-Term Enablers & Value",
+      guidance:
+        "<p>The AIS roadmap translates strategy into a sequenced, funded program of work, typically using a three-horizon model " +
+        "(Foundations, Integration & Improvement, Optimised & Predictive). Long-term enablers sustain maturity, including predictive analytics, " +
+        "network optimisation, digital twins, lifecycle digital integration, adaptive governance, workforce uplift and continuous value realisation.</p>" +
+        "<ul>" +
+          "<li>Roadmap principles: decision-led prioritisation, value-based sequencing, foundations before advanced, cross-functional integration, realistic resourcing and leadership sponsorship.</li>" +
+          "<li>Horizon 1 (0–18 months): governance, AIRs, standards, data quality foundations and initial integrations.</li>" +
+          "<li>Horizon 2 (18–36 months): SPOT, lifecycle integration, expanded datasets, richer analytics and embedded models.</li>" +
+          "<li>Horizon 3 (36+ months): predictive analytics, digital twins, system-level optimisation and automation.</li>" +
+          "<li>Long-term enablers: predictive analytics, digital twins, full lifecycle integration, adaptive governance, workforce capability and benefits tracking.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s7q1",
+          text: "Why is a roadmap essential for AIS implementation?",
+          options: [
+            "To document organisational history",
+            "To sequence capability uplift activities, align investments and turn strategy into deliverable initiatives",
+            "To avoid any prioritisation",
+            "To provide a marketing brochure only"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q2",
+          text: "Which horizon focuses on foundations such as governance, AIRs, standards and initial data-quality uplift?",
+          options: [
+            "Horizon 1 (Foundations)",
+            "Horizon 2 (Integration & Improvement)",
+            "Horizon 3 (Optimised & Predictive)",
+            "There are no horizons in AIS"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s7q3",
+          text: "Long-term AIS enablers such as predictive analytics and digital twins mainly aim to:",
+          options: [
+            "Increase manual data entry",
+            "Support proactive, optimised decisions at system and network level over the long term",
+            "Replace all governance processes",
+            "Focus solely on reporting historic performance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q4",
+          text: "Benefits tracking in the AIS context is used to:",
+          options: [
+            "Estimate catering costs",
+            "Demonstrate value from AIS initiatives, support reinvestment and prevent regression to poor practices",
+            "Replace all financial reporting",
+            "Avoid external audits"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q5",
+          text: "An effective AIS roadmap should be prioritised using:",
+          options: [
+            "Only stakeholder popularity",
+            "Decision criticality, value contribution, readiness, resource availability and risk of not doing the initiative",
+            "Alphabetical order of initiatives",
+            "Vendor preferences only"
+          ],
+          correctIndex: 1
+        }
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const answers = {};
+  let currentSectionId = sections[0].id;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  });
+
+  function renderAll() {
+    renderSectionList();
+    renderSectionContent();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* LEFT: SECTION LIST *************/
+  function renderSectionList() {
+    const list = document.getElementById("headerList");
+    list.innerHTML = "";
+    sections.forEach(sec => {
+      const { answered, correct } = getSectionStats(sec.id);
+
+      const row = document.createElement("div");
+      row.className = "header-row status-none";
+      row.dataset.id = sec.id;
+
+      if (answered === 0) {
+        row.classList.add("status-none");
+      } else if (answered === sec.questions.length && correct === answered) {
+        row.classList.add("status-complete");
+      } else {
+        row.classList.add("status-partial");
+      }
+
+      if (sec.id === currentSectionId) {
+        row.classList.add("active");
+      }
+
+      const label = document.createElement("div");
+      label.className = "header-label";
+      label.textContent = sec.title;
+
+      const status = document.createElement("div");
+      status.className = "header-status";
+      status.textContent = correct + "/" + sec.questions.length;
+
+      row.appendChild(label);
+      row.appendChild(status);
+
+      row.addEventListener("click", () => {
+        currentSectionId = sec.id;
+        renderSectionList();
+        renderSectionContent();
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  /************* MIDDLE: CURRENT SECTION VIEW *************/
+  function renderSectionContent() {
+    const container = document.getElementById("sectionContent");
+    container.innerHTML = "";
+
+    const sec = sections.find(s => s.id === currentSectionId);
+    if (!sec) {
+      container.textContent = "No section selected.";
+      return;
+    }
+
+    const title = document.createElement("div");
+    title.className = "section-title-main";
+    title.textContent = sec.title;
+    container.appendChild(title);
+
+    const meta = document.createElement("div");
+    meta.className = "section-meta";
+    const stats = getSectionStats(sec.id);
+    meta.textContent =
+      stats.correct + "/" + sec.questions.length +
+      " correct (" + stats.answered + " answered).";
+    container.appendChild(meta);
+
+    const guidance = document.createElement("div");
+    guidance.className = "guidance-block";
+    guidance.innerHTML = sec.guidance;
+    container.appendChild(guidance);
+
+    sec.questions.forEach(q => {
+      const qBlock = document.createElement("div");
+      qBlock.className = "question-block";
+      qBlock.id = "qBlock_" + q.id;
+
+      const qText = document.createElement("div");
+      qText.className = "question-text";
+      qText.textContent = q.text;
+      qBlock.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      q.options.forEach((opt, idx) => {
+        const label = document.createElement("label");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = sec.id + "_" + q.id;
+        radio.value = idx;
+
+        const selected = answers[sec.id][q.id];
+        if (typeof selected === "number" && selected === idx) {
+          radio.checked = true;
+        }
+
+        radio.addEventListener("change", () => {
+          handleAnswer(sec.id, q.id, idx);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsDiv.appendChild(label);
+      });
+
+      qBlock.appendChild(optionsDiv);
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + q.id;
+      const current = answers[sec.id][q.id];
+      if (typeof current === "number") {
+        if (current === q.correctIndex) {
+          fb.classList.add("correct");
+          fb.textContent = "Correct.";
+        } else {
+          fb.classList.add("incorrect");
+          fb.textContent =
+            "Incorrect – correct answer: " + q.options[q.correctIndex];
+        }
+      }
+      qBlock.appendChild(fb);
+
+      container.appendChild(qBlock);
+    });
+
+    container.scrollTop = 0;
+  }
+
+  function handleAnswer(sectionId, questionId, selectedIndex) {
+    answers[sectionId][questionId] = selectedIndex;
+
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return;
+    const q = sec.questions.find(qq => qq.id === questionId);
+    if (!q) return;
+
+    const fb = document.getElementById("fb_" + questionId);
+    if (fb) {
+      fb.classList.remove("correct", "incorrect");
+      if (selectedIndex === q.correctIndex) {
+        fb.classList.add("correct");
+        fb.textContent = "Correct.";
+      } else {
+        fb.classList.add("incorrect");
+        fb.textContent =
+          "Incorrect – correct answer: " + q.options[q.correctIndex];
+      }
+    }
+
+    renderSectionList();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* RIGHT: DASHBOARD *************/
+  function getSectionStats(sectionId) {
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return { answered: 0, correct: 0 };
+    let answered = 0;
+    let correct = 0;
+    sec.questions.forEach(q => {
+      const sel = answers[sectionId][q.id];
+      if (typeof sel === "number") {
+        answered++;
+        if (sel === q.correctIndex) correct++;
+      }
+    });
+    return { answered, correct };
+  }
+
+  function renderDashboard() {
+    const dashMain = document.getElementById("dashStatMain");
+    const dashList = document.getElementById("dashList");
+    dashList.innerHTML = "";
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+
+      const li = document.createElement("li");
+      let cls = "none";
+      if (stats.answered === 0) cls = "none";
+      else if (stats.answered === sec.questions.length && stats.correct === stats.answered) cls = "good";
+      else cls = "partial";
+      li.className = cls;
+
+      li.textContent =
+        sec.title + " – " +
+        stats.correct + "/" + sec.questions.length +
+        " correct (" + stats.answered + " answered)";
+      dashList.appendChild(li);
+    });
+
+    dashMain.textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS + " questions answered • " +
+      totalCorrect + " correct.";
+  }
+
+  function updateOverallProgress() {
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+    });
+
+    const percent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("overallBarFill").style.width = percent + "%";
+    document.getElementById("overallPercentLabel").textContent = percent + "%";
+    document.getElementById("overallSubtitle").textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS +
+      " questions answered • " + totalCorrect + " correct.";
+  }
+
+  /************* RESET / PRINT / NAV *************/
+  function resetQuiz() {
+    if (!confirm("Reset all answers for this quiz?")) return;
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  }
+
+  // Print only the report overlay (spider + summary)
+  function printQuiz() {
+    const overlay = document.getElementById("reportOverlay");
+    const wasOpen = overlay.style.display && overlay.style.display !== "none";
+
+    if (!wasOpen) {
+      openReport();
+    }
+
+    setTimeout(() => {
+      window.print();
+      if (!wasOpen) {
+        closeReport();
+      }
+    }, 100);
+  }
+
+  function goToAssetAcademy() {
+    window.location.href = "https://asset-academy.com";
+  }
+
+  /************* REPORT OVERLAY + SPIDER *************/
+  function openReport() {
+    const learnerName = (document.getElementById("learnerName").value || "").trim() || "Not specified";
+
+    const sectionResults = sections.map(sec => {
+      const st = getSectionStats(sec.id);
+      const total = sec.questions.length;
+      const percent = total === 0 ? 0 : Math.round((st.correct / total) * 100);
+      return {
+        id: sec.id,
+        title: sec.title,
+        answered: st.answered,
+        correct: st.correct,
+        total,
+        percent
+      };
+    });
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sectionResults.forEach(r => {
+      totalAnswered += r.answered;
+      totalCorrect += r.correct;
+    });
+    const overallPercent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("learnerNameReport").textContent = learnerName;
+    document.getElementById("overallPercentReport").textContent = overallPercent + "%";
+    document.getElementById("answeredReport").textContent = totalAnswered.toString();
+    document.getElementById("correctReport").textContent = totalCorrect.toString();
+    document.getElementById("totalQuestionsReport").textContent = TOTAL_QUESTIONS.toString();
+
+    const body = document.getElementById("summaryTableBody");
+    body.innerHTML = "";
+    sectionResults.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+
+      const tdIndex = document.createElement("td");
+      tdIndex.textContent = (idx + 1).toString();
+      tr.appendChild(tdIndex);
+
+      const tdTitle = document.createElement("td");
+      tdTitle.textContent = row.title;
+      tr.appendChild(tdTitle);
+
+      const tdScore = document.createElement("td");
+      tdScore.textContent = row.correct + "/" + row.total + " correct";
+      tr.appendChild(tdScore);
+
+      const tdBar = document.createElement("td");
+      tdBar.className = "score-cell";
+      const bar = document.createElement("div");
+      bar.className = "score-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "score-fill";
+      fill.style.width = row.percent + "%";
+      fill.style.background = hslForPercent(row.percent);
+
+      bar.appendChild(fill);
+      tdBar.appendChild(bar);
+
+      const txt = document.createElement("span");
+      txt.className = "score-text";
+      txt.textContent = row.percent + "%";
+      tdBar.appendChild(txt);
+
+      tr.appendChild(tdBar);
+
+      body.appendChild(tr);
+    });
+
+    drawSpiderOverlay(sectionResults);
+
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "flex";
+  }
+
+  function closeReport() {
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "none";
+  }
+
+  function hslForPercent(pct) {
+    const h = (pct / 100) * 120; // 0 = red, 120 = green
+    return "hsl(" + h + ",80%,50%)";
+  }
+
+  function drawSpiderOverlay(sectionData) {
+    const canvas = document.getElementById("reportSpiderCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = Math.min(w, h) * 0.40;
+    const n = sectionData.length;
+    if (n === 0) return;
+
+    const maxScore = 5;
+
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Grid circles (1–5) with labels
+    ctx.strokeStyle = "#e0d2bf";
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= maxScore; k++) {
+      const f = k / maxScore;
+      const r = radius * f;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const lx = cx;
+      const ly = cy - r;
+      ctx.fillStyle = "#8a7a67";
+      ctx.fillText(k.toString(), lx, ly - 6);
+    }
+
+    // Axes + labels
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "#d2c1aa";
+      ctx.stroke();
+
+      const labelDist = radius + 18;
+      const lx = cx + labelDist * Math.cos(angle);
+      const ly = cy + labelDist * Math.sin(angle);
+
+      const shortTitle = (i + 1) + ". " + sectionData[i].title.replace(/^\d+\.\s*/, "");
+      const maxLen = 34;
+      const labelText = shortTitle.length > maxLen
+        ? shortTitle.slice(0, maxLen - 1) + "…"
+        : shortTitle;
+
+      ctx.fillStyle = "#5a4733";
+      ctx.fillText(labelText, lx, ly);
+    }
+
+    // Data polygon using correct answers 0–5
+    ctx.beginPath();
+    sectionData.forEach((row, i) => {
+      const score = row.correct;
+      const f = score / maxScore;
+      const r = radius * f;
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(79, 176, 120, 0.35)";
+    ctx.strokeStyle = "#2f7a32";
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
+  }
+</script>
+</body>
+</html>

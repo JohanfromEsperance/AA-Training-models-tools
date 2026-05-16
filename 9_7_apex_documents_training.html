@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>APEX Asset Management Documents – Training Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: APEX_TRAINING_MODULE_V6_2025-11-15 (spider 0–5, print overlay only) -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-amber: #ffe4a3;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – sections list -------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      outline: 1px solid #c7925a;
+    }
+
+    .header-row.status-none { background: #fdf8ee; }
+    .header-row.status-partial { background: var(--category-amber); }
+    .header-row.status-complete { background: var(--category-green); }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* MIDDLE – current section view ---------------------------------- */
+
+    .section-container {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .section-title-main {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    .question-block {
+      margin-bottom: 6px;
+      padding: 5px 6px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffcf4;
+    }
+
+    .question-text {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .options input[type="radio"] {
+      margin: 0;
+    }
+
+    .feedback {
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .feedback.correct {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .feedback.incorrect {
+      color: #b53b3b;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.good {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-list li.partial {
+      color: #b58a2f;
+    }
+
+    .dash-list li.none {
+      color: var(--text-muted);
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    /* REPORT OVERLAY -------------------------------------------------- */
+
+    .report-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 10px;
+      z-index: 9999;
+    }
+
+    .report-panel {
+      max-width: 1120px;
+      width: 100%;
+      max-height: calc(100vh - 40px);
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(60, 40, 20, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-inner {
+      background: var(--bg-panel-inner);
+      margin: 6px;
+      border-radius: 6px;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f2e6d4;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+    }
+
+    .report-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .report-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-close-report {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-close-report:hover {
+      background: #ffd2d2;
+    }
+
+    .report-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .report-col {
+      flex: 1 1 260px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+
+    .strong {
+      font-weight: 600;
+    }
+
+    .report-spider-wrap {
+      text-align: center;
+    }
+
+    .report-spider-wrap canvas {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    table.report-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #e2d6c2;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.report-table th {
+      background: #f2e6d4;
+    }
+
+    .score-cell {
+      width: 180px;
+    }
+
+    .score-bar {
+      height: 12px;
+      border-radius: 6px;
+      background: #ddd;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .score-text {
+      font-size: 11px;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    /* PRINT: only report overlay ------------------------------------- */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .main-layout,
+      .footer {
+        display: none !important;
+      }
+      #reportOverlay {
+        position: static;
+        display: block !important;
+        padding: 0;
+      }
+      .report-panel {
+        max-height: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .report-inner {
+        max-height: none;
+      }
+      .btn-close-report {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="plan-title">
+      <div class="plan-title-main">APEX Asset Management Documents – Training Module</div>
+      <div class="plan-title-sub">
+        Six core APEX documents, line of sight, GFMAM mapping and CTAM alignment – quiz-based learning.
+      </div>
+      <input
+        type="text"
+        id="learnerName"
+        class="plan-name-input"
+        placeholder="Learner name / cohort (optional, used on report & spider)"
+      />
+    </div>
+
+    <div class="overall-wrapper">
+      <div class="overall-label-row">
+        <span>Quiz completion</span>
+        <span id="overallPercentLabel">0%</span>
+      </div>
+      <div class="overall-bar">
+        <div class="overall-bar-fill" id="overallBarFill"></div>
+      </div>
+      <div class="overall-subtitle" id="overallSubtitle">
+        0 of 50 questions answered • 0 correct.
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="top-buttons">
+        <button class="btn-top" onclick="resetQuiz()">Reset quiz</button>
+        <button class="btn-top" onclick="openReport()">Report & Spider</button>
+        <button class="btn-top" onclick="printQuiz()">Print / PDF export</button>
+        <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- LEFT -->
+    <div class="panel panel-left">
+      <div class="panel-inner">
+        <div class="panel-title">Module sections</div>
+        <div class="panel-subtitle">
+          Click a section to open its guidance and questions in the centre panel.
+        </div>
+        <div class="header-list" id="headerList"></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="panel panel-middle">
+      <div class="panel-inner">
+        <div class="panel-title">Guidance and quiz – selected section</div>
+        <div class="panel-subtitle">
+          Read the guidance, then answer the questions. Feedback appears under each question.
+        </div>
+        <div class="section-container" id="sectionContent"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel panel-right">
+      <div class="panel-inner">
+        <div class="panel-title">Quiz progress by section</div>
+        <div class="dash-stat" id="dashStatMain"></div>
+        <div class="panel-subtitle">
+          Each section has 5 questions. Aim for 80%+ overall before progressing to the next module.
+        </div>
+        <ul class="dash-list" id="dashList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT OVERLAY -->
+<div id="reportOverlay" class="report-overlay">
+  <div class="report-panel">
+    <div class="report-inner">
+      <div class="report-top">
+        <div>
+          <div class="report-title">APEX Training – Quiz Report & Spider</div>
+          <div class="report-sub">
+            Learner: <span id="learnerNameReport" class="strong"></span> • Generated from APEX training module
+          </div>
+        </div>
+        <button class="btn-close-report" onclick="closeReport()">Close</button>
+      </div>
+
+      <div class="report-row-flex">
+        <div class="report-col">
+          <div class="label">Overall completion</div>
+          <div class="value">
+            <span id="overallPercentReport" class="strong"></span> of questions correct
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Questions answered</div>
+          <div class="value">
+            <span id="answeredReport" class="strong"></span> of
+            <span id="totalQuestionsReport"></span> answered
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Correct answers</div>
+          <div class="value">
+            <span id="correctReport" class="strong"></span> questions correct
+          </div>
+        </div>
+      </div>
+
+      <div class="report-spider-wrap">
+        <div class="label">Spider chart</div>
+        <div class="value" style="margin-bottom:4px;">
+          Each axis is a section; radial distance is number of correct answers (0–5).
+        </div>
+        <canvas id="reportSpiderCanvas" width="520" height="520"></canvas>
+      </div>
+
+      <div>
+        <div class="label">Section summary and colour scale</div>
+        <div class="value" style="margin-bottom:4px;">
+          Bar colour ranges from red (0%) through amber to green (100%).
+        </div>
+        <table class="report-table">
+          <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th>Section</th>
+            <th style="width:110px;">Score (correct)</th>
+            <th class="score-cell">Colour scale (red → green)</th>
+          </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  © 2025 Asset Academy – APEX Asset Management Documents Training Module. All rights reserved.
+</div>
+
+<script>
+  /*************************************************
+   * QUIZ DATA – 10 sections × 5 questions each
+   *************************************************/
+  const sections = [
+    {
+      id: "s1",
+      title: "1. APEX overview and purpose",
+      guidance:
+        "<p>This section explains what the six APEX documents are and why they exist. " +
+        "They provide the backbone of the Asset Management System (AMS), translating " +
+        "organisational vision and strategy into objectives, plans and daily work.</p>" +
+        "<p>They support ISO 55001:2024 clauses 4–10 and align with the GFMAM Landscape and WPIAM CTAM curriculum.</p>",
+      questions: [
+        {
+          id: "s1q1",
+          text: "What is the primary role of the APEX documents in an Asset Management System?",
+          options: [
+            "To catalogue every asset and its maintenance history in detail",
+            "To provide a hierarchical framework that links vision, strategy, objectives, plans and execution",
+            "To define financial reporting formats for the finance team only",
+            "To replace all operational procedures and OEM manuals"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q2",
+          text: "Which of the following best describes the relationship between APEX documents and ISO 55001:2024?",
+          options: [
+            "They are optional and unrelated to ISO 55001",
+            "They are a generic governance model for non-asset-intensive businesses only",
+            "They provide documentary evidence that key ISO 55001 clauses are implemented and aligned",
+            "They are used only for marketing and award submissions"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s1q3",
+          text: "Which statement best reflects the value of APEX documents to executives?",
+          options: [
+            "They allow executives to bypass risk processes and approve projects faster",
+            "They provide line-of-sight from board expectations to field execution and performance outcomes",
+            "They are purely technical maintenance documents used only by planners",
+            "They are limited to describing IT architecture and data schemas"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q4",
+          text: "APEX documents help ensure that asset decisions are:",
+          options: [
+            "Ad-hoc and reactive",
+            "Driven only by short-term cost savings",
+            "Consistent, risk-informed, value-focused and evidence-based",
+            "Made by external consultants without internal input"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s1q5",
+          text: "Which learning frameworks are the APEX documents explicitly aligned with?",
+          options: [
+            "Only OEM maintenance manuals",
+            "GFMAM Asset Management Landscape Edition 3 and WPIAM CTAM curriculum",
+            "General financial accounting standards only",
+            "Project Management Body of Knowledge (PMBOK) only"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s2",
+      title: "2. SAMP, ACMP and AMP hierarchy (Definitions)",
+      guidance:
+        "<p>This section defines the three planning levels: SAMP (portfolio strategic), " +
+        "ACMP (class strategic) and AMP (asset/facility tactical).</p>" +
+        "<ul>" +
+        "<li><strong>SAMP:</strong> organisation-wide, high-level plan setting AM direction and objectives.</li>" +
+        "<li><strong>ACMP:</strong> strategic plan for a homogeneous asset class.</li>" +
+        "<li><strong>AMP:</strong> tactical, asset-specific plan where execution happens.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s2q1",
+          text: "What is the main scope of the Strategic Asset Management Plan (SAMP)?",
+          options: [
+            "One specific pump station or facility",
+            "The entire asset portfolio and AM system direction for the organisation",
+            "Only the finance department’s capital budgeting process",
+            "Only information management and data standards"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q2",
+          text: "The Asset Class Management Plan (ACMP) is best described as:",
+          options: [
+            "A maintenance work order list for all assets",
+            "A plan for a homogeneous group of assets with common functions, risks and lifecycle characteristics",
+            "A project plan for a single capital project",
+            "A HR policy document for engineers"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q3",
+          text: "Which statement about the Asset Management Plan (AMP) is most accurate?",
+          options: [
+            "It is purely a long-term financial forecast with no technical content",
+            "It contains detailed lifecycle tactics, maintenance strategies and renewal triggers for a specific asset or facility",
+            "It replaces the need for maintenance task lists and shutdown plans",
+            "It focuses only on corporate branding and communication"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q4",
+          text: "In the hierarchy, which level is considered the 'execution' level where tactical control is demonstrated?",
+          options: [
+            "SAMP",
+            "ACMP",
+            "AMP",
+            "Corporate business plan"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s2q5",
+          text: "Which of the following is NOT a typical purpose of the ACMP?",
+          options: [
+            "Define class-level lifecycle, risk and renewal strategies",
+            "Provide strategic guidance for a group of similar assets",
+            "Set tactical maintenance task lists for each individual pump, transformer or bridge",
+            "Act as a baseline for ACMP-aligned AMPs"
+          ],
+          correctIndex: 2
+        }
+      ]
+    },
+    {
+      id: "s3",
+      title: "3. Asset Management Policy",
+      guidance:
+        "<p>The Asset Management Policy is the highest-level statement of AM intent. " +
+        "It sets principles, commitments and expectations for governance, risk, sustainability and performance.</p>" +
+        "<p>It aligns with ISO 55001:2024 clauses 4 and 5 and GFMAM subjects for context, leadership and strategy.</p>",
+      questions: [
+        {
+          id: "s3q1",
+          text: "Which statement best describes the Asset Management Policy?",
+          options: [
+            "A detailed maintenance manual for field technicians",
+            "The highest-level statement of intent and principles for asset management in the organisation",
+            "A financial procedure for approving purchase orders",
+            "A technical specification for SCADA systems"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q2",
+          text: "Who typically approves the Asset Management Policy?",
+          options: [
+            "Only the maintenance planner",
+            "The CEO and/or Board or equivalent governing body",
+            "The OEM equipment supplier",
+            "The site stores supervisor"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q3",
+          text: "Which of the following is NOT a core purpose of the AM Policy?",
+          options: [
+            "Define commitments for governance, risk and performance",
+            "Align AM with organisational priorities and context",
+            "Provide detailed work instructions for individual maintenance tasks",
+            "Set expectations for lifecycle stewardship and sustainability"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s3q4",
+          text: "Why is the AM Policy important for ISO 55001 certification?",
+          options: [
+            "It replaces the need for an asset register",
+            "It demonstrates leadership commitment and provides direction for the AM system",
+            "It is used only for marketing material, not audits",
+            "It defines all IT security controls"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q5",
+          text: "How should the AM Policy be used in practice?",
+          options: [
+            "Filed away and referenced only during recertification",
+            "As a live reference in inductions, governance forums and decision-making processes",
+            "Only as a cover page for technical standards",
+            "Only within the finance department"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s4",
+      title: "4. Strategic Asset Management Plan (SAMP)",
+      guidance:
+        "<p>The SAMP is the bridge between corporate strategy and asset management execution. " +
+        "It defines AM objectives, governance, decision criteria, lifecycle philosophies and capabilities for the portfolio.</p>",
+      questions: [
+        {
+          id: "s4q1",
+          text: "Which is the best description of the SAMP?",
+          options: [
+            "A tactical work backlog for the next shutdown",
+            "The organisation-wide plan that translates corporate strategy into AM direction and objectives",
+            "A list of spare parts and stock levels",
+            "A catalogue of OEM manuals"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q2",
+          text: "Which ISO 55001 clause most directly relates to the SAMP?",
+          options: [
+            "6.2.1 – Strategic Asset Management Plan",
+            "9.1 – Monitoring and measurement",
+            "8.3 – Design and development of new assets only",
+            "10.3 – Continual improvement only"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s4q3",
+          text: "Which of the following is typically defined in the SAMP?",
+          options: [
+            "Daily job safety analyses for each work order",
+            "Detailed lubrication routes for individual assets",
+            "Decision-making criteria, risk appetite and lifecycle philosophies for the portfolio",
+            "Only the corporate HR policy"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s4q4",
+          text: "How often is a SAMP usually updated in a mature organisation?",
+          options: [
+            "Every week",
+            "Every 3–5 years or when major context changes occur",
+            "Once per shift",
+            "Never; it is written once and then archived"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q5",
+          text: "Which best describes the SAMP’s relationship to ACMPs and AMPs?",
+          options: [
+            "SAMP sits below ACMPs and AMPs and is optional",
+            "SAMP is independent and does not link to lower-level plans",
+            "SAMP directs ACMPs and AMPs by setting strategic expectations and objectives",
+            "SAMP is used only for capital approval templates"
+          ],
+          correctIndex: 2
+        }
+      ]
+    },
+    {
+      id: "s5",
+      title: "5. SMART Asset Management Objectives (AMO register)",
+      guidance:
+        "<p>The AMO register contains SMART objectives that translate SAMP intentions into measurable outcomes. " +
+        "Each objective has Measures of Success linked to corporate goals, lifecycle strategies and plans.</p>",
+      questions: [
+        {
+          id: "s5q1",
+          text: "What is the primary purpose of the AMO register?",
+          options: [
+            "To list all maintenance tasks for each asset",
+            "To store equipment drawings and P&IDs",
+            "To define measurable asset management objectives and their success measures",
+            "To document IT security policies"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s5q2",
+          text: "Which element is NOT part of a good SMART AMO?",
+          options: [
+            "Specific, value-focused wording",
+            "Measurable KPIs and targets",
+            "Time-bound horizon and review cycle",
+            "Vague references to 'doing better at maintenance'"
+          ],
+          correctIndex: 3
+        },
+        {
+          id: "s5q3",
+          text: "Why do ISO 55001 auditors focus heavily on AMOs?",
+          options: [
+            "Because AMOs replace all other documents",
+            "Because AMOs are the only evidence of risk registers",
+            "Because AMOs demonstrate that SAMP intentions have been translated into measurable, auditable outcomes",
+            "Because AMOs determine staff salaries"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s5q4",
+          text: "Which mapping is most important for each AMO?",
+          options: [
+            "Alignment to corporate objectives, lifecycle strategies, ACMPs and AMPs",
+            "Alignment only to OEM maintenance manuals",
+            "Alignment only to financial accounting standards",
+            "No mapping is needed; each AMO stands alone"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s5q5",
+          text: "How are AMOs typically used in governance forums?",
+          options: [
+            "Not used at all once written",
+            "Reviewed only every ten years",
+            "Used in regular performance reviews (e.g. quarterly) to track progress and drive decisions",
+            "Used only in marketing brochures"
+          ],
+          correctIndex: 2
+        }
+      ]
+    },
+    {
+      id: "s6",
+      title: "6. ACMPs, AMPs and Lifecycle Delivery Plans",
+      guidance:
+        "<p>This section covers the strategic class plans (ACMPs), tactical asset plans (AMPs) " +
+        "and detailed lifecycle delivery plans (operations, maintenance, renewals, shutdowns).</p>",
+      questions: [
+        {
+          id: "s6q1",
+          text: "Which statement best describes an ACMP?",
+          options: [
+            "It is a plan for one specific bearing or seal",
+            "It is a strategic plan for an asset class, covering condition, risk, performance and lifecycle strategies",
+            "It is a financial policy for procurement only",
+            "It is a generic safety plan not linked to assets"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q2",
+          text: "Where do FMEA, RCM and CRP scoring typically appear?",
+          options: [
+            "In the Asset Management Policy only",
+            "In the SAMP only",
+            "Within AMPs as part of detailed lifecycle and reliability tactics",
+            "Never; they are not used in asset management"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s6q3",
+          text: "Lifecycle delivery plans (e.g. maintenance schedules, shutdown plans) are primarily used for:",
+          options: [
+            "Daily/weekly operations and field execution",
+            "Long-term political lobbying",
+            "Branding and marketing",
+            "Tax reporting only"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s6q4",
+          text: "Which is NOT typically part of lifecycle delivery documentation?",
+          options: [
+            "Maintenance schedules and inspection standards",
+            "Shutdown management plans and capital delivery programs",
+            "Detailed job safety analyses",
+            "Corporate social media guidelines"
+          ],
+          correctIndex: 3
+        },
+        {
+          id: "s6q5",
+          text: "How do ACMPs and AMPs support funding and investment decisions?",
+          options: [
+            "By providing random lists of projects without justification",
+            "By defining risk, performance and renewal priorities that feed into OPEX/CAPEX planning and business cases",
+            "By replacing the need for any financial analysis",
+            "By focusing only on visual asset appearance"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s7",
+      title: "7. Line of sight: vertical and horizontal integration",
+      guidance:
+        "<p>Line of sight describes how Policy → SAMP → AMOs → ACMP → AMP → Delivery Plans link together vertically. " +
+        "Horizontal integration describes how APEX documents connect with risk, finance, digital and other systems.</p>",
+      questions: [
+        {
+          id: "s7q1",
+          text: "Which order correctly represents the APEX vertical hierarchy?",
+          options: [
+            "SAMP → Policy → AMO → AMP → ACMP → Delivery Plans",
+            "Policy → SAMP → AMO register → ACMPs → AMPs → Lifecycle delivery plans",
+            "AMO → Policy → AMP → ACMP → SAMP → Delivery Plans",
+            "Policy → AMPs → SAMP → ACMP → AMO → Delivery Plans"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q2",
+          text: "Vertical line of sight ensures that:",
+          options: [
+            "All documents are formatted with the same font",
+            "Strategic intentions flow down into clear objectives, plans and work, and results flow back up into reviews",
+            "Only finance has visibility of asset plans",
+            "Data is kept in isolated silos"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q3",
+          text: "Which is an example of horizontal integration?",
+          options: [
+            "SAMP linking only to social media policies",
+            "ACMPs integrating with capital planning, regulatory reporting and risk frameworks",
+            "AMO register being used only by the HR department",
+            "AMPs containing no link to maintenance work management"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q4",
+          text: "Why do auditors focus on line of sight?",
+          options: [
+            "To check the organisation’s graphic design capability",
+            "To confirm that there is a clear, traceable connection from policy and objectives through to plans, work and performance evidence",
+            "To verify social media engagement",
+            "To check individual salaries"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q5",
+          text: "Which statement best describes a weak line-of-sight situation?",
+          options: [
+            "AMOs, ACMPs and AMPs are clearly mapped to each other and to corporate objectives",
+            "Operational work is executed with no reference to AMO, ACMP or AMP content",
+            "Performance dashboards draw from the AMO register and ACMP priorities",
+            "Risk registers reference SAMP and AMO priorities"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s8",
+      title: "8. GFMAM Asset Management Landscape mapping",
+      guidance:
+        "<p>Each APEX document supports different GFMAM subject groups. " +
+        "For example, the Policy supports Strategy & Planning and Governance, " +
+        "while ACMPs and AMPs support Lifecycle Delivery, Risk, Data & Information.</p>",
+      questions: [
+        {
+          id: "s8q1",
+          text: "Which GFMAM subjects are most strongly supported by the Asset Management Policy?",
+          options: [
+            "Operations only",
+            "Strategy & Planning, Governance and Organisation & People",
+            "Maintenance planning only",
+            "Data & Information only"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s8q2",
+          text: "ACMPs primarily align with which GFMAM subject areas?",
+          options: [
+            "Asset Lifecycle Delivery, Risk and Data & Information",
+            "Only Governance and Leadership",
+            "Only Organisation & People",
+            "Only Information Technology"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s8q3",
+          text: "The AMO register is most closely linked to which GFMAM themes?",
+          options: [
+            "Performance & Monitoring and Planning",
+            "Disposals only",
+            "Project Management only",
+            "Procurement only"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s8q4",
+          text: "Lifecycle delivery plans (e.g. shutdown plans, maintenance schedules) are mainly associated with:",
+          options: [
+            "Governance only",
+            "Lifecycle Delivery, Maintenance & Reliability, Operations",
+            "Information Management only",
+            "Stakeholder Engagement only"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s8q5",
+          text: "Why is GFMAM mapping useful when designing APEX documents?",
+          options: [
+            "It is only useful for academic purposes",
+            "It shows gaps or overlaps in coverage of key AM subject areas and supports CTAM alignment",
+            "It replaces the need for ISO 55001 alignment",
+            "It is required only for software vendors"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s9",
+      title: "9. WPIAM CTAM alignment and learning outcomes",
+      guidance:
+        "<p>This section explains how the APEX documents map into CTAM modules. " +
+        "Policy and SAMP support CTAM Fundamentals and Strategy & Planning; " +
+        "ACMPs, AMPs and performance monitoring support CTAM modules on Information, Improvement and Operations.</p>",
+      questions: [
+        {
+          id: "s9q1",
+          text: "Which CTAM module is most directly supported by understanding the AM Policy and SAMP?",
+          options: [
+            "CTAM Module 1 – AM Fundamentals and Module 2 – AM Strategy & Planning",
+            "CTAM Module 4 – only Operations & Lifecycle",
+            "CTAM Module 5 – purely leadership skills with no AM content",
+            "None of the CTAM modules"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s9q2",
+          text: "ACMPs and AMPs are especially relevant to which CTAM areas?",
+          options: [
+            "Only personal leadership skills",
+            "AM Strategy & Planning, AM Information & Improvement, AM Operations & Lifecycle",
+            "Marketing and public relations",
+            "Tax compliance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s9q3",
+          text: "Why does this APEX module claim to cover a large portion of CTAM learning outcomes?",
+          options: [
+            "Because it focuses only on financial accounting standards",
+            "Because it explains the full documentary framework that underpins strategy, planning, operations and improvement across the AM system",
+            "Because it replaces all CTAM modules with a single policy",
+            "Because it is aimed only at project managers"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s9q4",
+          text: "How can a learner use APEX understanding to strengthen CTAM exam preparation?",
+          options: [
+            "By memorising asset serial numbers",
+            "By mapping each CTAM topic back to the relevant APEX documents and their role in the real AM system",
+            "By focusing only on generic leadership theory",
+            "By ignoring ISO and GFMAM references"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s9q5",
+          text: "Which statement best describes the connection between CTAM and ISO 55001 through APEX?",
+          options: [
+            "CTAM and ISO 55001 are unrelated",
+            "CTAM provides a competency lens and ISO 55001 provides the requirements; APEX documents show how both are implemented in practice",
+            "ISO 55001 replaces the need for CTAM",
+            "APEX documents are only for finance professionals"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s10",
+      title: "10. Practical usage, workflows and audits",
+      guidance:
+        "<p>This section focuses on how practitioners, auditors and executives actually use the APEX documents " +
+        "for governance, planning, execution, performance review and continual improvement.</p>",
+      questions: [
+        {
+          id: "s10q1",
+          text: "How do practitioners typically use APEX documents?",
+          options: [
+            "Policy for daily governance; SAMP for annual planning; AMOs for quarterly reviews; ACMPs/AMPs for program and maintenance planning; delivery plans for execution",
+            "They do not use them; they rely only on verbal instructions",
+            "Only at the end of the year for an internal awards ceremony",
+            "Only as a marketing brochure for the website"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s10q2",
+          text: "What is a common way ISO auditors test the APEX framework?",
+          options: [
+            "By ignoring all documentation and speaking only to contractors",
+            "By asking for random invoices",
+            "By asking for evidence of line of sight from Policy to SAMP to AMOs to ACMP/AMP and then to actual work orders and results",
+            "By reviewing only HR training records"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s10q3",
+          text: "How do executives use APEX documents in decision-making?",
+          options: [
+            "To micro-manage individual work orders",
+            "To optimise portfolios, weigh trade-offs between cost, risk and performance, and justify investment decisions",
+            "Only to sign off travel expense claims",
+            "Only to track social media metrics"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s10q4",
+          text: "Which of the following would be a red flag to an ISO auditor reviewing APEX usage?",
+          options: [
+            "AMPs and ACMPs clearly linked to AMOs and SAMP",
+            "Regular performance dashboards showing progress against AMOs",
+            "No evidence that APEX documents are used in planning, scheduling or performance review",
+            "Risk registers referencing SAMP and AMO priorities"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s10q5",
+          text: "In a mature organisation, what should happen after performance against AMOs and ACMPs is reviewed?",
+          options: [
+            "Nothing; the review is only a compliance tick-box",
+            "Findings drive updates to AMPs, programs, budgets and sometimes the SAMP itself",
+            "Only marketing material is updated",
+            "All documents are archived and never changed"
+          ],
+          correctIndex: 1
+        }
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const answers = {};
+  let currentSectionId = sections[0].id;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  });
+
+  function renderAll() {
+    renderSectionList();
+    renderSectionContent();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* LEFT: SECTION LIST *************/
+  function renderSectionList() {
+    const list = document.getElementById("headerList");
+    list.innerHTML = "";
+    sections.forEach(sec => {
+      const { answered, correct } = getSectionStats(sec.id);
+
+      const row = document.createElement("div");
+      row.className = "header-row status-none";
+      row.dataset.id = sec.id;
+
+      if (answered === 0) {
+        row.classList.add("status-none");
+      } else if (answered === sec.questions.length && correct === answered) {
+        row.classList.add("status-complete");
+      } else {
+        row.classList.add("status-partial");
+      }
+
+      if (sec.id === currentSectionId) {
+        row.classList.add("active");
+      }
+
+      const label = document.createElement("div");
+      label.className = "header-label";
+      label.textContent = sec.title;
+
+      const status = document.createElement("div");
+      status.className = "header-status";
+      status.textContent = correct + "/" + sec.questions.length;
+
+      row.appendChild(label);
+      row.appendChild(status);
+
+      row.addEventListener("click", () => {
+        currentSectionId = sec.id;
+        renderSectionList();
+        renderSectionContent();
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  /************* MIDDLE: CURRENT SECTION VIEW *************/
+  function renderSectionContent() {
+    const container = document.getElementById("sectionContent");
+    container.innerHTML = "";
+
+    const sec = sections.find(s => s.id === currentSectionId);
+    if (!sec) {
+      container.textContent = "No section selected.";
+      return;
+    }
+
+    const title = document.createElement("div");
+    title.className = "section-title-main";
+    title.textContent = sec.title;
+    container.appendChild(title);
+
+    const meta = document.createElement("div");
+    meta.className = "section-meta";
+    const stats = getSectionStats(sec.id);
+    meta.textContent =
+      stats.correct + "/" + sec.questions.length +
+      " correct (" + stats.answered + " answered).";
+    container.appendChild(meta);
+
+    const guidance = document.createElement("div");
+    guidance.className = "guidance-block";
+    guidance.innerHTML = sec.guidance;
+    container.appendChild(guidance);
+
+    sec.questions.forEach(q => {
+      const qBlock = document.createElement("div");
+      qBlock.className = "question-block";
+      qBlock.id = "qBlock_" + q.id;
+
+      const qText = document.createElement("div");
+      qText.className = "question-text";
+      qText.textContent = q.text;
+      qBlock.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      q.options.forEach((opt, idx) => {
+        const label = document.createElement("label");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = sec.id + "_" + q.id;
+        radio.value = idx;
+
+        const selected = answers[sec.id][q.id];
+        if (typeof selected === "number" && selected === idx) {
+          radio.checked = true;
+        }
+
+        radio.addEventListener("change", () => {
+          handleAnswer(sec.id, q.id, idx);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsDiv.appendChild(label);
+      });
+
+      qBlock.appendChild(optionsDiv);
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + q.id;
+      const current = answers[sec.id][q.id];
+      if (typeof current === "number") {
+        if (current === q.correctIndex) {
+          fb.classList.add("correct");
+          fb.textContent = "Correct.";
+        } else {
+          fb.classList.add("incorrect");
+          fb.textContent =
+            "Incorrect – correct answer: " + q.options[q.correctIndex];
+        }
+      }
+      qBlock.appendChild(fb);
+
+      container.appendChild(qBlock);
+    });
+
+    container.scrollTop = 0;
+  }
+
+  function handleAnswer(sectionId, questionId, selectedIndex) {
+    answers[sectionId][questionId] = selectedIndex;
+
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return;
+    const q = sec.questions.find(qq => qq.id === questionId);
+    if (!q) return;
+
+    const fb = document.getElementById("fb_" + questionId);
+    if (fb) {
+      fb.classList.remove("correct", "incorrect");
+      if (selectedIndex === q.correctIndex) {
+        fb.classList.add("correct");
+        fb.textContent = "Correct.";
+      } else {
+        fb.classList.add("incorrect");
+        fb.textContent =
+          "Incorrect – correct answer: " + q.options[q.correctIndex];
+      }
+    }
+
+    renderSectionList();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* RIGHT: DASHBOARD *************/
+  function getSectionStats(sectionId) {
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return { answered: 0, correct: 0 };
+    let answered = 0;
+    let correct = 0;
+    sec.questions.forEach(q => {
+      const sel = answers[sectionId][q.id];
+      if (typeof sel === "number") {
+        answered++;
+        if (sel === q.correctIndex) correct++;
+      }
+    });
+    return { answered, correct };
+  }
+
+  function renderDashboard() {
+    const dashMain = document.getElementById("dashStatMain");
+    const dashList = document.getElementById("dashList");
+    dashList.innerHTML = "";
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+
+      const li = document.createElement("li");
+      let cls = "none";
+      if (stats.answered === 0) cls = "none";
+      else if (stats.answered === sec.questions.length && stats.correct === stats.answered) cls = "good";
+      else cls = "partial";
+      li.className = cls;
+
+      li.textContent =
+        sec.title + " – " +
+        stats.correct + "/" + sec.questions.length +
+        " correct (" + stats.answered + " answered)";
+      dashList.appendChild(li);
+    });
+
+    dashMain.textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS + " questions answered • " +
+      totalCorrect + " correct.";
+  }
+
+  function updateOverallProgress() {
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+    });
+
+    const percent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("overallBarFill").style.width = percent + "%";
+    document.getElementById("overallPercentLabel").textContent = percent + "%";
+    document.getElementById("overallSubtitle").textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS +
+      " questions answered • " + totalCorrect + " correct.";
+  }
+
+  /************* RESET / PRINT / NAV *************/
+  function resetQuiz() {
+    if (!confirm("Reset all answers for this quiz?")) return;
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  }
+
+  // Print only the report overlay (spider + summary)
+  function printQuiz() {
+    const overlay = document.getElementById("reportOverlay");
+    const wasOpen = overlay.style.display && overlay.style.display !== "none";
+
+    if (!wasOpen) {
+      // Build and open the report first
+      openReport();
+    }
+
+    // Give the browser a moment to render the overlay before printing
+    setTimeout(() => {
+      window.print();
+      if (!wasOpen) {
+        closeReport();
+      }
+    }, 100);
+  }
+
+  function goToAssetAcademy() {
+    window.location.href = "https://asset-academy.com";
+  }
+
+  /************* REPORT OVERLAY + SPIDER (NO NEW WINDOW) *************/
+  function openReport() {
+    const learnerName = (document.getElementById("learnerName").value || "").trim() || "Not specified";
+
+    const sectionResults = sections.map(sec => {
+      const st = getSectionStats(sec.id);
+      const total = sec.questions.length;
+      const percent = total === 0 ? 0 : Math.round((st.correct / total) * 100);
+      return {
+        id: sec.id,
+        title: sec.title,
+        answered: st.answered,
+        correct: st.correct,
+        total,
+        percent
+      };
+    });
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sectionResults.forEach(r => {
+      totalAnswered += r.answered;
+      totalCorrect += r.correct;
+    });
+    const overallPercent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    // Populate report header
+    document.getElementById("learnerNameReport").textContent = learnerName;
+    document.getElementById("overallPercentReport").textContent = overallPercent + "%";
+    document.getElementById("answeredReport").textContent = totalAnswered.toString();
+    document.getElementById("correctReport").textContent = totalCorrect.toString();
+    document.getElementById("totalQuestionsReport").textContent = TOTAL_QUESTIONS.toString();
+
+    // Build summary table
+    const body = document.getElementById("summaryTableBody");
+    body.innerHTML = "";
+    sectionResults.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+
+      const tdIndex = document.createElement("td");
+      tdIndex.textContent = (idx + 1).toString();
+      tr.appendChild(tdIndex);
+
+      const tdTitle = document.createElement("td");
+      tdTitle.textContent = row.title;
+      tr.appendChild(tdTitle);
+
+      const tdScore = document.createElement("td");
+      tdScore.textContent = row.correct + "/" + row.total + " correct";
+      tr.appendChild(tdScore);
+
+      const tdBar = document.createElement("td");
+      tdBar.className = "score-cell";
+      const bar = document.createElement("div");
+      bar.className = "score-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "score-fill";
+      fill.style.width = row.percent + "%";
+      fill.style.background = hslForPercent(row.percent);
+
+      bar.appendChild(fill);
+      tdBar.appendChild(bar);
+
+      const txt = document.createElement("span");
+      txt.className = "score-text";
+      txt.textContent = row.percent + "%";
+      tdBar.appendChild(txt);
+
+      tr.appendChild(tdBar);
+
+      body.appendChild(tr);
+    });
+
+    // Draw spider (0–5 scale, using correct answers)
+    drawSpiderOverlay(sectionResults);
+
+    // Show overlay
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "flex";
+  }
+
+  function closeReport() {
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "none";
+  }
+
+  function hslForPercent(pct) {
+    const h = (pct / 100) * 120; // 0 = red, 120 = green
+    return "hsl(" + h + ",80%,50%)";
+  }
+
+  function drawSpiderOverlay(sectionData) {
+    const canvas = document.getElementById("reportSpiderCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = Math.min(w, h) * 0.40;
+    const n = sectionData.length;
+    if (n === 0) return;
+
+    const maxScore = 5;
+
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Grid circles (1–5) with labels
+    ctx.strokeStyle = "#e0d2bf";
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= maxScore; k++) {
+      const f = k / maxScore;
+      const r = radius * f;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Small label on top for each ring (1–5)
+      const lx = cx;
+      const ly = cy - r;
+      ctx.fillStyle = "#8a7a67";
+      ctx.fillText(k.toString(), lx, ly - 6);
+    }
+
+    // Axes + section labels
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "#d2c1aa";
+      ctx.stroke();
+
+      const labelDist = radius + 18;
+      const lx = cx + labelDist * Math.cos(angle);
+      const ly = cy + labelDist * Math.sin(angle);
+
+      const shortTitle = (i + 1) + ". " + sectionData[i].title.replace(/^\d+\.\s*/, "");
+      const maxLen = 32;
+      const labelText = shortTitle.length > maxLen
+        ? shortTitle.slice(0, maxLen - 1) + "…"
+        : shortTitle;
+
+      ctx.fillStyle = "#5a4733";
+      ctx.fillText(labelText, lx, ly);
+    }
+
+    // Data polygon using "correct answers" (0–5)
+    ctx.beginPath();
+    sectionData.forEach((row, i) => {
+      const score = row.correct;          // 0–5
+      const f = score / maxScore;
+      const r = radius * f;
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(79, 176, 120, 0.35)";
+    ctx.strokeStyle = "#2f7a32";
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
+  }
+</script>
+</body>
+</html>

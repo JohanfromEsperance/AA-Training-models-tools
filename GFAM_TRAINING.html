@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GFMAM Asset Management Landscape – Training Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Version: GFMAM_TRAINING_MODULE_V1_2025-11-15 (7 subjects, spider 0–5, print overlay only) -->
+  <style>
+    :root {
+      --bg-body: #f6efe3;
+      --bg-header: #f2e6d4;
+      --bg-panel: #f7f0e4;
+      --bg-panel-inner: #fffaf1;
+      --border-soft: #e2d6c2;
+      --accent: #f4b4b4;
+      --accent-strong: #f08c8c;
+      --category-green: #b8ed9f;
+      --category-amber: #ffe4a3;
+      --text-main: #5a4733;
+      --text-muted: #8a7a67;
+      --shadow-soft: 0 4px 10px rgba(180, 155, 120, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 10px auto 20px;
+      padding: 0 10px 10px;
+      flex: 1 0 auto;
+    }
+
+    /* Top header ------------------------------------------------------ */
+
+    .top-header {
+      background: var(--bg-header);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(260px, 1.1fr) minmax(320px, 1.4fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-title-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-title-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-name-input {
+      margin-top: 4px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ddcdb9;
+      background: #fff8ea;
+      width: 100%;
+    }
+
+    .overall-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .overall-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overall-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #e7dac8;
+      overflow: hidden;
+      border: 1px solid #dccbb2;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #8bdc7b, #4caf50);
+      transition: width 0.2s ease-out;
+    }
+
+    .overall-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #ffd2d2;
+      border-color: #f5a6a6;
+    }
+
+    .btn-top.secondary {
+      background: #e0f2ff;
+      border-color: #90caf9;
+      color: #24587a;
+      box-shadow: 0 2px 4px rgba(80, 120, 150, 0.4);
+    }
+
+    /* Main layout ----------------------------------------------------- */
+
+    .main-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.2fr) 260px;
+      column-gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.1fr);
+        grid-template-rows: auto 220px;
+        grid-template-areas:
+          "left middle"
+          "right middle";
+      }
+      .panel-left   { grid-area: left; }
+      .panel-middle { grid-area: middle; }
+      .panel-right  { grid-area: right; }
+    }
+
+    @media (max-width: 880px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        grid-template-areas:
+          "left"
+          "right"
+          "middle";
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-inner {
+      background: var(--bg-panel-inner);
+      margin: 4px;
+      border-radius: 4px;
+      padding: 8px 8px 10px;
+      height: calc(100% - 8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* LEFT – sections list -------------------------------------------- */
+
+    .header-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px;
+      column-gap: 4px;
+      align-items: center;
+      padding: 3px 4px;
+      border-radius: 4px;
+      background: #fdf8ee;
+      border: 1px solid #ead8c3;
+      cursor: pointer;
+    }
+
+    .header-row:hover {
+      background: #fbf1df;
+    }
+
+    .header-row.active {
+      outline: 1px solid #c7925a;
+    }
+
+    .header-row.status-none { background: #fdf8ee; }
+    .header-row.status-partial { background: var(--category-amber); }
+    .header-row.status-complete { background: var(--category-green); }
+
+    .header-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-status {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* MIDDLE – current section view ---------------------------------- */
+
+    .section-container {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .section-title-main {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guidance-block {
+      font-size: 12px;
+      color: var(--text-main);
+      background: #fff7e7;
+      border-radius: 3px;
+      border: 1px solid #e5cfb7;
+      padding: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    .guidance-block ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+
+    .question-block {
+      margin-bottom: 6px;
+      padding: 5px 6px;
+      border-radius: 3px;
+      border: 1px solid #e3d1bd;
+      background: #fffcf4;
+    }
+
+    .question-text {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .options input[type="radio"] {
+      margin: 0;
+    }
+
+    .feedback {
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .feedback.correct {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .feedback.incorrect {
+      color: #b53b3b;
+    }
+
+    /* RIGHT – dashboard ---------------------------------------------- */
+
+    .dash-stat {
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dash-list {
+      margin-top: 4px;
+      font-size: 12px;
+      padding-left: 18px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .dash-list li {
+      margin-bottom: 2px;
+    }
+
+    .dash-list li.good {
+      color: #2f7a32;
+      font-weight: 600;
+    }
+
+    .dash-list li.partial {
+      color: #b58a2f;
+    }
+
+    .dash-list li.none {
+      color: var(--text-muted);
+    }
+
+    /* Footer ---------------------------------------------------------- */
+
+    .footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e2d6c2;
+      background: #f2e6d4;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    /* REPORT OVERLAY -------------------------------------------------- */
+
+    .report-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 10px;
+      z-index: 9999;
+    }
+
+    .report-panel {
+      max-width: 1120px;
+      width: 100%;
+      max-height: calc(100vh - 40px);
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(60, 40, 20, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-inner {
+      background: var(--bg-panel-inner);
+      margin: 6px;
+      border-radius: 6px;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f2e6d4;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+    }
+
+    .report-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .report-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-close-report {
+      border-radius: 4px;
+      border: 1px solid #f4c1c1;
+      background: #ffe1e1;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #8a4a4a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(150, 110, 110, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-close-report:hover {
+      background: #ffd2d2;
+    }
+
+    .report-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .report-col {
+      flex: 1 1 260px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+
+    .strong {
+      font-weight: 600;
+    }
+
+    .report-spider-wrap {
+      text-align: center;
+    }
+
+    .report-spider-wrap canvas {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    table.report-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #e2d6c2;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    table.report-table th {
+      background: #f2e6d4;
+    }
+
+    .score-cell {
+      width: 180px;
+    }
+
+    .score-bar {
+      height: 12px;
+      border-radius: 6px;
+      background: #ddd;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .score-text {
+      font-size: 11px;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    /* PRINT: only report overlay ------------------------------------- */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .main-layout,
+      .footer {
+        display: none !important;
+      }
+      #reportOverlay {
+        position: static;
+        display: block !important;
+        padding: 0;
+      }
+      .report-panel {
+        max-height: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .report-inner {
+        max-height: none;
+      }
+      .btn-close-report {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="plan-title">
+      <div class="plan-title-main">GFMAM Asset Management Landscape – Training Module</div>
+      <div class="plan-title-sub">
+        Seven subject groups, ISO 55001 alignment and 6W1H / 7R integration – quiz-based learning.
+      </div>
+      <input
+        type="text"
+        id="learnerName"
+        class="plan-name-input"
+        placeholder="Learner name / cohort (used on report & spider)"
+      />
+    </div>
+
+    <div class="overall-wrapper">
+      <div class="overall-label-row">
+        <span>Quiz completion</span>
+        <span id="overallPercentLabel">0%</span>
+      </div>
+      <div class="overall-bar">
+        <div class="overall-bar-fill" id="overallBarFill"></div>
+      </div>
+      <div class="overall-subtitle" id="overallSubtitle">
+        0 of 35 questions answered • 0 correct.
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="top-buttons">
+        <button class="btn-top" onclick="resetQuiz()">Reset quiz</button>
+        <button class="btn-top" onclick="openReport()">Report & Spider</button>
+        <button class="btn-top" onclick="printQuiz()">Print / PDF export</button>
+        <button class="btn-top secondary" onclick="goToAssetAcademy()">Back to Asset-Academy.com</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- LEFT -->
+    <div class="panel panel-left">
+      <div class="panel-inner">
+        <div class="panel-title">Landscape subject groups</div>
+        <div class="panel-subtitle">
+          Click a subject to open its guidance and questions in the centre panel.
+        </div>
+        <div class="header-list" id="headerList"></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="panel panel-middle">
+      <div class="panel-inner">
+        <div class="panel-title">Guidance and quiz – selected subject</div>
+        <div class="panel-subtitle">
+          Read the guidance, then answer the questions. Feedback appears under each question.
+        </div>
+        <div class="section-container" id="sectionContent"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel panel-right">
+      <div class="panel-inner">
+        <div class="panel-title">Quiz progress by subject</div>
+        <div class="dash-stat" id="dashStatMain"></div>
+        <div class="panel-subtitle">
+          Each subject has 5 questions. Aim for 80%+ before moving to the next subject.
+        </div>
+        <ul class="dash-list" id="dashList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT OVERLAY -->
+<div id="reportOverlay" class="report-overlay">
+  <div class="report-panel">
+    <div class="report-inner">
+      <div class="report-top">
+        <div>
+          <div class="report-title">GFMAM Landscape – Quiz Report & Spider</div>
+          <div class="report-sub">
+            Learner: <span id="learnerNameReport" class="strong"></span> • Generated from GFMAM training module
+          </div>
+        </div>
+        <button class="btn-close-report" onclick="closeReport()">Close</button>
+      </div>
+
+      <div class="report-row-flex">
+        <div class="report-col">
+          <div class="label">Overall completion</div>
+          <div class="value">
+            <span id="overallPercentReport" class="strong"></span> of questions correct
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Questions answered</div>
+          <div class="value">
+            <span id="answeredReport" class="strong"></span> of
+            <span id="totalQuestionsReport"></span> answered
+          </div>
+        </div>
+        <div class="report-col">
+          <div class="label">Correct answers</div>
+          <div class="value">
+            <span id="correctReport" class="strong"></span> questions correct
+          </div>
+        </div>
+      </div>
+
+      <div class="report-spider-wrap">
+        <div class="label">Spider chart</div>
+        <div class="value" style="margin-bottom:4px;">
+          Each axis is a subject; radial distance is number of correct answers (0–5).
+        </div>
+        <canvas id="reportSpiderCanvas" width="520" height="520"></canvas>
+      </div>
+
+      <div>
+        <div class="label">Subject summary and colour scale</div>
+        <div class="value" style="margin-bottom:4px;">
+          Bar colour ranges from red (0%) through amber to green (100%).
+        </div>
+        <table class="report-table">
+          <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th>Subject</th>
+            <th style="width:110px;">Score (correct)</th>
+            <th class="score-cell">Colour scale (red → green)</th>
+          </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  © 2025 Asset Academy – GFMAM Asset Management Landscape Training Module. All rights reserved.
+</div>
+
+<script>
+  /*************************************************
+   * QUIZ DATA – 7 subjects × 5 questions each
+   *************************************************/
+  const sections = [
+    {
+      id: "s1",
+      title: "1. Context and Stakeholders",
+      guidance:
+        "<p>This subject group defines the organisation’s purpose, operating context and stakeholder landscape. " +
+        "It ensures that asset management decisions are grounded in mission, vision, risk and opportunity across social, " +
+        "regulatory, financial and environmental dimensions.</p>" +
+        "<ul>" +
+          "<li>Organisational Purpose and Context – mission, vision, service offering, internal and external environment.</li>" +
+          "<li>Stakeholder Management – identifying, analysing and engaging internal and external stakeholders.</li>" +
+          "<li>Asset Costing and Valuation – total expenditure (TOTEX), CAPEX / OPEX and financial valuation of assets.</li>" +
+        "</ul>" +
+        "<p>The scope and boundaries of the asset management system are set here, aligning context, stakeholders and value " +
+        "expectations with ISO 55001 requirements for understanding the organisation and its context, and stakeholder needs.</p>",
+      questions: [
+        {
+          id: "s1q1",
+          text: "What is the primary purpose of defining organisational purpose and context in asset management?",
+          options: [
+            "To document only technical specifications of individual assets",
+            "To shape criteria for success, risks and opportunities that guide asset management decisions",
+            "To replace the need for stakeholder engagement planning",
+            "To produce annual financial statements for auditors"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q2",
+          text: "Stakeholder management in the Landscape focuses on:",
+          options: [
+            "Listing customers without analysing their influence or needs",
+            "One-way communication from the organisation to the public",
+            "Identifying, analysing, engaging and monitoring stakeholders to manage value, risk and expectations",
+            "Outsourcing all communication to external marketing agencies"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s1q3",
+          text: "Asset costing and valuation provide which key benefit for asset management?",
+          options: [
+            "They allow total avoidance of regulatory reporting",
+            "They provide structured information to optimise investment, lifecycle choices and risk–cost–performance trade-offs",
+            "They are used only for insurance purposes",
+            "They are relevant only at asset disposal"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q4",
+          text: "How does this subject group connect to ISO 55001?",
+          options: [
+            "It is unrelated to ISO 55001",
+            "It supports clauses on organisational context and understanding stakeholder needs and expectations",
+            "It replaces the need for risk management processes",
+            "It focuses only on IT security requirements"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s1q5",
+          text: "Why should organisational context be reviewed periodically?",
+          options: [
+            "To update logos and branding annually",
+            "To adjust for changes in internal and external factors, ensuring the asset management system remains aligned and effective",
+            "To reduce the number of stakeholders identified",
+            "To avoid changing any existing objectives"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s2",
+      title: "2. Governance",
+      guidance:
+        "<p>Governance provides the frameworks, commitments and controls that direct and assure asset management activities. " +
+        "It clarifies how AM is organised, monitored and improved.</p>" +
+        "<ul>" +
+          "<li>Asset Management Policy – principles and commitments aligned with mission, goals and stakeholder needs.</li>" +
+          "<li>Asset Management System – the integrated framework of people, processes, data and tools.</li>" +
+          "<li>Asset Management Assurance and Audit – multi-level assurance, audits and benchmarking.</li>" +
+          "<li>Technical Standards and Legislation – compliance with laws, regulations and standards.</li>" +
+          "<li>Management of Change – structured control of changes to assets, systems and organisation.</li>" +
+          "<li>Risk Management – aligned with ISO 31000 and organisational risk appetite.</li>" +
+        "</ul>" +
+        "<p>This subject group ensures that asset management is controlled, compliant and aligned with organisational direction.</p>",
+      questions: [
+        {
+          id: "s2q1",
+          text: "Which statement best describes the role of the Asset Management Policy?",
+          options: [
+            "A collection of detailed maintenance job plans",
+            "A high-level statement of principles and commitments for asset management aligned with organisational objectives",
+            "A purely financial procedure for invoice approvals",
+            "A catalogue of IT hardware"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q2",
+          text: "What is the Asset Management System in governance terms?",
+          options: [
+            "Only the CMMS or EAM software",
+            "A framework of people, processes, policies, data and tools used to manage assets and related capabilities",
+            "A list of contractors and suppliers",
+            "A single procedure for breakdown maintenance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q3",
+          text: "Risk management in the Landscape distinguishes between:",
+          options: [
+            "Risk and cost",
+            "Risk and opportunity",
+            "Criticality (consequence) and risk (consequence × likelihood)",
+            "Risk and policy"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s2q4",
+          text: "Management of Change processes are necessary to:",
+          options: [
+            "Change organisational charts informally without documentation",
+            "Control and mitigate risks from changes to assets, systems, or resources across their life cycle",
+            "Avoid formal approvals for technical changes",
+            "Focus solely on financial approvals"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s2q5",
+          text: "Assurance and audit activities in asset management aim to:",
+          options: [
+            "Check only financial compliance with tax rules",
+            "Provide risk-based, objective confirmation that AM practices and the AM system achieve intended outcomes",
+            "Replace management responsibility for performance",
+            "Remove the need for performance monitoring"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s3",
+      title: "3. Asset Management Planning",
+      guidance:
+        "<p>Asset Management Planning translates organisational objectives and context into lifecycle strategies and plans. " +
+        "It connects demand, sustainability, strategy and delivery.</p>" +
+        "<ul>" +
+          "<li>Asset Management Strategy and Objectives (SAMP) – direction, objectives, decision criteria and capabilities.</li>" +
+          "<li>Demand Analysis – scenarios, demand drivers, capacity and non-asset solutions.</li>" +
+          "<li>Sustainable Development – environmental, social, economic and cultural considerations.</li>" +
+          "<li>Asset Management Planning – integrated plans across time horizons, costs, benefits and assurance.</li>" +
+          "<li>Decision Making – value-based choices considering risk, cost and performance.</li>" +
+          "<li>Life cycle Value Realisation – ensuring best total value from interventions across the life cycle.</li>" +
+          "<li>Resourcing, Shutdown Strategy, Contingency Planning and Resilience.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s3q1",
+          text: "The SAMP primarily:",
+          options: [
+            "Defines daily work orders for technicians",
+            "Translates organisational objectives into asset management objectives, strategies and decision criteria",
+            "Lists spare parts min–max levels only",
+            "Describes social media campaigns for the AM team"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q2",
+          text: "Demand analysis is used to:",
+          options: [
+            "Predict staff turnover only",
+            "Understand scenarios, demand drivers and capacity so that assets and non-asset options can meet future needs",
+            "Set tax rates for the organisation",
+            "Design the layout of the HR office"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q3",
+          text: "Sustainable development in asset management planning includes:",
+          options: [
+            "Only financial profitability of assets",
+            "Environment, social impact, cultural factors, governance and economics across the life cycle",
+            "Only carbon emissions from fleet vehicles",
+            "Marketing and branding"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q4",
+          text: "Decision-making in this subject group is best described as:",
+          options: [
+            "Ad-hoc decisions based on lowest upfront cost",
+            "Systematic evaluation of options using life cycle cost, risk and performance criteria aligned to value framework",
+            "Leaving decisions to OEMs without internal review",
+            "Focusing only on technical performance with no cost consideration"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s3q5",
+          text: "Life cycle value realisation aims to:",
+          options: [
+            "Maximise short-term production regardless of risk",
+            "Ensure best total value from acquisition, operation, renewal and disposal within constraints and stakeholder expectations",
+            "Eliminate all maintenance spending",
+            "Focus only on decommissioning"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s4",
+      title: "4. Leadership and People",
+      guidance:
+        "<p>Leadership and People address the human and cultural aspects that enable the asset management system. " +
+        "It focuses on leadership behaviour, structure, culture, competence, change and knowledge.</p>" +
+        "<ul>" +
+          "<li>Asset Management Leadership – vision, communication, stewardship and role-model behaviour.</li>" +
+          "<li>Organisational Arrangements – roles, structures and information flows that support AM objectives.</li>" +
+          "<li>Organisational Culture – attitudes, behaviours and collaboration that influence AM maturity.</li>" +
+          "<li>Competence Management – technical, behavioural and values-based capabilities across disciplines.</li>" +
+          "<li>Organisational Change Management – preparing, enabling and reinforcing AM change.</li>" +
+          "<li>Knowledge Management – capturing, sharing and re-using asset and AM knowledge.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s4q1",
+          text: "Effective asset management leadership is characterised by:",
+          options: [
+            "Technical expertise only, with little communication",
+            "Clear direction, communication, role-modelling and alignment between strategy and AM activities",
+            "Delegating all responsibilities to external consultants",
+            "Avoiding engagement with front-line teams"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q2",
+          text: "Organisational arrangements in asset management focus on:",
+          options: [
+            "Random reporting lines with unclear responsibilities",
+            "Structures, responsibilities and information flows that support AM objectives and accountability",
+            "Only the finance department",
+            "Only safety representatives"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q3",
+          text: "Which statement best reflects organisational culture in asset management?",
+          options: [
+            "Culture is irrelevant to AM outcomes",
+            "Culture should remain static once defined",
+            "A regenerative, collaborative culture that breaks down silos supports sustainable AM strategies",
+            "Culture is driven only by HR policies"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "s4q4",
+          text: "Competence management in this context means:",
+          options: [
+            "Focusing only on engineering qualifications",
+            "Ensuring individuals and teams have the technical, behavioural and value-based skills needed to perform AM roles",
+            "Relying solely on external training providers",
+            "Documenting competencies but not using them in planning"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s4q5",
+          text: "Knowledge management is important because it:",
+          options: [
+            "Makes individuals solely responsible for retaining critical knowledge",
+            "Helps capture and share knowledge so decisions are evidence-based and not dependent on single experts",
+            "Is mainly used for marketing the organisation",
+            "Is only about storing emails"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s5",
+      title: "5. Data and Information",
+      guidance:
+        "<p>Data and Information ensure that asset decisions are supported by reliable, structured and secure information. " +
+        "It covers strategy, standards, management, systems and configuration.</p>" +
+        "<ul>" +
+          "<li>Asset Management Data and Information Strategy – what data is needed, why and how it supports AM objectives.</li>" +
+          "<li>Asset Management Data and Information Standards – consistent rules for asset, financial, risk and spatial data.</li>" +
+          "<li>Asset Management Data and Information Management – governance, stewardship, lifecycle and data quality.</li>" +
+          "<li>Asset Management Data and Information Systems – integrated, interoperable systems and architectures.</li>" +
+          "<li>Configuration Management – controlling physical and functional configuration and associated records.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s5q1",
+          text: "The Asset Management Data and Information Strategy primarily:",
+          options: [
+            "Defines only IT hardware refresh cycles",
+            "Specifies how data and information will support AM objectives, decisions and digital improvement",
+            "Replaces all other AM documents",
+            "Focuses solely on email storage policies"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q2",
+          text: "Why are data and information standards important?",
+          options: [
+            "They limit the ability to share data",
+            "They ensure consistent classification, naming and structure so data is fit for purpose and interoperable",
+            "They are used only by the finance team",
+            "They prevent the use of new technologies"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q3",
+          text: "Asset Management Data and Information Management treats data as:",
+          options: [
+            "An administrative overhead to minimise",
+            "A valuable asset with defined ownership, stewardship and lifecycle controls",
+            "Something to be deleted frequently",
+            "The responsibility of IT alone"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q4",
+          text: "Asset Management Data and Information Systems should:",
+          options: [
+            "Operate in isolated silos for each department",
+            "Be integrated and interoperable across lifecycle stages and functions to meet information requirements",
+            "Be designed without reference to digital strategies",
+            "Be limited to a single spreadsheet"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s5q5",
+          text: "Configuration management in asset management ensures that:",
+          options: [
+            "Physical changes are made without documentation",
+            "Historical and current configuration states are known and controlled, with changes properly managed and recorded",
+            "Only finance approves technical changes",
+            "Only SCADA systems are documented"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s6",
+      title: "6. Delivery",
+      guidance:
+        "<p>Delivery is about executing lifecycle activities to create, operate, maintain and dispose of assets safely and effectively. " +
+        "It connects engineering, operations, maintenance and supply chain.</p>" +
+        "<ul>" +
+          "<li>Systems Engineering – requirements, design, integration and verification across the asset system.</li>" +
+          "<li>Asset Creation and Acquisition – planning, funding, design, install, commission and handover.</li>" +
+          "<li>Integrated Reliability – reliability strategies, data, analysis and improvement.</li>" +
+          "<li>Asset Operations – operating assets within defined parameters and service levels.</li>" +
+          "<li>Maintenance Delivery – planning, scheduling, execution and analysis of maintenance work.</li>" +
+          "<li>Incident Management and Response – policies, plans and processes for incidents and emergencies.</li>" +
+          "<li>Asset Repurposing and Disposal – responsible end-of-life, reuse and recycling.</li>" +
+          "<li>Supply Chain Management – contracts, materials, spares and total cost of ownership.</li>" +
+        "</ul>",
+      questions: [
+        {
+          id: "s6q1",
+          text: "Systems engineering in asset management focuses on:",
+          options: [
+            "Isolated design of components without integration",
+            "Requirements analysis, design, integration, verification and validation of the whole system",
+            "Only financial approvals for projects",
+            "Marketing campaigns for new assets"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q2",
+          text: "Integrated reliability aims to:",
+          options: [
+            "Maximise breakdowns to justify more maintenance staff",
+            "Minimise downtime and optimise performance using reliability methods, data and failure analysis",
+            "Replace the need for maintenance planning",
+            "Focus only on warranty claims"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q3",
+          text: "Maintenance delivery includes which key components?",
+          options: [
+            "Planning, scheduling, execution and analysis of maintenance work aligned to criticality and risk",
+            "Retail marketing and branding",
+            "Tax reporting and payroll",
+            "Only procurement of tools"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "s6q4",
+          text: "Asset repurposing and disposal in the Landscape emphasise:",
+          options: [
+            "Disposal at lowest cost regardless of environmental impact",
+            "Reuse, reclamation, recycling and reduced environmental footprint as part of life cycle management",
+            "Only financial write-off of assets",
+            "Avoiding engagement with regulators"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s6q5",
+          text: "Supply chain management in asset management covers:",
+          options: [
+            "Only warehouse layout design",
+            "Purchasing, inventory, contracting and supplier management over the asset life cycle with focus on total cost of ownership",
+            "Only IT procurement",
+            "Travel expenses for staff"
+          ],
+          correctIndex: 1
+        }
+      ]
+    },
+    {
+      id: "s7",
+      title: "7. Value Realisation",
+      guidance:
+        "<p>Value Realisation ensures that asset management activities deliver the outcomes and impacts expected by stakeholders. " +
+        "It closes the loop between decisions, delivery and results.</p>" +
+        "<ul>" +
+          "<li>Outcomes and Impacts – defining value, outcomes and impacts to be achieved.</li>" +
+          "<li>Monitoring – indicators, data and analysis to assess realised value over the life cycle.</li>" +
+          "<li>Continuous Improvement – adapting decisions, plans and systems to improve value realisation.</li>" +
+          "<li>Integration with 6W1H – clarifying who, what, when, where, with what, why and how.</li>" +
+          "<li>Integration with 7R – Right person, task, time, place, tools, precision and reason.</li>" +
+        "</ul>" +
+        "<p>This subject group links performance evaluation, learning and improvement to strategic and lifecycle decisions.</p>",
+      questions: [
+        {
+          id: "s7q1",
+          text: "Outcomes and impacts in value realisation are primarily used to:",
+          options: [
+            "Describe only financial profit",
+            "Assess whether asset management activities deliver the defined value and stakeholder outcomes",
+            "Set staff rosters",
+            "Replace risk assessments"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q2",
+          text: "Monitoring value realisation involves:",
+          options: [
+            "Collecting data with no clear indicators",
+            "Using indicators, data and analysis to track value across the life cycle and inform decisions",
+            "Ignoring non-financial benefits",
+            "Reviewing results only at asset disposal"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q3",
+          text: "Continuous improvement in this subject group focuses on:",
+          options: [
+            "One-off projects with no feedback loops",
+            "Regularly adapting decision criteria, plans and practices to enhance value, sustainability and performance",
+            "Only reducing headcount",
+            "Eliminating all change to stabilise performance"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q4",
+          text: "The 6W1H framework contributes to value realisation by:",
+          options: [
+            "Providing a checklist for tax reporting",
+            "Clarifying roles, objects, timing, location, resources, purpose and methods for asset activities",
+            "Replacing all AM documentation",
+            "Focusing only on 'why' decisions are made"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "s7q5",
+          text: "The 7R framework (Right person, task, time, place, tools, precision, reason) mainly helps to:",
+          options: [
+            "Increase paperwork with no benefit",
+            "Embed disciplined execution so that lifecycle decisions and work deliver intended value and align with strategy",
+            "Remove the need for competence management",
+            "Avoid documenting work instructions"
+          ],
+          correctIndex: 1
+        }
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const answers = {};
+  let currentSectionId = sections[0].id;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  });
+
+  function renderAll() {
+    renderSectionList();
+    renderSectionContent();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* LEFT: SECTION LIST *************/
+  function renderSectionList() {
+    const list = document.getElementById("headerList");
+    list.innerHTML = "";
+    sections.forEach(sec => {
+      const { answered, correct } = getSectionStats(sec.id);
+
+      const row = document.createElement("div");
+      row.className = "header-row status-none";
+      row.dataset.id = sec.id;
+
+      if (answered === 0) {
+        row.classList.add("status-none");
+      } else if (answered === sec.questions.length && correct === answered) {
+        row.classList.add("status-complete");
+      } else {
+        row.classList.add("status-partial");
+      }
+
+      if (sec.id === currentSectionId) {
+        row.classList.add("active");
+      }
+
+      const label = document.createElement("div");
+      label.className = "header-label";
+      label.textContent = sec.title;
+
+      const status = document.createElement("div");
+      status.className = "header-status";
+      status.textContent = correct + "/" + sec.questions.length;
+
+      row.appendChild(label);
+      row.appendChild(status);
+
+      row.addEventListener("click", () => {
+        currentSectionId = sec.id;
+        renderSectionList();
+        renderSectionContent();
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  /************* MIDDLE: CURRENT SECTION VIEW *************/
+  function renderSectionContent() {
+    const container = document.getElementById("sectionContent");
+    container.innerHTML = "";
+
+    const sec = sections.find(s => s.id === currentSectionId);
+    if (!sec) {
+      container.textContent = "No subject selected.";
+      return;
+    }
+
+    const title = document.createElement("div");
+    title.className = "section-title-main";
+    title.textContent = sec.title;
+    container.appendChild(title);
+
+    const meta = document.createElement("div");
+    meta.className = "section-meta";
+    const stats = getSectionStats(sec.id);
+    meta.textContent =
+      stats.correct + "/" + sec.questions.length +
+      " correct (" + stats.answered + " answered).";
+    container.appendChild(meta);
+
+    const guidance = document.createElement("div");
+    guidance.className = "guidance-block";
+    guidance.innerHTML = sec.guidance;
+    container.appendChild(guidance);
+
+    sec.questions.forEach(q => {
+      const qBlock = document.createElement("div");
+      qBlock.className = "question-block";
+      qBlock.id = "qBlock_" + q.id;
+
+      const qText = document.createElement("div");
+      qText.className = "question-text";
+      qText.textContent = q.text;
+      qBlock.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      q.options.forEach((opt, idx) => {
+        const label = document.createElement("label");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = sec.id + "_" + q.id;
+        radio.value = idx;
+
+        const selected = answers[sec.id][q.id];
+        if (typeof selected === "number" && selected === idx) {
+          radio.checked = true;
+        }
+
+        radio.addEventListener("change", () => {
+          handleAnswer(sec.id, q.id, idx);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsDiv.appendChild(label);
+      });
+
+      qBlock.appendChild(optionsDiv);
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + q.id;
+      const current = answers[sec.id][q.id];
+      if (typeof current === "number") {
+        if (current === q.correctIndex) {
+          fb.classList.add("correct");
+          fb.textContent = "Correct.";
+        } else {
+          fb.classList.add("incorrect");
+          fb.textContent =
+            "Incorrect – correct answer: " + q.options[q.correctIndex];
+        }
+      }
+      qBlock.appendChild(fb);
+
+      container.appendChild(qBlock);
+    });
+
+    container.scrollTop = 0;
+  }
+
+  function handleAnswer(sectionId, questionId, selectedIndex) {
+    answers[sectionId][questionId] = selectedIndex;
+
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return;
+    const q = sec.questions.find(qq => qq.id === questionId);
+    if (!q) return;
+
+    const fb = document.getElementById("fb_" + questionId);
+    if (fb) {
+      fb.classList.remove("correct", "incorrect");
+      if (selectedIndex === q.correctIndex) {
+        fb.classList.add("correct");
+        fb.textContent = "Correct.";
+      } else {
+        fb.classList.add("incorrect");
+        fb.textContent =
+          "Incorrect – correct answer: " + q.options[q.correctIndex];
+      }
+    }
+
+    renderSectionList();
+    renderDashboard();
+    updateOverallProgress();
+  }
+
+  /************* RIGHT: DASHBOARD *************/
+  function getSectionStats(sectionId) {
+    const sec = sections.find(s => s.id === sectionId);
+    if (!sec) return { answered: 0, correct: 0 };
+    let answered = 0;
+    let correct = 0;
+    sec.questions.forEach(q => {
+      const sel = answers[sectionId][q.id];
+      if (typeof sel === "number") {
+        answered++;
+        if (sel === q.correctIndex) correct++;
+      }
+    });
+    return { answered, correct };
+  }
+
+  function renderDashboard() {
+    const dashMain = document.getElementById("dashStatMain");
+    const dashList = document.getElementById("dashList");
+    dashList.innerHTML = "";
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+
+      const li = document.createElement("li");
+      let cls = "none";
+      if (stats.answered === 0) cls = "none";
+      else if (stats.answered === sec.questions.length && stats.correct === stats.answered) cls = "good";
+      else cls = "partial";
+      li.className = cls;
+
+      li.textContent =
+        sec.title + " – " +
+        stats.correct + "/" + sec.questions.length +
+        " correct (" + stats.answered + " answered)";
+      dashList.appendChild(li);
+    });
+
+    dashMain.textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS + " questions answered • " +
+      totalCorrect + " correct.";
+  }
+
+  function updateOverallProgress() {
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sections.forEach(sec => {
+      const stats = getSectionStats(sec.id);
+      totalAnswered += stats.answered;
+      totalCorrect += stats.correct;
+    });
+
+    const percent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("overallBarFill").style.width = percent + "%";
+    document.getElementById("overallPercentLabel").textContent = percent + "%";
+    document.getElementById("overallSubtitle").textContent =
+      totalAnswered + " of " + TOTAL_QUESTIONS +
+      " questions answered • " + totalCorrect + " correct.";
+  }
+
+  /************* RESET / PRINT / NAV *************/
+  function resetQuiz() {
+    if (!confirm("Reset all answers for this quiz?")) return;
+    sections.forEach(sec => {
+      answers[sec.id] = {};
+    });
+    renderAll();
+  }
+
+  // Print only the report overlay (spider + summary)
+  function printQuiz() {
+    const overlay = document.getElementById("reportOverlay");
+    const wasOpen = overlay.style.display && overlay.style.display !== "none";
+
+    if (!wasOpen) {
+      openReport();
+    }
+
+    setTimeout(() => {
+      window.print();
+      if (!wasOpen) {
+        closeReport();
+      }
+    }, 100);
+  }
+
+  function goToAssetAcademy() {
+    window.location.href = "https://asset-academy.com";
+  }
+
+  /************* REPORT OVERLAY + SPIDER *************/
+  function openReport() {
+    const learnerName = (document.getElementById("learnerName").value || "").trim() || "Not specified";
+
+    const sectionResults = sections.map(sec => {
+      const st = getSectionStats(sec.id);
+      const total = sec.questions.length;
+      const percent = total === 0 ? 0 : Math.round((st.correct / total) * 100);
+      return {
+        id: sec.id,
+        title: sec.title,
+        answered: st.answered,
+        correct: st.correct,
+        total,
+        percent
+      };
+    });
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    sectionResults.forEach(r => {
+      totalAnswered += r.answered;
+      totalCorrect += r.correct;
+    });
+    const overallPercent = TOTAL_QUESTIONS === 0
+      ? 0
+      : Math.round((totalCorrect / TOTAL_QUESTIONS) * 100);
+
+    document.getElementById("learnerNameReport").textContent = learnerName;
+    document.getElementById("overallPercentReport").textContent = overallPercent + "%";
+    document.getElementById("answeredReport").textContent = totalAnswered.toString();
+    document.getElementById("correctReport").textContent = totalCorrect.toString();
+    document.getElementById("totalQuestionsReport").textContent = TOTAL_QUESTIONS.toString();
+
+    const body = document.getElementById("summaryTableBody");
+    body.innerHTML = "";
+    sectionResults.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+
+      const tdIndex = document.createElement("td");
+      tdIndex.textContent = (idx + 1).toString();
+      tr.appendChild(tdIndex);
+
+      const tdTitle = document.createElement("td");
+      tdTitle.textContent = row.title;
+      tr.appendChild(tdTitle);
+
+      const tdScore = document.createElement("td");
+      tdScore.textContent = row.correct + "/" + row.total + " correct";
+      tr.appendChild(tdScore);
+
+      const tdBar = document.createElement("td");
+      tdBar.className = "score-cell";
+      const bar = document.createElement("div");
+      bar.className = "score-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "score-fill";
+      fill.style.width = row.percent + "%";
+      fill.style.background = hslForPercent(row.percent);
+
+      bar.appendChild(fill);
+      tdBar.appendChild(bar);
+
+      const txt = document.createElement("span");
+      txt.className = "score-text";
+      txt.textContent = row.percent + "%";
+      tdBar.appendChild(txt);
+
+      tr.appendChild(tdBar);
+
+      body.appendChild(tr);
+    });
+
+    drawSpiderOverlay(sectionResults);
+
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "flex";
+  }
+
+  function closeReport() {
+    const overlay = document.getElementById("reportOverlay");
+    overlay.style.display = "none";
+  }
+
+  function hslForPercent(pct) {
+    const h = (pct / 100) * 120; // 0 = red, 120 = green
+    return "hsl(" + h + ",80%,50%)";
+  }
+
+  function drawSpiderOverlay(sectionData) {
+    const canvas = document.getElementById("reportSpiderCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = Math.min(w, h) * 0.40;
+    const n = sectionData.length;
+    if (n === 0) return;
+
+    const maxScore = 5;
+
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Grid circles (1–5) with labels
+    ctx.strokeStyle = "#e0d2bf";
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= maxScore; k++) {
+      const f = k / maxScore;
+      const r = radius * f;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const lx = cx;
+      const ly = cy - r;
+      ctx.fillStyle = "#8a7a67";
+      ctx.fillText(k.toString(), lx, ly - 6);
+    }
+
+    // Axes + labels
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "#d2c1aa";
+      ctx.stroke();
+
+      const labelDist = radius + 18;
+      const lx = cx + labelDist * Math.cos(angle);
+      const ly = cy + labelDist * Math.sin(angle);
+
+      const shortTitle = (i + 1) + ". " + sectionData[i].title.replace(/^\d+\.\s*/, "");
+      const maxLen = 32;
+      const labelText = shortTitle.length > maxLen
+        ? shortTitle.slice(0, maxLen - 1) + "…"
+        : shortTitle;
+
+      ctx.fillStyle = "#5a4733";
+      ctx.fillText(labelText, lx, ly);
+    }
+
+    // Data polygon using correct answers 0–5
+    ctx.beginPath();
+    sectionData.forEach((row, i) => {
+      const score = row.correct;
+      const f = score / maxScore;
+      const r = radius * f;
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(79, 176, 120, 0.35)";
+    ctx.strokeStyle = "#2f7a32";
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
+  }
+</script>
+</body>
+</html>
